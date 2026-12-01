@@ -1,0 +1,749 @@
+name: Upstream check
+
+# Report only. Fetches upstream, merges its default branch onto a throwaway
+# branch that exists only on this runner, runs the existing checks, and opens
+# an issue. This workflow does not push, does not update master, and does not
+# open a pull request.
+#
+# Upstream URL confirmed from this fork's parent:
+# https://github.com/DivinumOfficium/divinum-officium.git
+#
+# Checks reused from the current workflows:
+#   lint.yml            perltidy via Perl::Tidy and reviewdog (local reporter)
+#   na-province.yml     engine container, gen.py, stale-file diff, test_na.py
+#   epub-downloads.yml  one Latin full-year `cli.py build` (the FSSP calendar)
+#                       and `cli.py preflight` (warns; does not use --strict)
+
+on:
+  schedule:
+    # 16:00 UTC on the 1st of each month
+    - cron: '0 16 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: upstream-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      DO_ENGINE_CONTAINER: do-engine
+      UPSTREAM_URL: https://github.com/DivinumOfficium/divinum-officium.git
+      GIT_TERMINAL_PROMPT: "0"
+      GIT_MERGE_AUTOEDIT: "no"
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          # Full history so the merge and the fork-point range are real.
+          fetch-depth: 0
+          # No credentials in the remote. Combined with contents: read and
+          # a disabled push URL, the runner cannot publish this merge.
+          persist-credentials: false
+
+      - name: Merge upstream on a local throwaway branch
+        id: merge
+        continue-on-error: true
+        run: |
+          # set +e so a failed fetch still records outputs for the issue.
+          # The logged work runs in a subshell; exit there does not skip the
+          # output block below. The branch it creates is never pushed.
+          set +e
+          set -u
+          set -o pipefail
+          dir="${RUNNER_TEMP}/upstream-check"
+          mkdir -p "$dir"
+          printf 'error\n' > "$dir/merge.status"
+          printf '\n' > "$dir/upstream.sha"
+          printf '\n' > "$dir/upstream.branch"
+          printf '\n' > "$dir/merge.base"
+          : > "$dir/conflicts.txt"
+          base_sha=$(git rev-parse HEAD)
+
+          git config user.name >/dev/null 2>&1 || git config user.name "github-actions[bot]"
+          git config user.email >/dev/null 2>&1 || git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if git remote get-url upstream >/dev/null 2>&1; then
+            git remote set-url upstream "$UPSTREAM_URL"
+          else
+            git remote add upstream "$UPSTREAM_URL"
+          fi
+          # Fetch still uses the fetch URL. Push of either remote is refused.
+          git remote set-url --push upstream DISABLED
+          git remote set-url --push origin DISABLED
+
+          (
+            set -euo pipefail
+            echo "Upstream: $UPSTREAM_URL"
+            upstream_branch=$(git ls-remote --symref "$UPSTREAM_URL" HEAD \
+              | sed -n 's#^ref: refs/heads/\([^[:space:]]*\).*#\1#p' \
+              | head -n 1)
+            echo "Upstream default branch: ${upstream_branch:-<unresolved>}"
+            if [ -z "$upstream_branch" ]; then
+              echo "Could not resolve the upstream default branch."
+              exit 1
+            fi
+            printf '%s\n' "$upstream_branch" > "$dir/upstream.branch"
+            git fetch --no-tags upstream "$upstream_branch"
+            upstream_sha=$(git rev-parse "upstream/${upstream_branch}")
+            printf '%s\n' "$upstream_sha" > "$dir/upstream.sha"
+            echo "Upstream HEAD: $upstream_sha"
+            echo "Fork HEAD: $base_sha"
+            if merge_base=$(git merge-base HEAD "upstream/${upstream_branch}"); then
+              printf '%s\n' "$merge_base" > "$dir/merge.base"
+              echo "Merge-base: $merge_base"
+            else
+              echo "No merge-base between the fork and upstream."
+            fi
+
+            # Local branch only. Nothing in this workflow pushes it.
+            git checkout -B upstream-check-throwaway
+            if git merge --no-edit "upstream/${upstream_branch}"; then
+              printf 'merged\n' > "$dir/merge.status"
+              echo "Merged upstream/${upstream_branch} onto upstream-check-throwaway."
+            else
+              git diff --name-only --diff-filter=U > "$dir/conflicts.txt" || true
+              if [ -s "$dir/conflicts.txt" ]; then
+                printf 'conflict\n' > "$dir/merge.status"
+                echo "Merge conflicts:"
+                cat "$dir/conflicts.txt"
+              else
+                printf 'error\n' > "$dir/merge.status"
+                echo "The merge failed before producing a conflict list."
+              fi
+            fi
+          ) > "$dir/merge.log" 2>&1
+          cat "$dir/merge.log"
+
+          status=$(head -n 1 "$dir/merge.status" | tr -d '\r')
+          upstream_sha=$(head -n 1 "$dir/upstream.sha" | tr -d '\r')
+          upstream_branch=$(head -n 1 "$dir/upstream.branch" | tr -d '\r')
+          merge_base=$(head -n 1 "$dir/merge.base" | tr -d '\r')
+          {
+            echo "status=${status}"
+            echo "upstream_sha=${upstream_sha}"
+            echo "upstream_branch=${upstream_branch}"
+            echo "base_sha=${base_sha}"
+            echo "merge_base=${merge_base}"
+          } >> "$GITHUB_OUTPUT"
+
+          push_url=$(git remote get-url --push origin 2>/dev/null || true)
+          case "$push_url" in
+            DISABLED) ;;
+            *)
+              echo "Refusing to continue: origin push URL is not disabled." >&2
+              exit 1
+              ;;
+          esac
+          if [ "$status" != "merged" ]; then
+            exit 1
+          fi
+
+      - name: Set up Perl
+        id: lint-setup
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.28'
+
+      - name: Install perltidy
+        id: lint-cpanm
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        run: cpanm Perl::Tidy
+
+      - name: Install reviewdog
+        id: lint-reviewdog
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        run: |
+          set +e
+          {
+            wget -O - -q https://raw.githubusercontent.com/reviewdog/reviewdog/master/install.sh | sh -s -- -b /usr/local/bin/ 2>&1
+          } 2>&1 | tee "${RUNNER_TEMP}/upstream-check/lint-reviewdog.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Run perltidy
+        id: lint
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        env:
+          REVIEWDOG_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          {
+            result=0
+            for file in $(git ls-files '*.pl' '*.pm'); do
+              check="$(perltidy -st "$file" | git diff --no-index -- "$file" - | reviewdog -f=diff -name="perltidy" -reporter=local -filter-mode=nofilter)"
+              if [ -n "$check" ]; then
+                echo -e "\033[1;31mError:\033[0m [perltidy] $file:"
+                echo "$check"
+                result=1
+              fi
+            done
+            exit "$result"
+          } 2>&1 | tee "${RUNNER_TEMP}/upstream-check/lint.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Verify vernacular propers
+        id: preflight
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        run: |
+          set +e
+          {
+            python3 scripts/epub_library/cli.py preflight
+          } 2>&1 | tee "${RUNNER_TEMP}/upstream-check/preflight.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Build one Latin full-year EPUB
+        id: epub
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        timeout-minutes: 150
+        run: |
+          set +e
+          {
+            set -euo pipefail
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends \
+              libcgi-pm-perl libcgi-session-perl libwww-perl zip ncal
+            spec=$(python3 - <<'PY'
+          import datetime
+          import sys
+          sys.path.insert(0, "scripts/epub_library")
+          import library
+          calendars, _order = library.load_calendars()
+          chosen = next((item for item in calendars if item.version == "Rubrics 1960 - FSSP"), None)
+          if chosen is None:
+              sys.exit("Rubrics 1960 - FSSP is not in the published calendar list")
+          print(chosen.slug, datetime.date.today().year)
+          PY
+            )
+            read -r slug year <<<"$spec"
+            echo "Representative Latin EPUB: ${slug} ${year} la"
+            echo "desc=${slug} ${year} la" >> "$GITHUB_OUTPUT"
+            printf '%s %s la\n' "$slug" "$year" > "${RUNNER_TEMP}/upstream-check/epub.desc"
+            export LANG=C.UTF-8
+            export LC_ALL=C.UTF-8
+            ok=0
+            for attempt in 1 2 3; do
+              rm -rf "${RUNNER_TEMP}/epub"
+              if python3 scripts/epub_library/cli.py build \
+                --slug "$slug" \
+                --year "$year" \
+                --variant la \
+                --output "${RUNNER_TEMP}/epub"; then
+                ok=1
+                break
+              fi
+              echo "generation failed for ${slug} ${year} la, attempt ${attempt}" >&2
+              sleep $((attempt * 20))
+            done
+            [ "$ok" = 1 ]
+          } 2>&1 | tee "${RUNNER_TEMP}/upstream-check/epub.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: NA Province calendars
+        id: na
+        if: steps.merge.outputs.status == 'merged'
+        continue-on-error: true
+        timeout-minutes: 120
+        run: |
+          set +e
+          {
+            set -euo pipefail
+            docker build -t do-engine-image .
+            docker run -d --name do-engine -v "$PWD/web:/var/www/web" do-engine-image
+            for i in $(seq 60); do
+              docker exec do-engine curl -sf http://localhost:8080/ >/dev/null && break
+              sleep 2
+            done
+            python3 -I scripts/na_province/gen.py
+            git diff --exit-code -- Tabulae web fssp || { echo "Generated files are stale - run gen.py and commit"; exit 1; }
+            python3 -I scripts/na_province/test_na.py
+          } 2>&1 | tee "${RUNNER_TEMP}/upstream-check/na.log"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Open the upstream-check issue
+        if: success() || failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_STATUS: ${{ steps.merge.outputs.status }}
+          UPSTREAM_SHA: ${{ steps.merge.outputs.upstream_sha }}
+          UPSTREAM_BRANCH: ${{ steps.merge.outputs.upstream_branch }}
+          BASE_SHA: ${{ steps.merge.outputs.base_sha }}
+          MERGE_BASE: ${{ steps.merge.outputs.merge_base }}
+          LINT_SETUP: ${{ steps.lint-setup.outcome }}
+          LINT_CPANM: ${{ steps.lint-cpanm.outcome }}
+          LINT_REVIEWDOG: ${{ steps.lint-reviewdog.outcome }}
+          LINT_OUTCOME: ${{ steps.lint.outcome }}
+          NA_OUTCOME: ${{ steps.na.outcome }}
+          EPUB_OUTCOME: ${{ steps.epub.outcome }}
+          EPUB_DESC: ${{ steps.epub.outputs.desc }}
+          PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -uo pipefail
+          python3 - <<'PY'
+          import datetime
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "upstream-check"
+          root.mkdir(parents=True, exist_ok=True)
+          upstream_url = os.environ["UPSTREAM_URL"]
+          upstream_repo = "DivinumOfficium/divinum-officium"
+          sha = (os.environ.get("UPSTREAM_SHA") or "").strip()
+          branch = (os.environ.get("UPSTREAM_BRANCH") or "").strip()
+          base_sha = (os.environ.get("BASE_SHA") or "").strip()
+          merge_base = (os.environ.get("MERGE_BASE") or "").strip()
+          merge_status = (os.environ.get("MERGE_STATUS") or "error").strip() or "error"
+          run_url = os.environ.get("RUN_URL") or ""
+          sha_ok = bool(re.fullmatch(r"[0-9a-fA-F]{40}", sha))
+          sha = sha.lower() if sha_ok else ""
+
+          def outcome_word(name, *parts):
+              values = [part for part in parts if part]
+              if not values or all(part == "skipped" for part in values):
+                  return "skipped"
+              if any(part == "failure" for part in values):
+                  return "fail"
+              if all(part == "success" for part in values):
+                  return "pass"
+              return "fail"
+
+          checks = [
+              (
+                  "Perl lint",
+                  "lint.yml: Perl 5.28, Perl::Tidy, reviewdog local reporter",
+                  outcome_word(
+                      "lint",
+                      os.environ.get("LINT_SETUP", ""),
+                      os.environ.get("LINT_CPANM", ""),
+                      os.environ.get("LINT_REVIEWDOG", ""),
+                      os.environ.get("LINT_OUTCOME", ""),
+                  ),
+                  ["lint-reviewdog.log", "lint.log"],
+              ),
+              (
+                  "NA Province",
+                  "na-province.yml: engine container, gen.py, committed-files diff, test_na.py",
+                  outcome_word("na", os.environ.get("NA_OUTCOME", "")),
+                  ["na.log"],
+              ),
+              (
+                  "Latin EPUB",
+                  "epub-downloads.yml: one full-year Latin build",
+                  outcome_word("epub", os.environ.get("EPUB_OUTCOME", "")),
+                  ["epub.log"],
+              ),
+              (
+                  "Vernacular preflight",
+                  "epub-downloads.yml: cli.py preflight (warning only, same as that workflow)",
+                  outcome_word("preflight", os.environ.get("PREFLIGHT_OUTCOME", "")),
+                  ["preflight.log"],
+              ),
+          ]
+
+          def read_text(name, limit=200_000):
+              path = root / name
+              if not path.exists():
+                  return ""
+              data = path.read_text(encoding="utf-8", errors="replace")
+              if len(data) > limit:
+                  data = data[-limit:]
+              return data
+
+          def excerpt(text, limit=45):
+              lines = text.splitlines()
+              if not lines:
+                  return ""
+              picked = [
+                  line
+                  for line in lines
+                  if re.search(
+                      r"error|fail|conflict|traceback|exception|stale|warning::|not found|timed out",
+                      line,
+                      re.I,
+                  )
+              ]
+              chosen = picked if len(picked) >= 3 else lines[-limit:]
+              chosen = chosen[:limit]
+              clipped = []
+              for line in chosen:
+                  line = line.replace("```", "'''")
+                  if len(line) > 300:
+                      line = line[:300] + "..."
+                  clipped.append(line)
+              return "\n".join(clipped).strip()
+
+          def run_git(args):
+              proc = subprocess.run(
+                  ["git", *args],
+                  text=True,
+                  capture_output=True,
+                  check=False,
+              )
+              return proc.returncode, proc.stdout, proc.stderr
+
+          def commit_exists(rev):
+              if not re.fullmatch(r"[0-9a-fA-F]{40}", rev or ""):
+                  return False
+              code, _, _ = run_git(["cat-file", "-e", f"{rev}^{{commit}}"])
+              return code == 0
+
+          def is_ancestor(older, newer):
+              code, _, _ = run_git(["merge-base", "--is-ancestor", older, newer])
+              return code == 0
+
+          notes = []
+          previous = None
+          try:
+              listed = subprocess.run(
+                  [
+                      "gh",
+                      "issue",
+                      "list",
+                      "--repo",
+                      os.environ["GITHUB_REPOSITORY"],
+                      "--label",
+                      "upstream-check",
+                      "--state",
+                      "all",
+                      "--limit",
+                      "50",
+                      "--json",
+                      "number,body,createdAt,url",
+                  ],
+                  text=True,
+                  capture_output=True,
+                  check=True,
+              )
+              issues = json.loads(listed.stdout or "[]")
+          except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+              issues = []
+              notes.append(
+                  "Could not read earlier upstream-check issues "
+                  f"({exc.__class__.__name__}). The commit range uses the merge-base."
+              )
+
+          sha_line = re.compile(r"(?m)^Upstream-SHA:\s*([0-9a-fA-F]{40})\s*$")
+          for issue in issues:
+              match = sha_line.search(issue.get("body") or "")
+              if match:
+                  previous = {
+                      "sha": match.group(1).lower(),
+                      "number": issue.get("number"),
+                      "url": issue.get("url") or "",
+                  }
+                  break
+
+          range_base = ""
+          range_reason = ""
+          if not sha:
+              range_reason = "Upstream HEAD was not fetched, so there is no commit range."
+          elif previous and commit_exists(previous["sha"]) and is_ancestor(previous["sha"], sha):
+              range_base = previous["sha"]
+              range_reason = (
+                  f"commits since the previous upstream-check issue "
+                  f"#{previous['number']} ({previous['sha']})"
+              )
+          else:
+              if previous and not commit_exists(previous["sha"]):
+                  notes.append(
+                      f"The SHA in issue #{previous['number']} is not in this fetch. "
+                      "The range falls back to the fork point / merge-base."
+                  )
+              elif previous:
+                  notes.append(
+                      f"The SHA in issue #{previous['number']} is not an ancestor of "
+                      "upstream HEAD. The range falls back to the fork point / merge-base."
+                  )
+              if merge_base and commit_exists(merge_base):
+                  range_base = merge_base
+                  range_reason = f"commits since the fork point / merge-base ({merge_base})"
+              else:
+                  range_reason = "No merge-base was available, so upstream commits were not listed."
+
+          bug_re = re.compile(
+              r"\b(fix|fixes|fixed|fixing|bug|bugs|typo|typos|regression|broken|correct|corrects|corrected|correction|corrections)\b",
+              re.I,
+          )
+          rubric_re = re.compile(
+              r"\b(rubric|rubrics|calendar|calendars|kalendar|kalendaria|feast|feasts|sancti|tempora|commemorat\w*|ordo|lection\w*|lectio\w*|antiphon\w*|lauds|vespers|matins|compline)\b",
+              re.I,
+          )
+          engine_re = re.compile(
+              r"\b(engine|officium|webdia|horas(?:\.pl)?|epubgen\w*|refactor\w*)\b",
+              re.I,
+          )
+
+          def classify(text):
+              # Rubric and calendar wording wins when a subject also says
+              # "correct" or "fix", so a calendar correction stays in that group.
+              if rubric_re.search(text):
+                  return "rubric/calendar"
+              if bug_re.search(text):
+                  return "bug fix"
+              if engine_re.search(text):
+                  return "engine"
+              return ""
+
+          commits = []
+          if sha and range_base and range_base != sha:
+              code, out, err = run_git(
+                  ["log", "--format=%H%x1f%s%x1f%b%x1e", f"{range_base}..{sha}"]
+              )
+              if code != 0:
+                  notes.append(f"git log failed: {err.strip()[:500]}")
+              else:
+                  for record in out.split("\x1e"):
+                      record = record.strip("\n")
+                      if not record.strip():
+                          continue
+                      parts = record.split("\x1f", 2)
+                      if len(parts) < 2:
+                          continue
+                      full, subject, body = parts[0], parts[1], parts[2] if len(parts) > 2 else ""
+                      if not re.fullmatch(r"[0-9a-fA-F]{40}", full):
+                          continue
+                      commits.append((full.lower(), subject.strip(), body.strip()))
+
+          interesting = []
+          for full, subject, body in commits:
+              if subject.startswith("Merge "):
+                  continue
+              first_body = next((line.strip() for line in body.splitlines() if line.strip()), "")
+              label = classify(f"{subject}\n{first_body}")
+              if not label:
+                  continue
+              interesting.append((full, subject, label))
+
+          def fence(text):
+              if not text:
+                  return "_No detail captured._"
+              return "```\n" + text.replace("```", "'''") + "\n```"
+
+          def commit_line(full, subject):
+              title = subject.replace("`", "'")
+              if len(title) > 180:
+                  title = title[:180] + "..."
+              url = f"https://github.com/{upstream_repo}/commit/{full}"
+              return f"- [`{full[:7]}`]({url}) {title}"
+
+          epub_desc = (os.environ.get("EPUB_DESC") or "").strip()
+          desc_file = root / "epub.desc"
+          if not epub_desc and desc_file.exists():
+              epub_desc = desc_file.read_text(encoding="utf-8", errors="replace").strip()
+
+          failed = merge_status != "merged" or any(item[2] == "fail" for item in checks)
+          if merge_status == "conflict":
+              overall = "conflict"
+          elif merge_status != "merged" or failed:
+              overall = "fail" if merge_status == "merged" else "error"
+          else:
+              overall = "pass"
+          if merge_status == "merged" and any(item[2] == "fail" for item in checks):
+              overall = "fail"
+
+          today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
+          short = sha[:7] if sha else "unknown"
+          title = f"Upstream check {today}: {overall} ({short})"
+
+          lines = []
+          if sha:
+              lines.append(f"Upstream-SHA: {sha}")
+          lines.append("")
+          lines.append("Report-only check. Upstream was merged on a throwaway branch inside the runner.")
+          lines.append("The merge was not pushed, and this workflow does not open a pull request.")
+          lines.append("")
+          lines.append(f"- Upstream: `{upstream_url}` `{branch or 'unknown'}`")
+          if sha:
+              lines.append(f"- Upstream HEAD: [`{sha}`](https://github.com/{upstream_repo}/commit/{sha})")
+          else:
+              lines.append("- Upstream HEAD: unavailable")
+          if base_sha:
+              lines.append(f"- Fork commit merged onto: `{base_sha}`")
+          if merge_base:
+              lines.append(f"- Merge-base: `{merge_base}`")
+          lines.append(f"- Run: {run_url}")
+          if previous:
+              lines.append(
+                  f"- Previous recorded SHA: `{previous['sha']}` (issue #{previous['number']})"
+              )
+          lines.append("")
+          lines.append("## Result")
+          lines.append("")
+          merge_word = {"merged": "pass", "conflict": "fail", "error": "fail"}.get(merge_status, "fail")
+          lines.append(f"- Merge onto the local throwaway branch: **{merge_word}**")
+          for name, detail, word, _logs in checks:
+              extra = f" ({epub_desc})" if name == "Latin EPUB" and epub_desc else ""
+              lines.append(f"- {name}{extra}: **{word}** — {detail}")
+          lines.append("")
+
+          if notes:
+              lines.append("## Notes")
+              lines.append("")
+              for note in notes:
+                  lines.append(f"- {note}")
+              lines.append("")
+
+          if merge_status == "conflict":
+              conflict_text = read_text("conflicts.txt")
+              names = [line.strip() for line in conflict_text.splitlines() if line.strip()]
+              lines.append("## Conflicts")
+              lines.append("")
+              lines.append("The merge conflicted. Checks were skipped.")
+              lines.append("")
+              if names:
+                  shown = names[:80]
+                  for name in shown:
+                      lines.append(f"- `{name}`")
+                  if len(names) > len(shown):
+                      lines.append(f"- ... {len(names) - len(shown)} more files")
+              else:
+                  lines.append("_No conflicting paths were listed._")
+              lines.append("")
+              merge_excerpt = excerpt(read_text("merge.log"))
+              if merge_excerpt:
+                  lines.append(fence(merge_excerpt))
+                  lines.append("")
+          elif merge_status != "merged":
+              lines.append("## Merge error")
+              lines.append("")
+              lines.append("Upstream was not merged. Checks were skipped.")
+              lines.append("")
+              lines.append(fence(excerpt(read_text("merge.log")) or "No merge log was written."))
+              lines.append("")
+
+          lines.append("## Checks")
+          lines.append("")
+          if merge_status != "merged":
+              lines.append("Skipped because the local merge did not succeed.")
+              lines.append("")
+          else:
+              for name, _detail, word, logs in checks:
+                  lines.append(f"### {name}: {word}")
+                  lines.append("")
+                  blob = "\n".join(read_text(log) for log in logs if read_text(log))
+                  if word == "pass" and name == "Vernacular preflight":
+                      summary = excerpt(blob, limit=20)
+                      if summary and "No vernacular proper files are missing." not in blob:
+                          lines.append(
+                              "The preflight command exited 0. Missing vernacular files are warnings, "
+                              "as in epub-downloads.yml."
+                          )
+                          lines.append("")
+                          lines.append(fence(summary))
+                      else:
+                          lines.append("Passed.")
+                  elif word == "pass":
+                      lines.append("Passed.")
+                  elif word == "skipped":
+                      lines.append("Skipped.")
+                  else:
+                      lines.append(fence(excerpt(blob) or "The check failed without a captured log."))
+                  lines.append("")
+
+          lines.append("## Upstream commits")
+          lines.append("")
+          lines.append(range_reason[:1].upper() + range_reason[1:] if range_reason else "No range.")
+          if range_base and sha:
+              lines.append("")
+              lines.append(
+                  f"Compare: https://github.com/{upstream_repo}/compare/{range_base}...{sha}"
+              )
+          lines.append("")
+          lines.append(f"{len(commits)} commit(s) in the range.")
+          lines.append("")
+          if commits:
+              shown = commits[:30]
+              lines.append("Newest commits:")
+              lines.append("")
+              for full, subject, _body in shown:
+                  lines.append(commit_line(full, subject))
+              if len(commits) > len(shown):
+                  lines.append("")
+                  lines.append(f"{len(commits) - len(shown)} older commits are not listed.")
+              lines.append("")
+
+          lines.append("## Likely bug fixes, rubric or calendar corrections, and engine work")
+          lines.append("")
+          lines.append(
+              "Matched on the commit subject (merge commits omitted): "
+              "fix/bug/typo/correct, rubric/calendar/feast/hour, or engine/officium/webdia/epubgen."
+          )
+          lines.append("")
+          if not interesting:
+              lines.append("None of the subjects in this range matched.")
+          else:
+              lines.append(f"{len(interesting)} matching commit(s).")
+              lines.append("")
+              for full, subject, label in interesting[:20]:
+                  lines.append(f"{commit_line(full, subject)} ({label})")
+              if len(interesting) > 20:
+                  lines.append("")
+                  lines.append(f"{len(interesting) - 20} further matches are not listed.")
+          lines.append("")
+
+          body = "\n".join(lines).strip() + "\n"
+          max_len = 60000
+          if len(body) > max_len:
+              marker = "\n\n...(truncated to fit the issue body)...\n"
+              keep = max_len - len(marker)
+              # Keep the header, which holds the machine-readable SHA line.
+              body = body[:keep] + marker
+          path = root / "issue.md"
+          path.write_text(body, encoding="utf-8")
+          summary = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary:
+              with open(summary, "a", encoding="utf-8") as handle:
+                  handle.write(body)
+          title_path = root / "issue.title"
+          title_path.write_text(title, encoding="utf-8")
+          result_path = root / "overall.txt"
+          result_path.write_text(overall, encoding="utf-8")
+          print(title)
+          print(f"overall={overall} bytes={len(body)}")
+          PY
+
+          dir="${RUNNER_TEMP}/upstream-check"
+          echo "----- issue body -----"
+          cat "$dir/issue.md"
+          echo "----- end issue body -----"
+
+          if ! gh label create upstream-check \
+            --repo "$GITHUB_REPOSITORY" \
+            --color 1D76DB \
+            --description "Monthly report-only upstream merge check" \
+            --force; then
+            echo "Could not create or update the upstream-check label." >&2
+          fi
+
+          if ! issue_url=$(gh issue create \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "$(cat "$dir/issue.title")" \
+            --body-file "$dir/issue.md" \
+            --label upstream-check); then
+            echo "Could not open a GitHub issue. On a fork, Issues are often disabled until they are turned on in Settings." >&2
+            exit 1
+          fi
+          echo "Issue: $issue_url"
+          echo "$issue_url" > "$dir/issue.url"
+
+          overall=$(cat "$dir/overall.txt")
+          if [ "$overall" != "pass" ]; then
+            echo "Upstream check result: $overall" >&2
+            exit 1
+          fi
