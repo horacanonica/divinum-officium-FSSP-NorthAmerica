@@ -5,7 +5,7 @@ Needs the running web container (renders the real engine).  Run:
     python3 -I -m unittest scripts/na_province/test_na.py     (from the repo root)
 or  python3 -I scripts/na_province/test_na.py [--update-golden]
 """
-import json, os, sys, unittest
+import json, os, re, subprocess, sys, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import napcal as n, render
 
@@ -207,6 +207,48 @@ class LocalFeastsWin(unittest.TestCase):
                         continue   # reported under the owning layer
                     k = (v, y, b['date'])
                     self.assertTrue(k in moved or k in ii, 'unexplained: %s' % (k,) + str(b))
+
+
+class QuincyDedication(unittest.TestCase):
+    """Dec 2 at Quincy is the Common of the Dedication, not St. Bibiana."""
+
+    def test_office_file_is_the_common_only(self):
+        with open(os.path.join(n.SANCTI, '12-02q.txt'), encoding='utf-8') as fh:
+            text = fh.read()
+        self.assertFalse(text.lstrip().startswith('@'), text[:40])
+        self.assertNotIn('@Sancti/12-02', text)
+        self.assertIn('ex C8;', text)
+        self.assertNotIn('[Oratio]', text)
+        self.assertNotIn('[Lectio4]', text)
+        with open(os.path.join(n.TAB, 'Kalendaria', 'Quincy.txt'), encoding='utf-8') as fh:
+            line = [l for l in fh if l.startswith('12-02=')][0]
+        self.assertEqual(line.split('=')[1], '12-02q')
+
+    def test_hours_use_c8_and_omit_bibiana(self):
+        import urllib.parse, html as htmlmod
+        checks = (
+            ('horas/officium.pl', '12-01-2026', 'prayVesperae', False),  # 1st Vespers
+            ('horas/officium.pl', '12-02-2026', 'prayMatutinum', True),
+            ('horas/officium.pl', '12-02-2026', 'prayLaudes', False),
+            ('horas/officium.pl', '12-02-2026', 'prayTertia', False),
+            ('horas/officium.pl', '12-02-2026', 'prayVesperae', False),
+            ('missa/missa.pl', '12-02-2026', 'praySancta Missa', False),
+        )
+        for script, mdy, command, lesson in checks:
+            q = urllib.parse.urlencode({
+                'date': mdy, 'version': 'Rubrics 1960 - Quincy', 'lang2': 'Latin', 'command': command})
+            out = subprocess.run(
+                ['docker', 'exec', render.CONTAINER, 'curl', '-s',
+                 'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
+                capture_output=True, text=True, check=True).stdout
+            text = htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))
+            self.assertIn('síngulos annos', text, '%s %s collect' % (mdy, command))
+            if lesson:
+                # The drop-cap splits the first letter off the lesson incipit.
+                self.assertIn('altáris vel templi festivitátem', text, '%s lesson 4' % mdy)
+                self.assertIn('Sermo sancti Augustini', text)
+                self.assertNotIn('Bibiana virgo', text)
+            self.assertNotIn('Bibián', text, '%s %s' % (mdy, command))
 
 
 if __name__ == '__main__':
