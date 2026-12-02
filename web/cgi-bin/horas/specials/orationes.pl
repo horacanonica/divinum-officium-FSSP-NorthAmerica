@@ -658,13 +658,16 @@ sub getcommemoratio {
     return '';
   }
 
-  if ( $version =~ /1960/
-    && $hora eq 'Vespera'
-    && $ind == 3
-    && $rank >= 6
-    && $w{Rank} !~ /Adv|Quad|Passio|Epi|Corp|Nat|Cord|Asc|Dominica|;;6/i)
-  {
-    return '';
+  # RG 1960 nn. 108 and 111a: on a 1st-class day only a privileged commemoration
+  # is admitted, at Lauds, at both Vespers, and at Mass. Privileged here: a
+  # Sunday or 1st-class day; the Christmas octave; a temporal office of rank
+  # ;;2/;;3/;;4 (Advent, Lent, Passiontide, September ember days).
+  if ($version =~ /1960/ && $rank >= 6) {
+    my $priv =
+         ($w{Rank} =~ /Dominica|;;6/i)
+      || ($wday =~ /Nat/i)
+      || ($wday =~ /Tempora/i && $w{Rank} =~ /;;[234]/);
+    return '' unless $priv;
   }
   my @rank = split(";;", $w{Rank});
 

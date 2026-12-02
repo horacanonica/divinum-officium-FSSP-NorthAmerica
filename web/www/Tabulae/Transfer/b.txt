@@ -40,7 +40,7 @@
 12-29=Tempora/Nat1-0tt;;M1930
 12-30=Tempora/Nat1-0tt;;M1617
 12-30=Tempora/Nat1-0;;1570 1888 1906 DA 1960 M1963 FSSP
-07-03=06-30s~07-03;;Sacramento
+07-03=06-30s;;Sacramento
 dirge1=01-24 02-03;;1570
 dirge1=01-29 02-03;;M1617
 dirge1=01-28 02-03;;1888 1906
