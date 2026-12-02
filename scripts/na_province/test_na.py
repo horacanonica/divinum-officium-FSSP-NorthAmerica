@@ -364,10 +364,41 @@ class DedicationRenders(unittest.TestCase):
         self.assert_c8(v, '11-15-2026', 'prayLaudes')
         extra = yr(v, 2026)['11-15']['extra']
         self.assertNotIn('Albert', extra)
-        # Sacramento cathedral is kept on the Sunday nearest 30 June (2026: 28 June).
+
+    def test_sacramento_cathedral_dedication_stays_on_30_june(self):
+        # The office stays on the real anniversary, 30 June (a fixed Kalendar line); a Sunday
+        # observance is only an external solemnity, not a transfer of the office
+        # (docs/sacramento-cathedral-dedication.md).  The Sunday-nearest-30-June Transfer lines
+        # (`;;Sacramento`) were removed; see that file to restore them.
         sac = 'Rubrics 1960 - Sacramento'
-        self.assert_c8(sac, '06-28-2026', 'prayLaudes')
-        self.assertNotIn('Vigilia', yr(sac, 2026)['06-28']['extra'])
+        for y in (2025, 2026, 2027, 2028, 2029, 2030):
+            days = yr(sac, y)
+            self.assertIn('Sacramentensis', days['06-30']['title'], y)
+            self.assertEqual(days['06-30']['rank'], 'I. classis', y)
+            # I class: the ordinary III-class commemoration of St. Paul is omitted (RG 1960 n. 111 a)
+            self.assertNotIn('Pauli', days['06-30']['extra'], y)
+            elsewhere = [d for d, x in days.items() if d != '06-30' and 'Sacramentensis' in x['title']]
+            self.assertEqual(elsewhere, [], '%d: dedication also placed on %s' % (y, elsewhere))
+        # 2026: Tuesday 30 June is the dedication office, ex C8, no saint tail ...
+        for cmd in ('prayMatutinum', 'prayLaudes'):
+            self.assert_c8(sac, '06-30-2026', cmd)
+        self.assert_c8(sac, '06-30-2026', 'praySancta Missa', script='missa/missa.pl')
+        # Vespers: the 30 June evening Vespers are those of 1 July (Precious Blood, a Feast of the
+        # Lord, I class); the dedication office has no second Vespers.  On 29 June the Vespers are of
+        # Ss. Peter and Paul with a commemoration of the dedication (engine behaviour, recorded in the docs).
+        vday = yr(sac, 2026)['06-30']['extra']
+        self.assertIn('Vespera de sequenti', vday)
+        self.assertIn('nihil de præcedenti', vday)
+        self.assertIn('Sacramentensis', _office(sac, '06-29-2026', 'prayVesperae'))
+        # ... and Sunday 28 June (formerly the transferred office) is the ordinary Sunday.
+        sunday = yr(sac, 2026)['06-28']
+        self.assertEqual(sunday['title'], 'Dominica V Post Pentecosten')
+        self.assertNotIn('Sacramentensis', sunday['title'] + sunday['extra'])
+        self.assertNotIn('Sacramentensis', _office(sac, '06-28-2026', 'prayLaudes'))
+        # Sunday 30 June 2030: the I-class dedication still takes the day from the Sunday.
+        self.assertIn('Sacramentensis', yr(sac, 2030)['06-30']['title'])
+        # The parent calendars are untouched.
+        self.assertNotIn('Sacramentensis', ' '.join(x['title'] for x in yr('Rubrics 1960 - FSSP USA', 2026).values()))
 
 
 if __name__ == '__main__':
