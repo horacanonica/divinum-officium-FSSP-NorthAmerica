@@ -1,0 +1,312 @@
+{
+ "base_commit": "b1bafe75994dbc3aa1d239c176782ce7c1ff3ee5",
+ "ordo_years": [
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040
+ ],
+ "languages": [
+  "Latin",
+  "English",
+  "Bohemice",
+  "Cesky-Schaller",
+  "Dansk",
+  "Deutsch",
+  "Espanol",
+  "Francais",
+  "Italiano",
+  "Magyar",
+  "Nederlands",
+  "Polski",
+  "Portugues",
+  "Vietnamice",
+  "Latin-Bea",
+  "Polski-Newer",
+  "Hebrew"
+ ],
+ "hours": [
+  "Matutinum",
+  "Laudes",
+  "Vespera",
+  "Completorium",
+  "SanctaMissa"
+ ],
+ "versions": [
+  "Rubrics 1960 - 1960",
+  "Rubrics 1960 - USA 1960",
+  "Rubrics 1960 - FSSP",
+  "Rubrics 1960 - FSSP USA",
+  "Rubrics 1960 - Sacramento",
+  "Rubrics 1960 - Guadalajara",
+  "Rubrics 1960 - Chesapeake",
+  "Rubrics 1960 - Richmond",
+  "Rubrics 1960 - Nashua",
+  "Rubrics 1960 - Arlington",
+  "Rubrics 1960 - OLG Seminary",
+  "Rubrics 1960 - Maple Hill",
+  "Rubrics 1960 - Scranton",
+  "Rubrics 1960 - Quincy",
+  "Rubrics 1960 - Baltimore",
+  "Rubrics 1960 - Niagara",
+  "Rubrics 1960 - FSSP Canada",
+  "Rubrics 1960 - Diocese of Phoenix",
+  "Rubrics 1960 - Diocese of Little Rock",
+  "Rubrics 1960 - Diocese of Fresno",
+  "Rubrics 1960 - Archdiocese of Los Angeles",
+  "Rubrics 1960 - Diocese of San Diego",
+  "Rubrics 1960 - Diocese of Colorado Springs",
+  "Rubrics 1960 - Archdiocese of Denver",
+  "Rubrics 1960 - Diocese of Orlando",
+  "Rubrics 1960 - Diocese of Venice",
+  "Rubrics 1960 - Archdiocese of Miami",
+  "Rubrics 1960 - Archdiocese of Atlanta",
+  "Rubrics 1960 - Diocese of Boise",
+  "Rubrics 1960 - Diocese of Joliet",
+  "Rubrics 1960 - Diocese of Springfield in Illinois",
+  "Rubrics 1960 - Diocese of Fort Wayne-South Bend",
+  "Rubrics 1960 - Archdiocese of Indianapolis",
+  "Rubrics 1960 - Archdiocese of Kansas City in Kansas",
+  "Rubrics 1960 - Archdiocese of Baltimore",
+  "Rubrics 1960 - Archdiocese of Saint Paul and Minneapolis",
+  "Rubrics 1960 - Diocese of Lincoln",
+  "Rubrics 1960 - Archdiocese of Omaha",
+  "Rubrics 1960 - Diocese of Manchester",
+  "Rubrics 1960 - Diocese of Paterson",
+  "Rubrics 1960 - Archdiocese of Cincinnati",
+  "Rubrics 1960 - Diocese of Youngstown",
+  "Rubrics 1960 - Archdiocese of Oklahoma City",
+  "Rubrics 1960 - Diocese of Tulsa",
+  "Rubrics 1960 - Diocese of Harrisburg",
+  "Rubrics 1960 - Archdiocese of Philadelphia",
+  "Rubrics 1960 - Diocese of Scranton",
+  "Rubrics 1960 - Diocese of Providence",
+  "Rubrics 1960 - Diocese of Rapid City",
+  "Rubrics 1960 - Diocese of Dallas",
+  "Rubrics 1960 - Diocese of El Paso",
+  "Rubrics 1960 - Diocese of Fort Worth",
+  "Rubrics 1960 - Archdiocese of Galveston-Houston",
+  "Rubrics 1960 - Diocese of Tyler",
+  "Rubrics 1960 - Diocese of Richmond",
+  "Rubrics 1960 - Archdiocese of Seattle",
+  "Rubrics 1960 - Diocese of Calgary",
+  "Rubrics 1960 - Archdiocese of Vancouver",
+  "Rubrics 1960 - Archdiocese of Quebec",
+  "Rubrics 1960 - Archdiocese of Montreal",
+  "Rubrics 1960 - Archdiocese of Ottawa",
+  "Rubrics 1960 - Diocese of St. Catharines",
+  "Rubrics 1960 - Diocese of Saskatoon",
+  "Rubrics 1960 - St. Cecilia Church Clarkdale AZ",
+  "Rubrics 1960 - St. John the Baptist Church Cabot AR",
+  "Rubrics 1960 - Our Lady of Sorrows Church Springdale AR",
+  "Rubrics 1960 - St. Vitus Catholic Church Northridge CA",
+  "Rubrics 1960 - St. Mary Magdalen Chapel Camarillo CA",
+  "Rubrics 1960 - St. Anne Church San Diego CA",
+  "Rubrics 1960 - Immaculate Conception Colorado Springs CO",
+  "Rubrics 1960 - Our Lady of Mount Carmel Littleton CO",
+  "Rubrics 1960 - Christ the King Parish Sarasota FL",
+  "Rubrics 1960 - Corpus Christi Chapel Naples FL",
+  "Rubrics 1960 - Resurrection of Our Lord Chapel Fort Myers FL",
+  "Rubrics 1960 - St. Francis de Sales Church Mableton GA",
+  "Rubrics 1960 - St. Joseph Parish Rockdale IL",
+  "Rubrics 1960 - Ss. Peter and Paul Church Naperville IL",
+  "Rubrics 1960 - St. Rose of Lima Parish Quincy IL",
+  "Rubrics 1960 - Sacred Heart Parish Fort Wayne IN",
+  "Rubrics 1960 - St. Stanislaus Church South Bend IN",
+  "Rubrics 1960 - St. Rose Philippine Duchesne Catholic Church Westwood KS",
+  "Rubrics 1960 - St. John Vianney Chapel Maple Hill KS",
+  "Rubrics 1960 - National Shrine of St. Alphonsus Liguori Baltimore MD",
+  "Rubrics 1960 - Church of All Saints Minneapolis MN",
+  "Rubrics 1960 - St. Francis of Assisi Church Lincoln NE",
+  "Rubrics 1960 - Our Lady of Guadalupe Seminary Denton NE",
+  "Rubrics 1960 - Immaculate Conception Church Omaha NE",
+  "Rubrics 1960 - St. Stanislaus Church Nashua NH",
+  "Rubrics 1960 - Our Lady of Fatima Chapel Pequannock NJ",
+  "Rubrics 1960 - Holy Family Church Dayton OH",
+  "Rubrics 1960 - Queen of the Holy Rosary Church Vienna OH",
+  "Rubrics 1960 - Parish of the Most Precious Blood Tulsa OK",
+  "Rubrics 1960 - St. Damien Catholic Church Edmond OK",
+  "Rubrics 1960 - St. Lawrence Church Harrisburg PA",
+  "Rubrics 1960 - St. Lucys Church Scranton PA",
+  "Rubrics 1960 - Immaculate Conception Church Rapid City SD",
+  "Rubrics 1960 - Mater Dei Catholic Parish Irving TX",
+  "Rubrics 1960 - St. Benedicts Church Fort Worth TX",
+  "Rubrics 1960 - Immaculate Conception Church El Paso TX",
+  "Rubrics 1960 - Regina Caeli Parish Houston TX",
+  "Rubrics 1960 - St. Joseph the Worker Church Tyler TX",
+  "Rubrics 1960 - St. Benedicts Parish Chesapeake VA",
+  "Rubrics 1960 - St. Joseph Parish Richmond VA",
+  "Rubrics 1960 - North American Martyrs Church Edmonds WA",
+  "Rubrics 1960 - St. Joseph Church Tacoma WA",
+  "Rubrics 1960 - St. Anthony Church Calgary AB",
+  "Rubrics 1960 - Holy Family Parish Vancouver BC",
+  "Rubrics 1960 - Eglise Saint-Zephirin-de-Stadacona Quebec QC",
+  "Rubrics 1960 - Eglise St-Irenee Montreal QC",
+  "Rubrics 1960 - St. Aloysius Parish Thorold ON"
+ ],
+ "sample_dates": [
+  {
+   "year": 2026,
+   "date": "01-14",
+   "label": "feria"
+  },
+  {
+   "year": 2026,
+   "date": "01-18",
+   "label": "sunday"
+  },
+  {
+   "year": 2026,
+   "date": "01-11",
+   "label": "sunday-after-epiphany"
+  },
+  {
+   "year": 2026,
+   "date": "02-22",
+   "label": "chair-of-peter"
+  },
+  {
+   "year": 2026,
+   "date": "02-23",
+   "label": "chair-of-peter-transferred-2026"
+  },
+  {
+   "year": 2026,
+   "date": "03-07",
+   "label": "thomas-aquinas"
+  },
+  {
+   "year": 2026,
+   "date": "03-19",
+   "label": "st-joseph"
+  },
+  {
+   "year": 2026,
+   "date": "03-25",
+   "label": "annunciation"
+  },
+  {
+   "year": 2026,
+   "date": "09-26",
+   "label": "north-american-martyrs"
+  },
+  {
+   "year": 2026,
+   "date": "10-25",
+   "label": "isidore"
+  },
+  {
+   "year": 2026,
+   "date": "12-12",
+   "label": "guadalupe"
+  },
+  {
+   "year": 2022,
+   "date": "12-26",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2022,
+   "date": "12-27",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2022,
+   "date": "12-28",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2022,
+   "date": "12-29",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2022,
+   "date": "12-30",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2022,
+   "date": "12-31",
+   "label": "christmas-octave-2022"
+  },
+  {
+   "year": 2024,
+   "date": "03-25",
+   "label": "annunciation-impeded-2024"
+  },
+  {
+   "year": 2024,
+   "date": "04-08",
+   "label": "annunciation-transfer-window-2024"
+  },
+  {
+   "year": 2024,
+   "date": "04-09",
+   "label": "annunciation-transfer-window-2024"
+  },
+  {
+   "year": 2026,
+   "date": "06-27",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "06-28",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "06-30",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "07-01",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "07-02",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "07-03",
+   "label": "sacramento-window"
+  },
+  {
+   "year": 2026,
+   "date": "07-06",
+   "label": "sacramento-window"
+  }
+ ],
+ "note": "Ordo is the full year for every Rubrics 1960 calendar, 2010-2040. Text is Latin and every vernacular in horas.dialog except chant notation, for the sample days and for each calendar's own feast dates in 2026 and 2027."
+}
