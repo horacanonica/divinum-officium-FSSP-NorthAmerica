@@ -25,6 +25,7 @@ NOTE: `fssp/na_province.yaml` is the source for `scripts/na_province/gen.py`, wh
 | Our Lady of Fatima (Rosary of Fatima) | 05-13 | SITE Pequannock NJ (St. Robert Bellarmine commemorated) | I | C11 | Pro aliquibus locis (Fatima) |
 | St. Damien of Molokai, Confessor | 05-10 | SITE Edmond OK (St. Antoninus commemorated) | I | C5; [Name] "Damiáni" | Sacred Hearts Fathers propria; 2009 canonization |
 | St. Vitus (Ss. Vitus, Modestus & Crescentia) | 06-15 | SITE Northridge CA | I | Base file is Simplex (Lectio93 only, Oratio proper); Matins lessons from C3 | — (base has own Oratio + one legend lesson) |
+| Anniversary of the Dedication of the Cathedral of the Blessed Sacrament | 06-30 | DIOCESE Sacramento (legacy calendar; fixed June 30, not transferred; see `docs/sacramento-cathedral-dedication.md`) | I | C8 (Dedication of a Church) | Diocesan proprium, if one exists |
 
 Latin office titles and the `[Name]` genitives used above are labels chosen by the generator, not liturgical texts — have a Latinist check them.
 

@@ -1331,6 +1331,13 @@ Placeholder: only Our Lady of Guadalupe (Dec 12, III class) is set. The rest of 
   - Concurrence 2026 — II Vespers (Mar 17): S. Patricii Episcopi et Confessoris ~ I. classis / Commemoratio: / Feria Tertia infra Hebdomadam IV in Quadragesima
   - Concurrence 2027 — I Vespers (eve, Mar 16): S. Patricii Episcopi et Confessoris ~ I. classis / Commemoratio: / Feria Tertia infra Hebdomadam Passionis / Vespera de sequenti; commemoratio de præcedenti
   - Concurrence 2027 — II Vespers (Mar 17): S. Patricii Episcopi et Confessoris ~ I. classis / Commemoratio: / Feria Quarta infra Hebdomadam Passionis
+- **Jun 30: In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis** — class **I** — Proper (own office file 06-30s, texts from Commune C8)
+  - 2026 (Tue): wins. displaces **In Commemoratione S. Pauli Apostoli** (III. classis); commemorations shown: Vespera de sequenti; nihil de præcedenti → displaced office is omitted
+  - 2027 (Wed): wins. displaces **In Commemoratione S. Pauli Apostoli** (III. classis); commemorations shown: Vespera de sequenti; nihil de præcedenti → displaced office is omitted
+  - Concurrence 2026 — I Vespers (eve, Jun 29): SS. Apostolorum Petri et Pauli ~ I. classis / Commemoratio: / In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis / Vespera de præcedenti; commemoratio de sequenti
+  - Concurrence 2026 — II Vespers (Jun 30): Pretiosissimi Sanguinis Domini Nostri Jesu Christi ~ I. classis / Vespera de sequenti; nihil de præcedenti
+  - Concurrence 2027 — I Vespers (eve, Jun 29): SS. Apostolorum Petri et Pauli ~ I. classis / Commemoratio: / In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis / Vespera de præcedenti; commemoratio de sequenti
+  - Concurrence 2027 — II Vespers (Jun 30): Pretiosissimi Sanguinis Domini Nostri Jesu Christi ~ I. classis / Vespera de sequenti; nihil de præcedenti
 - **Aug 3: Inventionis S. Stephani Protomartyris** — class **I** — Proper (own office file 08-03s, texts from Commune C2)
   - 2026 (Mon): not shown: day is **De Inventione S. Stephani Protomartyris** (I. classis); commemorations: none
   - 2027 (Tue): not shown: day is **De Inventione S. Stephani Protomartyris** (I. classis); commemorations: none
