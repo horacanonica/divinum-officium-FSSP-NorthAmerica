@@ -1,5 +1,3 @@
-@Sancti/12-02
-
 [Officium]
 In Anniversario Dedicationis Ecclesiæ Cathedralis Quincyensis
 
