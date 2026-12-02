@@ -115,6 +115,9 @@ class Gen:
         return name
 
     def ded_file(self, date, sfx='ndc', title=None):
+        # A dedication is the Common of the Dedication (C8) alone. Do not
+        # @-include Sancti/MM-DD: that file is the saint of the day (Quincy
+        # 12-02q used to pull St Bibiana that way).
         title = title or DED_TITLE
         c = ('[Officium]\n%s\n\n[Rank]\n%s;;Duplex I classis;;6;;ex C8\n\n[Rule]\nex C8;\n9 lectiones\nFestum Domini\n'
              % (title, title))

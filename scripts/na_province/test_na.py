@@ -251,6 +251,27 @@ class QuincyDedication(unittest.TestCase):
             self.assertNotIn('Bibián', text, '%s %s' % (mdy, command))
 
 
+class DedicationDoesNotInheritTheSaint(unittest.TestCase):
+    """No dedication office may @-include the saint who happens to fall that day."""
+
+    def test_dedication_files_do_not_include_a_sancti_file(self):
+        horas = os.path.join(n.ROOT, 'web/www/horas')
+        bad = []
+        for dirpath, _, files in os.walk(horas):
+            for fn in files:
+                if not fn.endswith('.txt'):
+                    continue
+                path = os.path.join(dirpath, fn)
+                with open(path, encoding='utf-8', errors='replace') as fh:
+                    text = fh.read()
+                if 'Dedicationis Ecclesi' not in text:
+                    continue
+                incs = re.findall(r'^@Sancti/\S+', text, re.M)
+                if incs:
+                    bad.append('%s: %s' % (os.path.relpath(path, n.ROOT), ', '.join(incs)))
+        self.assertEqual(bad, [])
+
+
 if __name__ == '__main__':
     if '--update-golden' in sys.argv:
         gold = {}
