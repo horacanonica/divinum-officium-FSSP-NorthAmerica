@@ -203,10 +203,14 @@ class Gen:
                 f = self.ded_file(date)
                 title = DED_TITLE
                 saint = None
+                # RG 1960 n. 111a: a I-class day admits only a privileged commemoration.
+                # The saint of the day is ordinary, so the kalendar carries no ~ tail.
+                it['no_tails'] = True
             elif it['kind'] == 'dedication_consecrated_churches':
                 f = self.ded_file(date, 'ndcc', CONS_TITLE)
                 title = CONS_TITLE
                 saint = None
+                it['no_tails'] = True
             elif it.get('propers') == 'commons':
                 f, title = self.commons_file(date, it['owner'], it)
                 saint = None
@@ -447,6 +451,16 @@ class Gen:
         cur = [v for v in cur if v not in oldv and v != 'Rubrics 1960 - FSSP Canada']
         txt[i] = ','.join(cur + all_vers)
         open(hp, 'w', encoding='utf-8').write('\n'.join(txt))
+        # missa.dialog: the missal accepts only versions listed here. Local 1960
+        # calendars must be listed or the Mass falls back to the universal day.
+        mp = os.path.join(R, 'web/www/missa/missa.dialog')
+        mtxt = open(mp, encoding='utf-8').read().split('\n')
+        mi = mtxt.index('[versions]') + 1
+        have = mtxt[mi].split(',')
+        extra = [v for v in (cur + all_vers) if v not in have]
+        if extra:
+            mtxt[mi] = ','.join(have + extra)
+            open(mp, 'w', encoding='utf-8').write('\n'.join(mtxt))
         json.dump({'files': sorted(self.files), 'versions': all_vers}, open(MANIFEST, 'w'), indent=1, ensure_ascii=False)
         json.dump({'tags': self.report['tags'], 'collisions': self.report['collisions'],
                    'elevated': self.report['elevated'], 'hidden_dioceses': self.hidden_d,

@@ -380,7 +380,7 @@ dioceses:
     country: US
     feasts:
       - {date: "06-29", title: "Ss. Peter and Paul, Principal Patrons", rank: I, kind: patron_principal}
-      - {date: "06-30", title: "Dedication of the Cathedral Church", rank: I, kind: dedication_cathedral, note: "06-30 is Commemoration of St. Paul (III) in 1962 — commemorated"}
+      - {date: "06-30", title: "Dedication of the Cathedral Church", rank: I, kind: dedication_cathedral, note: "06-30 is Commemoration of St. Paul (III) in 1962 — omitted; RG 1960 n. 111a admits no ordinary commemoration on a I-class day"}
     bishop_commemorations:
       - {date: "04-08", text: "Appointment, Bp. Bruce A. Lewandowski, C.Ss.R."}
       - {date: "08-18", text: "Episcopal consecration, Bp. Bruce A. Lewandowski, C.Ss.R."}
