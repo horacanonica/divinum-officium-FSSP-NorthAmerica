@@ -131,7 +131,7 @@ The ordo and the EPUBs now show the dedication on June 30 as I class, and "Local
 
 **External solemnity note.** There is no existing mechanism in the calendars, EPUBs or Ordo for external-solemnity notes, so none was built. The Sunday is not marked in the ordo: it appears as the ordinary Sunday. The rule for the note is recorded here: *"External solemnity on the Sunday designated by the bishop: votive Mass of the dedication of the cathedral, at most two Masses; Missal 1960 nn. 356-361."*
 
-**Pull request:** PR_LINK_PLACEHOLDER
+**Pull request:** https://github.com/horacanonica/divinum-officium-FSSP-NorthAmerica/pull/16
 
 ## 7. Status quo record and how to restore the Novus Ordo-style Sunday transfer
 

@@ -370,6 +370,7 @@ class DedicationRenders(unittest.TestCase):
         # observance is only an external solemnity, not a transfer of the office
         # (docs/sacramento-cathedral-dedication.md).  The Sunday-nearest-30-June Transfer lines
         # (`;;Sacramento`) were removed; see that file to restore them.
+        # https://github.com/horacanonica/divinum-officium-FSSP-NorthAmerica/pull/16
         sac = 'Rubrics 1960 - Sacramento'
         for y in (2025, 2026, 2027, 2028, 2029, 2030):
             days = yr(sac, y)
