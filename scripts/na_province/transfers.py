@@ -98,7 +98,10 @@ def main():
                 base_ent = fil.split('~')[0]
                 resolved = n_resolve(ver, key, rows)
                 tails = [t for t in resolved.split('~') if t and t != base_ent] if resolved else []
-                # also keep the feast's own original tails except what is already the dest
+                # Dedication anniversaries are I class. RG 1960 n. 111a admits only a
+                # privileged commemoration, so the saint of the day landed on is omitted.
+                if re.search(r'(?:ndc|ndcc)$', base_ent):
+                    tails = []
                 val = base_ent + ''.join('~' + t for t in tails)
                 out_lines.setdefault(code, []).append('%s=%s;;%s' % (key, val, token))
                 report['transferred'].append((ver, y, date, key, label, dd.get('title'), dd.get('rank')))

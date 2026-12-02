@@ -272,6 +272,101 @@ class DedicationDoesNotInheritTheSaint(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+
+class DedicationSources(unittest.TestCase):
+    """Dedication anniversaries are the Common of the Dedication, with no saint tail."""
+
+    def test_offices_do_not_inherit_the_day_saint(self):
+        found = dedication_basenames()
+        self.assertGreater(len(found), 40)
+        for name, text in found:
+            head = text.split('[Officium]')[0]
+            self.assertNotIn('@', head, '%s inherits another office' % name)
+            self.assertIn('ex C8;', text, name)
+            self.assertNotIn('[Oratio]', text, '%s supplies its own collect' % name)
+            for mark in BIBIANA_MARKS:
+                self.assertNotIn(mark, text, name)
+
+    def test_kalendar_and_transfer_lines_have_no_saint_tail(self):
+        names = {name for name, _ in dedication_basenames()}
+        bad = []
+        for dirpath, _, files in os.walk(n.TAB):
+            for fn in files:
+                if not fn.endswith('.txt'):
+                    continue
+                path = os.path.join(dirpath, fn)
+                with open(path, encoding='utf-8') as fh:
+                    lines = list(enumerate(fh, 1))
+                for i, line in lines:
+                    if line.startswith('#') or '~' not in line:
+                        continue
+                    m = re.match(r'(?:\d\d-\d\d)=([^;\n=]+)', line)
+                    if not m:
+                        continue
+                    parts = m.group(1).split('~')
+                    if parts[0] in names and len(parts) > 1:
+                        bad.append('%s:%d %s' % (os.path.relpath(path, n.ROOT), i, line.strip()))
+        self.assertEqual(bad, [], 'dedication lines still commemorate a saint:\n' + '\n'.join(bad))
+
+
+class DedicationRenders(unittest.TestCase):
+    """The engine says the C8 collect and does not commemorate the occurring saint."""
+
+    def assert_c8(self, version, mdy, command, script='horas/officium.pl', lang2='Latin'):
+        text = _office(version, mdy, command, script, lang2)
+        self.assertIn(C8_ANNIVERSARY if lang2 == 'Latin' else 'every year', text,
+                      '%s %s %s missing the dedication collect' % (version, mdy, command))
+        for mark in BIBIANA_MARKS:
+            self.assertNotIn(mark, text, '%s %s %s still has %s' % (version, mdy, command, mark))
+        return text
+
+    def test_quincy_hours_and_mass(self):
+        v = 'Rubrics 1960 - Quincy'
+        # 1st Vespers, said on the eve
+        eve = self.assert_c8(v, '12-01-2026', 'prayVesperae')
+        self.assertIn('Vespera de sequenti', eve)
+        self.assertIn('nihil de præcedenti', eve)
+        self.assertNotRegex(eve, r'Commemoratio:.*Bibi')
+        for cmd in ('prayLaudes', 'prayTertia', 'praySexta', 'prayNona', 'prayVesperae'):
+            self.assert_c8(v, '12-02-2026', cmd)
+        # Matins and Prime take the C8 antiphons. Prime keeps its own collect
+        # (Breviary 1960, n. 248); the feast collect is not said at Prime.
+        for cmd in ('prayMatutinum', 'prayPrima'):
+            text = _office(v, '12-02-2026', cmd)
+            self.assertIn('Domum tuam, Dómine', text, cmd)
+            for mark in BIBIANA_MARKS:
+                self.assertNotIn(mark, text, cmd)
+        self.assert_c8(v, '12-02-2026', 'prayLaudes', lang2='English')
+        self.assert_c8(v, '12-02-2026', 'praySancta Missa', script='missa/missa.pl')
+        # St. Rose of Lima, Quincy, inherits the Springfield diocese dedication (12-02ndc).
+        rose = 'Rubrics 1960 - St. Rose of Lima Parish Quincy IL'
+        self.assert_c8(rose, '12-01-2026', 'prayVesperae')
+        matins = self.assert_c8(rose, '12-02-2026', 'prayMatutinum')
+        self.assertIn('altáris vel templi festivitátem', matins)
+        self.assertIn('Sermo sancti Augustini', matins)
+        self.assert_c8(rose, '12-02-2026', 'prayLaudes')
+        self.assert_c8(rose, '12-02-2026', 'prayVesperae')
+        self.assert_c8(rose, '12-02-2026', 'praySancta Missa', script='missa/missa.pl')
+        day = yr(v, 2026)['12-02']
+        self.assertIn('Dedicationis', day['title'])
+        self.assertEqual(day['rank'], 'I. classis')
+        for mark in ('Bibián', 'Bibian'):
+            self.assertNotIn(mark, day['extra'])
+        # Advent feria remains: it is a privileged commemoration (RG 1960 n. 108e).
+        self.assertIn('Advent', day['extra'])
+
+    def test_other_dedications_omit_the_saint(self):
+        # Baltimore cathedral, 15 Nov: St. Albert the Great is III class and is not commemorated.
+        v = 'Rubrics 1960 - Baltimore'
+        self.assert_c8(v, '11-15-2026', 'prayLaudes')
+        extra = yr(v, 2026)['11-15']['extra']
+        self.assertNotIn('Albert', extra)
+        # Sacramento cathedral is kept on the Sunday nearest 30 June (2026: 28 June).
+        sac = 'Rubrics 1960 - Sacramento'
+        self.assert_c8(sac, '06-28-2026', 'prayLaudes')
+        self.assertNotIn('Vigilia', yr(sac, 2026)['06-28']['extra'])
+
+
 if __name__ == '__main__':
     if '--update-golden' in sys.argv:
         gold = {}

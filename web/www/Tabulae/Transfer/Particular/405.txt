@@ -1,8 +1,8 @@
 02-23=02-22f~02-23r;;NAP-fssp
-06-01=05-26ndc~06-01;;NAP-dio-joliet
-04-13=04-09ndc~04-13;;NAP-dio-omaha
-04-13=04-12ndc~04-13;;NAP-dio-youngstown
-05-15=05-14ndc~05-15;;NAP-dio-harrisburg
+06-01=05-26ndc;;NAP-dio-joliet
+04-13=04-09ndc;;NAP-dio-omaha
+04-13=04-12ndc;;NAP-dio-youngstown
+05-15=05-14ndc;;NAP-dio-harrisburg
 12-01=11-29ndc;;NAP-dio-el-paso
 12-01=11-29ndc;;NAP-dio-richmond
 06-01=05-31nl1~06-01;;NAP-dio-montreal

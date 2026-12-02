@@ -619,6 +619,18 @@ sub occurrence {
       $officename[2] =~ s/:/ ad Laudes tantum:/ if ($srank[2] >= 5 && $saint{'Commemoratio 2'} || $version =~ /196/);
     }
 
+    # RG 1960 nn. 108 and 111a: on a 1st-class day only a privileged commemoration
+    # is admitted. A sanctoral office in the kalendar "~" tail is ordinary.
+    if ($version =~ /1960/ && $rank >= 6) {
+      @commemoentries = grep { !ordinary_sanctoral_on_first_class($_) } @commemoentries;
+
+      if (ordinary_sanctoral_on_first_class($commemoratio)) {
+        $commemoratio = '';
+        $comrank = 0;
+        $officename[2] = '' if $officename[2] =~ /^Commemoratio/;
+      }
+    }
+
     if ( (!$hora || $hora =~ /matutinum/i || (!$officename[2] && $hora !~ /Vespera|Completorium/i))
       && $rank < 7
       && $trank[0])
@@ -1986,6 +1998,23 @@ sub precedence {
       : 1;
   }
   if ($missa && $winner{Rank} =~ /Defunctorum/) { $votive = 'Defunct'; }
+}
+
+#*** ordinary_sanctoral_on_first_class($entry)
+# True when $entry is a sanctoral office excluded on a 1st-class day.
+# RG 1960 n. 111a admits only a privileged commemoration (n. 108): a Sunday,
+# a 1st-class day, or a temporal office (Advent, Lent, Passiontide, September
+# ember days, the Christmas octave). Those are not ordinary sanctoral tails.
+sub ordinary_sanctoral_on_first_class {
+  my $entry = shift;
+  return 0 if !$entry || $entry =~ /Tempora/i;
+
+  my $f = $entry;
+  $f .= '.txt' unless $f =~ /\.txt$/;
+  my %h = %{setupstring('Latin', $f)};
+  my $r = $h{Rank} || '';
+  return 0 if $r =~ /Dominica|;;6/;
+  return 1;
 }
 
 #*** climit1960($commemoratio)

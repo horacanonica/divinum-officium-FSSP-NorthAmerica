@@ -1,1 +1,1 @@
-07-01=06-30s~07-01;;Sacramento
+07-01=06-30s;;Sacramento
