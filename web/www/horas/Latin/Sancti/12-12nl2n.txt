@@ -1,4 +1,4 @@
-@Sancti/12-12n
+@Sancti/12-12np
 
 [Officium]
 Beatæ Mariæ Virginis de Guadalupe

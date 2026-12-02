@@ -40,8 +40,10 @@ def own_entries(kfile):
 def main():
     rows = n.read_data_txt()
     man = json.load(open(os.path.join(n.ROOT, 'fssp/generated_manifest.json')))
-    # strip previous lines
-    tdir = os.path.join(n.TAB, 'Transfer')
+    # NAP transfer lines live in Transfer/Particular so the shared tables stay upstream's.
+    # Sacramento dedication lines in that folder are kept.
+    tdir = os.path.join(n.TAB, 'Transfer', 'Particular')
+    os.makedirs(tdir, exist_ok=True)
     for fn in os.listdir(tdir):
         fp = os.path.join(tdir, fn)
         if fn.endswith('.txt') and os.path.isfile(fp):

@@ -116,6 +116,9 @@ class SitesRender(unittest.TestCase):
         man = json.load(open(os.path.join(n.ROOT, 'fssp/generated_manifest.json')))
         rows = n.read_data_txt()
         dialog = open(os.path.join(n.ROOT, 'web/www/horas/horas.dialog'), encoding='utf-8').read()
+        extra_path = os.path.join(n.ROOT, 'web/www/horas/horas.particular.versions')
+        if os.path.isfile(extra_path):
+            dialog += '\n' + open(extra_path, encoding='utf-8').read()
         for v in man['versions']:
             self.assertIn(v, dialog, v + ' missing from horas.dialog [versions]')
             self.assertIn(v, rows)

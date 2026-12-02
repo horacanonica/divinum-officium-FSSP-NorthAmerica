@@ -1,0 +1,7 @@
+12-13=12-12s~12-13r;;NAP-dio-phoenix
+12-13=12-12s~12-13r;;NAP-dio-colorado-springs
+12-13=12-12s~12-13r;;NAP-dio-venice
+12-13=12-12s~12-13r;;NAP-dio-dallas
+12-13=12-12s~12-13r;;NAP-site-denton-olgs-seminary
+04-06=03-21nl1;;NAP-site-fort-worth-st-benedict
+04-06=03-21nl1;;NAP-site-chesapeake-st-benedict

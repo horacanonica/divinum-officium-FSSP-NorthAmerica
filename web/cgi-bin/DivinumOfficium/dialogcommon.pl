@@ -40,6 +40,23 @@ sub getdialog {
     $datafolder =~ /(missa|horas)$/;
     %_dialog = %{setupstring('', "$1.dialog")};
     foreach (keys %_dialog) { chomp($_dialog{$_}) }
+    # Fork version names belong to the Office. The Mass dialog never listed
+    # them; appending them there would make the Mass follow particular
+    # kalendars, which it did not do before this move.
+    my $extra = "$Bin/../../www/horas/horas.particular.versions";
+    if ($1 eq 'horas' && open my $ef, '<:encoding(UTF-8)', $extra) {
+      my $add = <$ef>;
+      close $ef;
+      if ($add) {
+        chomp $add;
+        $add =~ s/^\s+|\s+$//g;
+        if ($add ne '') {
+          my %have = map { $_ => 1 } split /,/, ($_dialog{versions} || '');
+          my @new = grep { $_ ne '' && !$have{$_} } split /,/, $add;
+          $_dialog{versions} .= ',' . join(',', @new) if @new;
+        }
+      }
+    }
     $_dialog{'loaded'} = 1;
   }
   chomp($_dialog{$name});

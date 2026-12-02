@@ -29,6 +29,12 @@ sub load_data_data {
   if (@lines == 0) { die "Can't open $datafolder/data.txt"; }
   shift @lines;
 
+  # Fork calendars (FSSP, USA, parishes) live in a second file so data.txt can
+  # stay identical to upstream. A row here overrides the same name in data.txt.
+  my @particular = do_read("$datafolder/data.particular.txt");
+  shift @particular if @particular && $particular[0] =~ /^version,/;
+  push @lines, @particular;
+
   foreach (@lines) {
     my ($ver, $kal, $tra, $str, $base, $tbase) = split(/,/);
     $_data{$ver}{kalendar} = $kal;
@@ -97,7 +103,10 @@ sub load_tempora {
   unless (is_cached($cache_key)) {
 
     my (@tempora) = ();
+    my $general = !$dioecesis || $dioecesis eq 'Generale';
     my @lines = load_transfer_file($dioecesis, 0, 'Tempora');
+    # Fork Holy Family (and any other NAP tempora) lines. File is Tempora/Particular.txt.
+    push @lines, load_transfer_file('Particular', 0, 'Tempora') if $general;
 
     foreach (@lines) {
       my ($line, $ver) = split(/\s*;;\s*/);
@@ -134,6 +143,7 @@ sub load_transfers {
 
     my @lines = load_transfer_file($letters[$letter], $isleap, $type, $dioecesis);
 
+    my $easter_code = $easter;
     push(@lines, load_transfer_file($easter, $isleap, $type, $dioecesis));
 
     if ($isleap) {
@@ -146,6 +156,17 @@ sub load_transfers {
       $easter = 401 if $easter == 332;
       push(@lines, load_transfer_file($letters[$letter - 6], 2, $type, $dioecesis));
       push(@lines, load_transfer_file($easter, 2, $type, $dioecesis));
+    }
+
+    # Fork lines (NAP parish transfers, Sacramento dedication). Same file names,
+    # under Transfer/Particular or Stransfer/Particular. The ;; tag still decides
+    # which calendar sees the line. Missing files yield an empty list.
+    push(@lines, load_transfer_file($letters[$letter], $isleap, $type, 'Particular'));
+    push(@lines, load_transfer_file($easter_code, $isleap, $type, 'Particular'));
+    if ($isleap) {
+      push(@lines, load_transfer_file($easter_code . 'bis', 0, $type, 'Particular'));
+      push(@lines, load_transfer_file($letters[$letter - 6], 2, $type, 'Particular'));
+      push(@lines, load_transfer_file($easter, 2, $type, 'Particular'));
     }
 
     my (@transfer) = ();
