@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-11-01T15:05:13Z",
+  "updated": "2026-12-02T02:05:27Z",
   "languages": "Latin",
   "variants": [
     {
@@ -15,8 +15,8 @@
   "fingerprint": "v2",
   "rubrics": "1960",
   "window": {
-    "start": "2026-11",
-    "end": "2028-11",
+    "start": "2026-12",
+    "end": "2028-12",
     "years": [
       2026,
       2027,
@@ -9345,13 +9345,13 @@
       "place": "Quincy, Illinois",
       "built": {
         "2026": {
-          "la": "79fb53baf0a012ee667738e0a0337eb4f57c67b13450552ed943fe95b075ce9b"
+          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
         },
         "2027": {
-          "la": "79fb53baf0a012ee667738e0a0337eb4f57c67b13450552ed943fe95b075ce9b"
+          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
         },
         "2028": {
-          "la": "79fb53baf0a012ee667738e0a0337eb4f57c67b13450552ed943fe95b075ce9b"
+          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
         }
       },
       "files": [
@@ -9359,21 +9359,21 @@
           "type": "year",
           "year": 2026,
           "name": "quincy-2026-la.epub",
-          "bytes": 14814738,
+          "bytes": 14814598,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "quincy-2027-la.epub",
-          "bytes": 14814974,
+          "bytes": 14814837,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "quincy-2028-la.epub",
-          "bytes": 14845424,
+          "bytes": 14844791,
           "variant": "la"
         }
       ],
@@ -9390,7 +9390,7 @@
           "date": "12-02",
           "name": "Anniversarium Dedicationis Ecclesiae Cathedralis Quincyensis",
           "class": "I",
-          "kind": "elevated"
+          "kind": "proper"
         },
         {
           "layer": "This calendar",
