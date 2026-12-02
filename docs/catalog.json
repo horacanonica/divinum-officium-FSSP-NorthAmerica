@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-02T06:23:45Z",
+  "updated": "2026-12-02T20:15:17Z",
   "languages": "Latin",
   "variants": [
     {
@@ -43,13 +43,13 @@
       "place": "General calendar of the Fraternity",
       "built": {
         "2026": {
-          "la": "9942233df546083f33fd074f81241476f7561672e508e1e171b6abb6aa9348e7"
+          "la": "7f32f2aae3a18fa359a5a452d6d849f8bf529ba1ee4eca68e4e43dc87513855c"
         },
         "2027": {
-          "la": "9942233df546083f33fd074f81241476f7561672e508e1e171b6abb6aa9348e7"
+          "la": "7f32f2aae3a18fa359a5a452d6d849f8bf529ba1ee4eca68e4e43dc87513855c"
         },
         "2028": {
-          "la": "9942233df546083f33fd074f81241476f7561672e508e1e171b6abb6aa9348e7"
+          "la": "7f32f2aae3a18fa359a5a452d6d849f8bf529ba1ee4eca68e4e43dc87513855c"
         }
       },
       "files": [
@@ -57,21 +57,21 @@
           "type": "year",
           "year": 2026,
           "name": "fssp-2026-la.epub",
-          "bytes": 14800788,
+          "bytes": 14800789,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "fssp-2027-la.epub",
-          "bytes": 14803645,
+          "bytes": 14803646,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "fssp-2028-la.epub",
-          "bytes": 14833358,
+          "bytes": 14833359,
           "variant": "la"
         }
       ],
@@ -107,13 +107,13 @@
       "place": "FSSP calendar for the United States",
       "built": {
         "2026": {
-          "la": "3178a55789b013b85d837df2481da471b40c0991b92cffbbc58ee7b618b2ae8a"
+          "la": "1f199bbf5d9c00fddc1fc2d40acb5abda7d31257be63bec0f21c51e89bb670e7"
         },
         "2027": {
-          "la": "3178a55789b013b85d837df2481da471b40c0991b92cffbbc58ee7b618b2ae8a"
+          "la": "1f199bbf5d9c00fddc1fc2d40acb5abda7d31257be63bec0f21c51e89bb670e7"
         },
         "2028": {
-          "la": "3178a55789b013b85d837df2481da471b40c0991b92cffbbc58ee7b618b2ae8a"
+          "la": "1f199bbf5d9c00fddc1fc2d40acb5abda7d31257be63bec0f21c51e89bb670e7"
         }
       },
       "files": [
@@ -128,7 +128,7 @@
           "type": "year",
           "year": 2027,
           "name": "fssp-usa-2027-la.epub",
-          "bytes": 14807421,
+          "bytes": 14807422,
           "variant": "la"
         },
         {
@@ -206,13 +206,13 @@
       "place": "Denver, Colorado",
       "built": {
         "2026": {
-          "la": "d0d27a32bee0b7709babd63d4a64a0baaed4197e0852e00b037a5e6160fe996d"
+          "la": "0a3dca69d4e3620c12ed3ba4972fa0561842b33be07b9ab12cb0c9855bc5ae22"
         },
         "2027": {
-          "la": "d0d27a32bee0b7709babd63d4a64a0baaed4197e0852e00b037a5e6160fe996d"
+          "la": "0a3dca69d4e3620c12ed3ba4972fa0561842b33be07b9ab12cb0c9855bc5ae22"
         },
         "2028": {
-          "la": "d0d27a32bee0b7709babd63d4a64a0baaed4197e0852e00b037a5e6160fe996d"
+          "la": "0a3dca69d4e3620c12ed3ba4972fa0561842b33be07b9ab12cb0c9855bc5ae22"
         }
       },
       "files": [
@@ -220,14 +220,14 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-denver-2026-la.epub",
-          "bytes": 14811963,
+          "bytes": 14811962,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-denver-2027-la.epub",
-          "bytes": 14813705,
+          "bytes": 14813703,
           "variant": "la"
         },
         {
@@ -312,13 +312,13 @@
       "place": "Los Angeles, California",
       "built": {
         "2026": {
-          "la": "f8155e2a129ec872e4820aeaa6800ccb9c36d647c197c3a8150b26ef53741c22"
+          "la": "ddcb09de9d413de4d9f7783ff52448185955b5270ccade0c0dfd7e5a28e139b9"
         },
         "2027": {
-          "la": "f8155e2a129ec872e4820aeaa6800ccb9c36d647c197c3a8150b26ef53741c22"
+          "la": "ddcb09de9d413de4d9f7783ff52448185955b5270ccade0c0dfd7e5a28e139b9"
         },
         "2028": {
-          "la": "f8155e2a129ec872e4820aeaa6800ccb9c36d647c197c3a8150b26ef53741c22"
+          "la": "ddcb09de9d413de4d9f7783ff52448185955b5270ccade0c0dfd7e5a28e139b9"
         }
       },
       "files": [
@@ -326,21 +326,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-los-angeles-2026-la.epub",
-          "bytes": 14812293,
+          "bytes": 14812292,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-los-angeles-2027-la.epub",
-          "bytes": 14815000,
+          "bytes": 14815001,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-los-angeles-2028-la.epub",
-          "bytes": 14848840,
+          "bytes": 14848841,
           "variant": "la"
         }
       ],
@@ -425,13 +425,13 @@
       "place": "Seattle, Washington",
       "built": {
         "2026": {
-          "la": "aed6d1e9bf090c5480f4260e8f8d6d5e652dce6d0f7ec4185539e70463c34b42"
+          "la": "19245ca1addbd1e0ce65def06474efea05fe874929b44adfb15a117b7ef7231a"
         },
         "2027": {
-          "la": "aed6d1e9bf090c5480f4260e8f8d6d5e652dce6d0f7ec4185539e70463c34b42"
+          "la": "19245ca1addbd1e0ce65def06474efea05fe874929b44adfb15a117b7ef7231a"
         },
         "2028": {
-          "la": "aed6d1e9bf090c5480f4260e8f8d6d5e652dce6d0f7ec4185539e70463c34b42"
+          "la": "19245ca1addbd1e0ce65def06474efea05fe874929b44adfb15a117b7ef7231a"
         }
       },
       "files": [
@@ -439,14 +439,14 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-seattle-2026-la.epub",
-          "bytes": 14811139,
+          "bytes": 14811141,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-seattle-2027-la.epub",
-          "bytes": 14815728,
+          "bytes": 14815730,
           "variant": "la"
         },
         {
@@ -538,13 +538,13 @@
       "place": "Boise, Idaho",
       "built": {
         "2026": {
-          "la": "485d12f624d23cf61fed4f7f4b2fcfbca1c5372ac1720e8883f74fbffdec180f"
+          "la": "5663bc2667e6bdd55329c132f70290c7b288c3015aea1a314590c64541a12cb1"
         },
         "2027": {
-          "la": "485d12f624d23cf61fed4f7f4b2fcfbca1c5372ac1720e8883f74fbffdec180f"
+          "la": "5663bc2667e6bdd55329c132f70290c7b288c3015aea1a314590c64541a12cb1"
         },
         "2028": {
-          "la": "485d12f624d23cf61fed4f7f4b2fcfbca1c5372ac1720e8883f74fbffdec180f"
+          "la": "5663bc2667e6bdd55329c132f70290c7b288c3015aea1a314590c64541a12cb1"
         }
       },
       "files": [
@@ -552,21 +552,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-boise-2026-la.epub",
-          "bytes": 14806812,
+          "bytes": 14806811,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-boise-2027-la.epub",
-          "bytes": 14810911,
+          "bytes": 14810910,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-boise-2028-la.epub",
-          "bytes": 14844413,
+          "bytes": 14844411,
           "variant": "la"
         }
       ],
@@ -651,13 +651,13 @@
       "place": "Colorado Springs, Colorado",
       "built": {
         "2026": {
-          "la": "2cffdad894ccabf3b2346d3f09a06e798cdd7334021c57156ca12fc6a4b73e4b"
+          "la": "c0c8056eed4f052931da97b33a09a3e261e03246f3090f23771bbeb590c0fb93"
         },
         "2027": {
-          "la": "2cffdad894ccabf3b2346d3f09a06e798cdd7334021c57156ca12fc6a4b73e4b"
+          "la": "c0c8056eed4f052931da97b33a09a3e261e03246f3090f23771bbeb590c0fb93"
         },
         "2028": {
-          "la": "2cffdad894ccabf3b2346d3f09a06e798cdd7334021c57156ca12fc6a4b73e4b"
+          "la": "c0c8056eed4f052931da97b33a09a3e261e03246f3090f23771bbeb590c0fb93"
         }
       },
       "files": [
@@ -672,14 +672,14 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-colorado-springs-2027-la.epub",
-          "bytes": 14813634,
+          "bytes": 14813635,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-colorado-springs-2028-la.epub",
-          "bytes": 14854119,
+          "bytes": 14854118,
           "variant": "la"
         }
       ],
@@ -757,13 +757,13 @@
       "place": "Fresno, California",
       "built": {
         "2026": {
-          "la": "7ab2a67a999050998f5e2556ba613064036737fef80aebd83a6688e5c4f4a368"
+          "la": "3cbeb8e60c7005081d0af8416656df6ee73793e56d55d24f6e7039a8fe27a12c"
         },
         "2027": {
-          "la": "7ab2a67a999050998f5e2556ba613064036737fef80aebd83a6688e5c4f4a368"
+          "la": "3cbeb8e60c7005081d0af8416656df6ee73793e56d55d24f6e7039a8fe27a12c"
         },
         "2028": {
-          "la": "7ab2a67a999050998f5e2556ba613064036737fef80aebd83a6688e5c4f4a368"
+          "la": "3cbeb8e60c7005081d0af8416656df6ee73793e56d55d24f6e7039a8fe27a12c"
         }
       },
       "files": [
@@ -771,21 +771,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-fresno-2026-la.epub",
-          "bytes": 14812940,
+          "bytes": 14812939,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-fresno-2027-la.epub",
-          "bytes": 14817265,
+          "bytes": 14817266,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-fresno-2028-la.epub",
-          "bytes": 14846556,
+          "bytes": 14846557,
           "variant": "la"
         }
       ],
@@ -870,13 +870,13 @@
       "place": "Phoenix, Arizona",
       "built": {
         "2026": {
-          "la": "95d36a3ec0821b0e763084cabffc656945e93b21f966e1383d1114e79f177a77"
+          "la": "4641b6e0b33aa234883389e20523bb618851f90d0af8c0d7d33772b3248b9b45"
         },
         "2027": {
-          "la": "95d36a3ec0821b0e763084cabffc656945e93b21f966e1383d1114e79f177a77"
+          "la": "4641b6e0b33aa234883389e20523bb618851f90d0af8c0d7d33772b3248b9b45"
         },
         "2028": {
-          "la": "95d36a3ec0821b0e763084cabffc656945e93b21f966e1383d1114e79f177a77"
+          "la": "4641b6e0b33aa234883389e20523bb618851f90d0af8c0d7d33772b3248b9b45"
         }
       },
       "files": [
@@ -884,14 +884,14 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-phoenix-2026-la.epub",
-          "bytes": 14811780,
+          "bytes": 14811781,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-phoenix-2027-la.epub",
-          "bytes": 14814653,
+          "bytes": 14814654,
           "variant": "la"
         },
         {
@@ -976,13 +976,13 @@
       "place": "San Diego, California",
       "built": {
         "2026": {
-          "la": "37371153b8cf1a047fba103a2045c2c1697c8667d70e206e3d340adf1e9636eb"
+          "la": "2b96a0e735a40c08a036ffc3d970859a81e89423f0f8746b1d63902cff571f4c"
         },
         "2027": {
-          "la": "37371153b8cf1a047fba103a2045c2c1697c8667d70e206e3d340adf1e9636eb"
+          "la": "2b96a0e735a40c08a036ffc3d970859a81e89423f0f8746b1d63902cff571f4c"
         },
         "2028": {
-          "la": "37371153b8cf1a047fba103a2045c2c1697c8667d70e206e3d340adf1e9636eb"
+          "la": "2b96a0e735a40c08a036ffc3d970859a81e89423f0f8746b1d63902cff571f4c"
         }
       },
       "files": [
@@ -1004,7 +1004,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-san-diego-2028-la.epub",
-          "bytes": 14845817,
+          "bytes": 14845818,
           "variant": "la"
         }
       ],
@@ -1082,13 +1082,13 @@
       "place": "Colorado Springs, Colorado",
       "built": {
         "2026": {
-          "la": "13b4525cf4dde259acbdb99643b7f103ddac0ccf8e554b6ba0efc642a4938bfc"
+          "la": "a48232ed645a9c1d1dbb89c695809144608cad7b11e32b8357e7b3e446b90d5d"
         },
         "2027": {
-          "la": "13b4525cf4dde259acbdb99643b7f103ddac0ccf8e554b6ba0efc642a4938bfc"
+          "la": "a48232ed645a9c1d1dbb89c695809144608cad7b11e32b8357e7b3e446b90d5d"
         },
         "2028": {
-          "la": "13b4525cf4dde259acbdb99643b7f103ddac0ccf8e554b6ba0efc642a4938bfc"
+          "la": "a48232ed645a9c1d1dbb89c695809144608cad7b11e32b8357e7b3e446b90d5d"
         }
       },
       "files": [
@@ -1096,21 +1096,21 @@
           "type": "year",
           "year": 2026,
           "name": "immaculate-conception-colorado-springs-co-2026-la.epub",
-          "bytes": 14809915,
+          "bytes": 14809914,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "immaculate-conception-colorado-springs-co-2027-la.epub",
-          "bytes": 14813714,
+          "bytes": 14813715,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "immaculate-conception-colorado-springs-co-2028-la.epub",
-          "bytes": 14854199,
+          "bytes": 14854201,
           "variant": "la"
         }
       ],
@@ -1188,13 +1188,13 @@
       "place": "Edmonds, Washington",
       "built": {
         "2026": {
-          "la": "571cd062b6342190a882c3727138604863bf1656ab4f33c8cef7b7981734b60d"
+          "la": "520be7d4942f88d2e66c06cbf6e5900622cb9012237628b61c0dd24ff7cc2598"
         },
         "2027": {
-          "la": "571cd062b6342190a882c3727138604863bf1656ab4f33c8cef7b7981734b60d"
+          "la": "520be7d4942f88d2e66c06cbf6e5900622cb9012237628b61c0dd24ff7cc2598"
         },
         "2028": {
-          "la": "571cd062b6342190a882c3727138604863bf1656ab4f33c8cef7b7981734b60d"
+          "la": "520be7d4942f88d2e66c06cbf6e5900622cb9012237628b61c0dd24ff7cc2598"
         }
       },
       "files": [
@@ -1216,7 +1216,7 @@
           "type": "year",
           "year": 2028,
           "name": "north-american-martyrs-church-edmonds-wa-2028-la.epub",
-          "bytes": 14850132,
+          "bytes": 14850131,
           "variant": "la"
         }
       ],
@@ -1301,13 +1301,13 @@
       "place": "Littleton, Colorado",
       "built": {
         "2026": {
-          "la": "be6e826c4366bca3f31b7b34621342436b05cd9b4a583cba7cad4d77ffad0af2"
+          "la": "ce52e5d9737b0b8c9f0e77471d14f1ba1e39b6ca6f9ee199b1ccabedf6bbbca6"
         },
         "2027": {
-          "la": "be6e826c4366bca3f31b7b34621342436b05cd9b4a583cba7cad4d77ffad0af2"
+          "la": "ce52e5d9737b0b8c9f0e77471d14f1ba1e39b6ca6f9ee199b1ccabedf6bbbca6"
         },
         "2028": {
-          "la": "be6e826c4366bca3f31b7b34621342436b05cd9b4a583cba7cad4d77ffad0af2"
+          "la": "ce52e5d9737b0b8c9f0e77471d14f1ba1e39b6ca6f9ee199b1ccabedf6bbbca6"
         }
       },
       "files": [
@@ -1414,13 +1414,13 @@
       "place": "San Diego, California",
       "built": {
         "2026": {
-          "la": "e37ef05f488072333523a568f438b3332918960081e18e10a5d0627de0bd2f30"
+          "la": "e7d27e828b0b4103f0250d1ba6f28671f957785268c73abe014edd0d4742ac4e"
         },
         "2027": {
-          "la": "e37ef05f488072333523a568f438b3332918960081e18e10a5d0627de0bd2f30"
+          "la": "e7d27e828b0b4103f0250d1ba6f28671f957785268c73abe014edd0d4742ac4e"
         },
         "2028": {
-          "la": "e37ef05f488072333523a568f438b3332918960081e18e10a5d0627de0bd2f30"
+          "la": "e7d27e828b0b4103f0250d1ba6f28671f957785268c73abe014edd0d4742ac4e"
         }
       },
       "files": [
@@ -1435,14 +1435,14 @@
           "type": "year",
           "year": 2027,
           "name": "st-anne-church-san-diego-ca-2027-la.epub",
-          "bytes": 14814733,
+          "bytes": 14814734,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-anne-church-san-diego-ca-2028-la.epub",
-          "bytes": 14846029,
+          "bytes": 14846030,
           "variant": "la"
         }
       ],
@@ -1527,13 +1527,13 @@
       "place": "Clarkdale, Arizona",
       "built": {
         "2026": {
-          "la": "ef7cdfab41051c58f5cf5090840f7cfbad7d8886be2da6afbf7197976ae60fdb"
+          "la": "d0f8952434c1db83c8fc21961b3cfd82058e2635ed333c2d51c24beabe0fe7d8"
         },
         "2027": {
-          "la": "ef7cdfab41051c58f5cf5090840f7cfbad7d8886be2da6afbf7197976ae60fdb"
+          "la": "d0f8952434c1db83c8fc21961b3cfd82058e2635ed333c2d51c24beabe0fe7d8"
         },
         "2028": {
-          "la": "ef7cdfab41051c58f5cf5090840f7cfbad7d8886be2da6afbf7197976ae60fdb"
+          "la": "d0f8952434c1db83c8fc21961b3cfd82058e2635ed333c2d51c24beabe0fe7d8"
         }
       },
       "files": [
@@ -1548,7 +1548,7 @@
           "type": "year",
           "year": 2027,
           "name": "st-cecilia-church-clarkdale-az-2027-la.epub",
-          "bytes": 14818063,
+          "bytes": 14818059,
           "variant": "la"
         },
         {
@@ -1640,13 +1640,13 @@
       "place": "Tacoma, Washington",
       "built": {
         "2026": {
-          "la": "ffebbc796f7c170e84d448602d97b0f8602cedc394b364a26bb36bff8e6be05b"
+          "la": "62bf7726ad50742b7402c7ef929606d0ee41f517ae255932400d10945a6c08c6"
         },
         "2027": {
-          "la": "ffebbc796f7c170e84d448602d97b0f8602cedc394b364a26bb36bff8e6be05b"
+          "la": "62bf7726ad50742b7402c7ef929606d0ee41f517ae255932400d10945a6c08c6"
         },
         "2028": {
-          "la": "ffebbc796f7c170e84d448602d97b0f8602cedc394b364a26bb36bff8e6be05b"
+          "la": "62bf7726ad50742b7402c7ef929606d0ee41f517ae255932400d10945a6c08c6"
         }
       },
       "files": [
@@ -1654,21 +1654,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-joseph-church-tacoma-wa-2026-la.epub",
-          "bytes": 14811179,
+          "bytes": 14811177,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-joseph-church-tacoma-wa-2027-la.epub",
-          "bytes": 14815769,
+          "bytes": 14815768,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-joseph-church-tacoma-wa-2028-la.epub",
-          "bytes": 14843634,
+          "bytes": 14843633,
           "variant": "la"
         }
       ],
@@ -1910,6 +1910,13 @@
           "layer": "This calendar",
           "date": "03-17",
           "name": "S. Patricii Episcopi Confessoris",
+          "class": "I",
+          "kind": "proper"
+        },
+        {
+          "layer": "This calendar",
+          "date": "06-30",
+          "name": "In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis",
           "class": "I",
           "kind": "proper"
         },
