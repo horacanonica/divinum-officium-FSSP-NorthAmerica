@@ -1,7 +1,7 @@
 use strict;
 use warnings;
 
-use Test::Simple tests => 2;
+use Test::Simple tests => 3;
 
 our (
   $version, $hora, $dayofweek, $vespera, $winner, $rule, $communerule,
@@ -47,6 +47,18 @@ $label = '';
 %winner2 = ();
 my $saturday = psalmi_minor('Latin');
 ok($saturday->[0] =~ /Psalm 6/, 'Saturday First Vespers retains Saturday Compline psalms');
+
+# Compline after First Vespers of a 1st-class feast is of Sunday (Rubrics 167b).
+$winner = 'Sancti/01-01';
+$rule = 'Psalmi Dominica';
+$rank = 6;
+%winner = (
+  Rank => 'Festum;;Duplex I classis;;6',
+  Rule => '',
+  'Ant Completorium1' => '',
+);
+my $feast = psalmi_minor('Latin');
+ok($feast->[0] =~ /Psalm 0/, 'First Vespers of a 1st-class feast uses Sunday Compline psalms');
 
 # Sunday after Second Vespers continues to use the Sunday Compline psalmody.
 $dayofweek = 0;
