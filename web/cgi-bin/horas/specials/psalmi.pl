@@ -90,11 +90,11 @@ sub psalmi_minor {
   } else {
     @psalmi = split("\n", $psalmi{$hora});
 
-    # Compline belongs to the liturgical day already begun at Vespers: when
-    # tonight's Vespers were First Vespers of tomorrow, Compline takes
-    # tomorrow's weekday psalms, not tonight's civil weekday.
-    my $completoriumDow = ($hora eq 'Completorium' && $vespera == 1) ? ($dayofweek + 1) % 7 : $dayofweek;
-    my $i = 2 * $completoriumDow;
+    my $i = 2 * $dayofweek;
+
+    if ($hora eq 'Completorium' && $dayofweek == 6 && $winner{Rank} =~ /Dominica/i && $dayname[0] !~ /Nat/) {
+      $i = 12;
+    }
 
     if ( $rule =~ /Psalmi\s*(minores)*\s*Dominica/i
       || $communerule =~ /Psalmi\s*(minores)*\s*Dominica/i && $rule !~ /Psalmi\s*(?:minores)*\s*ex Psalterio/i)
@@ -112,9 +112,12 @@ sub psalmi_minor {
           && $hora ne 'Completorium')
       )
     ) {
-      $i = 2 * $completoriumDow;
+      $i = 2 * $dayofweek;
     }
 
+    if ($hora eq 'Completorium' && $dayofweek == 6 && $winner{Rank} =~ /Dominica/i && $dayname[0] !~ /Nat/) {
+      $i = 12;
+    }
     $ant = chompd($psalmi[$i]);
     $psalms = chompd($psalmi[$i + 1]);
     if (($version =~ /196/ && $psalms =~ /117/ && $laudes == 2) || $rule =~ /Prima=53/i) { $psalms =~ s/117/53/; }
