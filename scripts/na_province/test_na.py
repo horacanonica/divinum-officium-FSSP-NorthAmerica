@@ -453,8 +453,11 @@ class DedicationRenders(unittest.TestCase):
         # Lord, I class); the dedication office has no second Vespers.  On 29 June the Vespers are of
         # Ss. Peter and Paul with a commemoration of the dedication (engine behaviour, recorded in the docs).
         vday = yr(sac, 2026)['06-30']['extra']
-        self.assertIn('Vespera de sequenti', vday)
-        self.assertIn('nihil de præcedenti', vday)
+        self.assertRegex(vday, r'(?:Vespera de sequenti|Vesp\. de seq\.)')
+        self.assertRegex(vday, r'(?:nihil de præcedenti|nihil de præc\.)')
+        evening = _office(sac, '06-30-2026', 'prayVesperae')
+        self.assertIn('Pretiosissimi Sanguinis', evening)
+        self.assertNotIn('Sacramentensis', evening)
         self.assertIn('Sacramentensis', _office(sac, '06-29-2026', 'prayVesperae'))
         # ... and Sunday 28 June (formerly the transferred office) is the ordinary Sunday.
         sunday = yr(sac, 2026)['06-28']

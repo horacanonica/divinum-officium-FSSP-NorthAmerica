@@ -3,7 +3,7 @@
 
 Writes only a diff report. Exit 0 when nothing differs.
 """
-import argparse, gzip, hashlib, json, os, sys
+import argparse, gzip, hashlib, json, os, re, sys
 from queue import Empty
 from multiprocessing import get_context
 
@@ -16,6 +16,34 @@ spec.loader.exec_module(cap)
 ROOT = os.path.join(os.path.dirname(__file__))
 ORDO = os.path.join(ROOT, 'ordo')
 TEXT = os.path.join(ROOT, 'text')
+
+
+# These delimiters separate a Latin rank from the title on the first line.
+# Do not normalize subsequent liturgical text, punctuation, ranks or titles.
+_TITLE_RANK = re.compile(r'(?<=\S)(?: ~ |\u2003)(?=(?:[IVX]+\. classis)(?:$|[ ;,]))')
+
+
+def normalize_title_rank_separator(text):
+    title, nl, body = text.partition('\n')
+    return _TITLE_RANK.sub('\u2003', title, count=1) + nl + body
+
+
+def text_diff_record(version, date, rite, lang, expected, digest, before, after):
+    """Show the first remaining difference; retain both strict raw hashes."""
+    left = normalize_title_rank_separator(before)
+    right = normalize_title_rank_separator(after)
+    if left == right:
+        return 'TEXT-RANK-SEPARATOR %s %s %s %s\n  base %s\n  now  %s' % (
+            version, date, rite, lang, expected, digest)
+    offset = 0
+    limit = min(len(left), len(right))
+    while offset < limit and left[offset] == right[offset]:
+        offset += 1
+    start, end = max(0, offset - 80), offset + 200
+    return 'TEXT %s %s %s %s\n  base %s %s\n  now  %s %s' % (
+        version, date, rite, lang, expected,
+        json.dumps(left[start:end], ensure_ascii=False), digest,
+        json.dumps(right[start:end], ensure_ascii=False))
 
 
 def check_version(port, version, kal, q):
@@ -64,16 +92,8 @@ def check_version(port, version, kal, q):
             after = cap.strip(page)
             digest = hashlib.sha256(after.encode('utf-8')).hexdigest()
             if expected != digest:
-                # First differing character, with surrounding context. This is
-                # diagnostic evidence; hashes still govern the full comparison.
-                offset = 0
-                while offset < min(len(before), len(after)) and before[offset] == after[offset]:
-                    offset += 1
-                start, end = max(0, offset - 80), offset + 200
-                diffs.append('TEXT %s %s %s %s\n  base %s %s\n  now %s %s' % (
-                    version, date, rite, lang, expected,
-                    json.dumps(before[start:end], ensure_ascii=False), digest,
-                    json.dumps(after[start:end], ensure_ascii=False)))
+                diffs.append(text_diff_record(
+                    version, date, rite, lang, expected, digest, before, after))
     if not seen:
         raise ValueError('no captured text keys')
     q.put((version, diffs))
