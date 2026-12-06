@@ -1,0 +1,60 @@
+name: Temporary 1960 n.105 integration test
+
+on:
+  push:
+    branches:
+      - test/concurrence-n105-20261206
+
+permissions:
+  contents: read
+
+jobs:
+  concurrence-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out test branch and base history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Perl
+        uses: shogo82148/actions-setup-perl@v1
+        with:
+          perl-version: '5.40'
+
+      - name: Install repository Perl dependencies
+        run: cpanm --installdeps --verbose .
+
+      - name: Run existing unit tests
+        run: prove -r -I web/cgi-bin/ t
+
+      - name: Run focused all-hours regression for December 12–13, 2026
+        env:
+          BASE_SHA: ${{ github.event.before }}
+          TEST_SHA: ${{ github.sha }}
+        run: |
+          regress/scripts/generate-diff.sh "$BASE_SHA" "$TEST_SHA" <(echo "12-12-2026:12-13-2026") 1960
+
+      - name: Capture Saturday Vespers and Compline from both revisions
+        env:
+          BASE_SHA: ${{ github.event.before }}
+        run: |
+          mkdir -p integration-output/base integration-output/test
+          git worktree add /tmp/do-base "$BASE_SHA"
+          for spec in "12-12-2026 Vespera" "12-12-2026 Completorium" "12-13-2026 Vespera"; do
+            set -- $spec
+            date="$1"
+            hour="$2"
+            perl "/tmp/do-base/web/cgi-bin/horas/officium.pl" \
+              "version=Rubrics 1960" "command=pray$hour" "date=$date" \
+              > "integration-output/base/$date-$hour.html"
+            perl "web/cgi-bin/horas/officium.pl" \
+              "version=Rubrics 1960" "command=pray$hour" "date=$date" \
+              > "integration-output/test/$date-$hour.html"
+          done
+
+      - name: Upload generated Office outputs for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: concurrence-n105-generated-offices
+          path: integration-output/
