@@ -30,7 +30,7 @@ jobs:
 
       - name: Run focused all-hours regression for December 12–13, 2026
         env:
-          BASE_SHA: ${{ github.event.before }}
+          BASE_SHA: b36b29d17c0fc4f5ca8c22aa93cab05a132b0a1f
           TEST_SHA: ${{ github.sha }}
         run: |
           regress/scripts/generate-diff.sh "$BASE_SHA" "$TEST_SHA" <(echo "12-12-2026:12-13-2026") 1960
