@@ -41,6 +41,29 @@ class OpenQuestionMarker(unittest.TestCase):
         self.assertFalse(n.is_open({'note': 'ANSWERED'}))
 
 
+class ParticularOverlaySources(unittest.TestCase):
+    def test_all_local_versions_have_registry_and_menu_entries(self):
+        from pathlib import Path
+        base = Path(n.TAB)
+        local = (base / 'data.particular.txt').read_text(encoding='utf-8').splitlines()[1:]
+        versions = [l.split(',', 1)[0] for l in local if l and not l.startswith('#')]
+        menu = (Path(n.ROOT) / 'web/www/horas/horas.particular.versions').read_text(encoding='utf-8').strip().split(',')
+        self.assertEqual(menu, versions)
+        self.assertEqual(len(versions), len(set(versions)))
+        for path in ('web/www/horas/horas.dialog', 'web/www/missa/missa.dialog'):
+            stock = (Path(n.ROOT) / path).read_text(encoding='utf-8').splitlines()
+            self.assertFalse(set(versions) & set(stock[stock.index('[versions]') + 1].split(',')))
+        rows = n.read_data_txt()
+        self.assertEqual(rows['Rubrics 1960 - Sacramento'][4], 'Rubrics 1960 - FSSP USA')
+        self.assertEqual(rows['Rubrics 1960 - Guadalajara'][4], 'Rubrics 1960 - FSSP')
+        self.assertEqual(n.read_kalendar('Sacramento')['06-30'], '06-30s')
+        self.assertEqual(n.read_kalendar('Guadalajara')['10-12'], '10-12g')
+        self.assertEqual(n.read_kalendar('Guadalajara')['12-12'], '12-12s')
+        for path in (base / 'Transfer' / 'Particular').glob('*.txt'):
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?m);;Sacramento\s*$')
+
+
+
 class UsaRegression(unittest.TestCase):
     """The FSSP / USA1960 / FSSP USA output must not change when local layers are added."""
 
@@ -137,6 +160,19 @@ class OrdoSpotChecks(unittest.TestCase):
         v = 'Rubrics 1960 - Sacramento'
         self.assertEqual(self.rank(v, 2026, '12-12')[1], 'I. classis')
         self.assertEqual(self.rank(v, 2026, '03-17')[1], 'I. classis')
+
+    def test_guadalajara_legacy_chain(self):
+        v = 'Rubrics 1960 - Guadalajara'
+        for d, title in (('08-30', 'Ros'), ('10-12', 'Zapopan'),
+                         ('10-22', 'Dedicationis'), ('12-12', 'Guadalupe')):
+            name, rank = self.rank(v, 2026, d)
+            self.assertIn(title, name)
+            self.assertEqual(rank, 'I. classis')
+        # Mexican calendar inherits FSSP but never USA.
+        self.assertEqual(self.rank(v, 2026, '03-07')[1], 'II. classis')
+        for d in ('09-09', '09-26', '10-25', '11-13'):
+            self.assertEqual(self.rank(v, 2026, d),
+                             self.rank('Rubrics 1960 - FSSP', 2026, d))
 
     def test_indianapolis(self):
         v = 'Rubrics 1960 - Archdiocese of Indianapolis'
@@ -361,10 +397,42 @@ class DedicationRenders(unittest.TestCase):
         self.assert_c8(v, '11-15-2026', 'prayLaudes')
         extra = yr(v, 2026)['11-15']['extra']
         self.assertNotIn('Albert', extra)
-        # Sacramento cathedral is kept on the Sunday nearest 30 June (2026: 28 June).
+
+    def test_sacramento_cathedral_dedication_stays_on_30_june(self):
+        # The office stays on the real anniversary, 30 June (a fixed Kalendar line); a Sunday
+        # observance is only an external solemnity, not a transfer of the office
+        # (docs/sacramento-cathedral-dedication.md).  The Sunday-nearest-30-June Transfer lines
+        # (`;;Sacramento`) were removed; see that file to restore them.
+        # https://github.com/horacanonica/divinum-officium-FSSP-NorthAmerica/pull/16
         sac = 'Rubrics 1960 - Sacramento'
-        self.assert_c8(sac, '06-28-2026', 'prayLaudes')
-        self.assertNotIn('Vigilia', yr(sac, 2026)['06-28']['extra'])
+        for y in (2025, 2026, 2027, 2028, 2029, 2030):
+            days = yr(sac, y)
+            self.assertIn('Sacramentensis', days['06-30']['title'], y)
+            self.assertEqual(days['06-30']['rank'], 'I. classis', y)
+            # I class: the ordinary III-class commemoration of St. Paul is omitted (RG 1960 n. 111 a)
+            self.assertNotIn('Pauli', days['06-30']['extra'], y)
+            elsewhere = [d for d, x in days.items() if d != '06-30' and 'Sacramentensis' in x['title']]
+            self.assertEqual(elsewhere, [], '%d: dedication also placed on %s' % (y, elsewhere))
+        # 2026: Tuesday 30 June is the dedication office, ex C8, no saint tail ...
+        for cmd in ('prayMatutinum', 'prayLaudes'):
+            self.assert_c8(sac, '06-30-2026', cmd)
+        self.assert_c8(sac, '06-30-2026', 'praySancta Missa', script='missa/missa.pl')
+        # Vespers: the 30 June evening Vespers are those of 1 July (Precious Blood, a Feast of the
+        # Lord, I class); the dedication office has no second Vespers.  On 29 June the Vespers are of
+        # Ss. Peter and Paul with a commemoration of the dedication (engine behaviour, recorded in the docs).
+        vday = yr(sac, 2026)['06-30']['extra']
+        self.assertIn('Vespera de sequenti', vday)
+        self.assertIn('nihil de præcedenti', vday)
+        self.assertIn('Sacramentensis', _office(sac, '06-29-2026', 'prayVesperae'))
+        # ... and Sunday 28 June (formerly the transferred office) is the ordinary Sunday.
+        sunday = yr(sac, 2026)['06-28']
+        self.assertEqual(sunday['title'], 'Dominica V Post Pentecosten')
+        self.assertNotIn('Sacramentensis', sunday['title'] + sunday['extra'])
+        self.assertNotIn('Sacramentensis', _office(sac, '06-28-2026', 'prayLaudes'))
+        # Sunday 30 June 2030: the I-class dedication still takes the day from the Sunday.
+        self.assertIn('Sacramentensis', yr(sac, 2030)['06-30']['title'])
+        # The parent calendars are untouched.
+        self.assertNotIn('Sacramentensis', ' '.join(x['title'] for x in yr('Rubrics 1960 - FSSP USA', 2026).values()))
 
 
 if __name__ == '__main__':

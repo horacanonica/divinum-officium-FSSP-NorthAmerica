@@ -460,20 +460,11 @@ class Gen:
         # Holy Family and any other NAP tempora lines. The general file is upstream's.
         tp = os.path.join(n.TAB, 'Tempora/Particular.txt')
         open(tp, 'w', encoding='utf-8').write('\n'.join(self.tempora) + ('\n' if self.tempora else ''))
-        # Versions menu: appended to horas.dialog at runtime, not written into it.
+        # Both menus read the supplement at runtime. Include legacy calendars
+        # as well as generated ones; never rewrite an upstream dialog.
         vp = os.path.join(R, 'web/www/horas/horas.particular.versions')
-        open(vp, 'w', encoding='utf-8').write(','.join(all_vers) + '\n')
-        # The missal accepts only versions listed in missa.dialog. Without these
-        # names the Mass falls back to the universal day.
-        mp = os.path.join(R, 'web/www/missa/missa.dialog')
-        mtxt = open(mp, encoding='utf-8').read().split('\n')
-        mi = mtxt.index('[versions]') + 1
-        have = mtxt[mi].split(',')
-        want = [l.split(',', 1)[0] for l in lines if l.startswith('Rubrics 1960 - ')]
-        extra = [v for v in want if v and v not in have]
-        if extra:
-            mtxt[mi] = ','.join(have + extra)
-            open(mp, 'w', encoding='utf-8').write('\n'.join(mtxt))
+        menu_versions = [l.split(',', 1)[0] for l in lines]
+        open(vp, 'w', encoding='utf-8').write(','.join(menu_versions) + '\n')
 
         json.dump({'files': sorted(self.files), 'versions': all_vers}, open(MANIFEST, 'w'), indent=1, ensure_ascii=False)
         json.dump({'tags': self.report['tags'], 'collisions': self.report['collisions'],

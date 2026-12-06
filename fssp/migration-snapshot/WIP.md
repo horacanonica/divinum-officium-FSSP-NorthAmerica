@@ -81,3 +81,30 @@ Resume Tuesday 8 December 2026, after 10:00 AM Pacific. Do not push `master`, do
    - Docker image build only if a daemon can be installed. The image must use the fork `Dockerfile`. If it cannot be built, say so.
 
 4. Push this branch (no force). Open a **draft** pull request to `master` with `ManagePullRequest` (`draft` true, `branch_name` `migration/upstream-overlay-2026-12`, `base_branch` `master`, `skip_branch_prefix_check` true). Do not merge it.
+
+## 6 December follow-up
+
+The migration now includes master through `a43cbc7646` (fixed June 30
+Sacramento dedication, Saturday Compline, RG 105 concurrence, Fly supervisor)
+and upstream through `b1478da49f`. All shared Tabulae calendar/transfer files
+and Office/Mass dialogs match that upstream tree. Local calendars are registered
+from `data.particular.txt`; both book menus use the same optional versions
+supplement, including the 15 legacy calendars. NC.txt and Latin 09-09n.txt are
+back to upstream; the local USA calendar already uses 09-09u. The original
+custom NC rows are preserved in Git history and superseded by the FSSP/USA/
+Sacramento chain. Sacramento's fixed dedication supersedes the seven old
+Sunday transfer lines, which have been removed from the particular tables.
+Guadalajara's calendar and inheritance are unchanged from current master.
+
+Only two deliberate universal liturgical-text patches remain in existing
+upstream web/www files: the Confessor responsory (English C5) and St Vincent
+de Paul's third nocturn (Latin 07-19). These are general corrections, not
+local feast ranks; retain and propose upstream separately if appropriate.
+The complete pre-migration snapshot is still present; no master deployment.
+
+Local isolated concurrence, Compline, version-menu, supervisor, and overlay
+source tests passed. A full engine run is still required; this environment
+lacks Docker and Perl CGI/date dependencies. The 1 December snapshot predates
+the approved June 30, RG 105, Compline and dedication changes and Mass menu
+registration: classify these, upstream text changes, and any unexpected
+differences separately. Do not merge into production until reviewed.

@@ -37,14 +37,13 @@ sub getdialog {
   my ($name) = @_;
 
   if (!$_dialog{'loaded'}) {
-    $datafolder =~ /(missa|horas)$/;
-    %_dialog = %{setupstring('', "$1.dialog")};
+    my ($dialog_type) = $datafolder =~ /(missa|horas)$/;
+    %_dialog = %{setupstring('', "$dialog_type.dialog")};
     foreach (keys %_dialog) { chomp($_dialog{$_}) }
-    # Fork version names belong to the Office. The Mass dialog never listed
-    # them; appending them there would make the Mass follow particular
-    # kalendars, which it did not do before this move.
-    my $extra = "$Bin/../../www/horas/horas.particular.versions";
-    if ($1 eq 'horas' && open my $ef, '<:encoding(UTF-8)', $extra) {
+    # Both Office and Mass use the particular calendars, but keep the
+    # upstream dialogs unchanged. The supplement is optional.
+    my $extra = "$datafolder/../horas/horas.particular.versions";
+    if ($dialog_type && open my $ef, '<:encoding(UTF-8)', $extra) {
       my $add = <$ef>;
       close $ef;
       if ($add) {
