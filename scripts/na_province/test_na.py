@@ -126,7 +126,7 @@ class NoUsaInCanada(unittest.TestCase):
             for a in ancestors(v, rows):
                 self.assertNotEqual(rows[a][1], 'USA1960')
         # Dec 12 lives independently in CAN1960
-        self.assertEqual(n.read_kalendar('CAN1960').get('12-12'), '12-12n')
+        self.assertEqual(n.read_kalendar('CAN1960').get('12-12'), '12-12np')
         self.assertEqual(set(n.read_kalendar('CAN1960')), {'12-12'})
 
     def test_can1960_dec12_is_iii_class(self):

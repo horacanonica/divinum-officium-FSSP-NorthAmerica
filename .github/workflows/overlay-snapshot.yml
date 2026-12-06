@@ -1,0 +1,51 @@
+name: Overlay snapshot comparison
+
+# A difference is a review gate, not automatically a regression: approved
+# master and upstream changes postdate the snapshot. Preserve each report.
+on:
+  pull_request:
+    paths:
+      - 'fssp/migration-snapshot/**'
+      - '.github/workflows/overlay-snapshot.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start candidate engine
+        run: |
+          docker build -t do-engine-image .
+          docker run -d --name do-engine -p 127.0.0.1:8080:8080 do-engine-image
+          for i in $(seq 90); do
+            if curl -sf http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs do-engine
+          exit 1
+      - name: Compare captured Ordines and texts
+        env:
+          PORTS: '8080,8080'
+        run: |
+          status=0
+          python3 -u fssp/migration-snapshot/verify_live.py --shard ${{ matrix.shard }} --shards 12 --report overlay-report.txt || status=$?
+          if [ "$status" = 1 ]; then
+            echo "::warning::Snapshot differs; review the report before merging."
+          elif [ "$status" != 0 ]; then
+            exit "$status"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overlay-report-${{ matrix.shard }}
+          path: overlay-report.txt
+          if-no-files-found: warn

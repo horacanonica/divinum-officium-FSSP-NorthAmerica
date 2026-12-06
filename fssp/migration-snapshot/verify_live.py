@@ -3,7 +3,8 @@
 
 Writes only a diff report. Exit 0 when nothing differs.
 """
-import gzip, hashlib, json, os, sys
+import argparse, gzip, hashlib, json, os, sys
+from queue import Empty
 from multiprocessing import Process, Queue
 
 import importlib.util
@@ -43,24 +44,22 @@ def check_version(port, version, kal, q):
         for line in f:
             r = json.loads(line)
             want[(r['date'], r['rite'], r['lang'])] = r['sha256']
-    for year, md in cap.text_jobs(version, kal):
-        date = '%s-%04d' % (md, year)
-        for lang in cap.languages():
-            for rite in cap.RITES:
-                if rite == 'SanctaMissa':
-                    page = cap.fetch(port, '/cgi-bin/missa/missa.pl', {
-                        'date': date, 'command': 'praySanctaMissa',
-                        'version': version, 'lang2': lang, 'votive': '', 'content': 1,
-                    })
-                else:
-                    page = cap.fetch(port, '/cgi-bin/horas/officium.pl', {
-                        'date': date, 'command': 'pray' + rite,
-                        'version': version, 'lang2': lang, 'votive': '', 'content': 1,
-                    })
-                digest = hashlib.sha256(cap.strip(page).encode('utf-8')).hexdigest()
-                keyt = (date, rite, lang)
-                if want.get(keyt) != digest:
-                    diffs.append('TEXT %s %s %s %s' % (version, date, rite, lang))
+    # Compare exactly the date/hour/language keys actually captured before the
+    # migration, not dates regenerated from a changed calendar or language menu.
+    for (date, rite, lang), expected in want.items():
+        if rite == 'SanctaMissa':
+            page = cap.fetch(port, '/cgi-bin/missa/missa.pl', {
+                'date': date, 'command': 'praySanctaMissa',
+                'version': version, 'lang2': lang, 'votive': '', 'content': 1,
+            })
+        else:
+            page = cap.fetch(port, '/cgi-bin/horas/officium.pl', {
+                'date': date, 'command': 'pray' + rite,
+                'version': version, 'lang2': lang, 'votive': '', 'content': 1,
+            })
+        digest = hashlib.sha256(cap.strip(page).encode('utf-8')).hexdigest()
+        if expected != digest:
+            diffs.append('TEXT %s %s %s %s' % (version, date, rite, lang))
     q.put((version, diffs))
     print('checked', version, 'diffs', len(diffs), flush=True)
 
@@ -88,7 +87,22 @@ def manifest_versions():
 
 def main():
     ports = [int(p) for p in os.environ.get('PORTS', '8080,8081,8082,8083,8084,8085,8086,8087').split(',')]
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--shard', type=int, default=0)
+    parser.add_argument('--shards', type=int, default=1)
+    parser.add_argument('--version', action='append', help='Exact name; repeat to select calendars')
+    parser.add_argument('--report', default=os.path.join(ROOT, 'verify-report.txt'))
+    args = parser.parse_args()
+    if not 0 <= args.shard < args.shards:
+        parser.error('shard must be between zero and shards-1')
     vers = manifest_versions()
+    if args.version:
+        vers = [v for v in vers if v[0] in args.version]
+        if len(vers) != len(set(args.version)):
+            parser.error('unknown calendar name')
+    vers = vers[args.shard::args.shards]
+    if not vers:
+        parser.error('empty calendar selection')
     chunks = [[] for _ in ports]
     for i, item in enumerate(vers):
         chunks[i % len(ports)].append(item)
@@ -105,24 +119,30 @@ def main():
         p = Process(target=run)
         p.start()
         procs.append(p)
-    # collect as they finish; also join
+    # Drain while workers run. Joining before draining can deadlock when a
+    # worker emits a large diff and its queue feeder cannot flush the pipe.
     got = 0
     all_diffs = []
-    # The workers put one result per version, but we join after. Drain after join
-    # so a full queue cannot deadlock: each result is small.
-    for p in procs:
-        p.join()
-    while not q.empty():
-        version, diffs = q.get()
+    while got < len(vers):
+        try:
+            version, diffs = q.get(timeout=5)
+        except Empty:
+            if all(not p.is_alive() for p in procs):
+                break
+            continue
         got += 1
         all_diffs.extend(diffs)
-    report = os.path.join(ROOT, 'verify-report.txt')
+    for p in procs:
+        p.join()
+    report = args.report
     with open(report, 'w', encoding='utf-8') as f:
         f.write('versions %d\ndiffs %d\n' % (got, len(all_diffs)))
         for line in all_diffs:
             f.write(line + '\n')
     print('VERSIONS', got, 'DIFFS', len(all_diffs), flush=True)
-    sys.exit(1 if all_diffs or got != len(vers) else 0)
+    if got != len(vers) or any(p.exitcode for p in procs) or any(d.startswith('ERROR ') for d in all_diffs):
+        sys.exit(2)
+    sys.exit(1 if all_diffs else 0)
 
 
 if __name__ == '__main__':
