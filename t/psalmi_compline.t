@@ -2,6 +2,7 @@ use strict;
 use warnings;
 
 use Test::Simple tests => 3;
+use FindBin;
 
 our (
   $version, $hora, $dayofweek, $vespera, $winner, $rule, $communerule,
@@ -22,7 +23,7 @@ sub setcomment { }
 sub columnsel { return 1; }
 sub gettempora { return ''; }
 
-do 'web/cgi-bin/horas/specials/psalmi.pl' or die $@ || $!;
+do "$FindBin::Bin/../web/cgi-bin/horas/specials/psalmi.pl" or die $@ || $!;
 
 # Saturday First Vespers of Sunday: even if the office's rule requests
 # Sunday psalmody, Compline remains the Saturday Compline (1960 Rubrics 166b).
