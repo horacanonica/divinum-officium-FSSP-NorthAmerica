@@ -63,6 +63,7 @@ COPY lexicon-tools /var/www/lexicon-tools
 COPY app.psgi /var/www/app.psgi
 
 COPY warm-ordo-cache.sh /usr/local/bin/warm-ordo-cache.sh
+COPY docker/web-supervisor.py /usr/local/bin/web-supervisor.py
 COPY --from=gitinfo /build/buildinfo /var/www/web/buildinfo
 
 RUN perl /var/www/lexicon-tools/build_lexicon_storable.pl
@@ -78,8 +79,8 @@ RUN find /var/www/web -type d -exec chmod 755 {} + && \
 RUN grep -rl 'divinumofficium.com' /var/www/web | xargs sed -i 's|https\?://divinumofficium\.com/|/|g'
 
 # 6. Set up nightly cron job to warm the ordo cache at 2:00 AM UTC
-# Runs as www-data, logs to /var/log/ordo-cache-warm.log
-RUN echo "0 2 * * * www-data BASE_URL=http://localhost:8080 /usr/local/bin/warm-ordo-cache.sh >> /var/log/ordo-cache-warm.log 2>&1" \
+# Runs as root so the mounted cache and log remain writable.
+RUN echo "0 2 * * * root BASE_URL=http://localhost:8080 /usr/local/bin/warm-ordo-cache.sh >> /var/log/ordo-cache-warm.log 2>&1" \
     > /etc/cron.d/ordo-cache && \
     chmod 644 /etc/cron.d/ordo-cache
 
@@ -92,10 +93,5 @@ USER root
 
 ENTRYPOINT ["/usr/local/bin/dumb-init", "--"]
 
-# Start cron, then warm the ordo cache in the background after a 15 second
-# delay to allow Starman to fully start before requests are made.
-# Cache will be ready within ~75 seconds of container startup.
-CMD ["/bin/bash", "-c", \
-    "cron && \
-     (sleep 15 && BASE_URL=http://localhost:8080 /usr/local/bin/warm-ordo-cache.sh >> /var/log/ordo-cache-warm.log 2>&1) & \
-     starman --port 8080 --host 0.0.0.0 --workers 3 --preload-app --user www-data --group www-data /var/www/app.psgi"]
+# Supervise Starman; exit on sustained HTTP failure so the platform can recover.
+CMD ["python3", "/usr/local/bin/web-supervisor.py"]
