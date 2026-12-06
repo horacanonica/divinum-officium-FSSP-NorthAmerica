@@ -4,10 +4,10 @@
 S. Zephyrini Papæ et Martyris
 
 [Rank]
-S. Zephyrini Papæ et Martyris;;Duplex I classis;;6;;ex C2-1b
+S. Zephyrini Papæ et Martyris;;Duplex I classis;;6;;ex C2b-1
 
 [Rule]
-ex C2-1b;
+ex C2b-1;
 9 lectiones
 
 [Lectio4]

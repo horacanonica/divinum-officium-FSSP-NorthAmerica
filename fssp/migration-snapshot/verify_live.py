@@ -5,7 +5,7 @@ Writes only a diff report. Exit 0 when nothing differs.
 """
 import argparse, gzip, hashlib, json, os, sys
 from queue import Empty
-from multiprocessing import Process, Queue
+from multiprocessing import get_context
 
 import importlib.util
 spec = importlib.util.spec_from_file_location(
@@ -106,7 +106,8 @@ def main():
     chunks = [[] for _ in ports]
     for i, item in enumerate(vers):
         chunks[i % len(ports)].append(item)
-    q = Queue()
+    ctx = get_context("fork")  # POSIX runners; Python 3.14 defaults to forkserver
+    q = ctx.Queue()
     procs = []
     for port, chunk in zip(ports, chunks):
         def run(port=port, chunk=chunk):
@@ -116,7 +117,7 @@ def main():
                 except Exception as e:
                     q.put((version, ['ERROR %s %s' % (version, e)]))
                     print('ERROR', version, e, flush=True)
-        p = Process(target=run)
+        p = ctx.Process(target=run)
         p.start()
         procs.append(p)
     # Drain while workers run. Joining before draining can deadlock when a
@@ -142,7 +143,7 @@ def main():
     print('VERSIONS', got, 'DIFFS', len(all_diffs), flush=True)
     if got != len(vers) or any(p.exitcode for p in procs) or any(d.startswith('ERROR ') for d in all_diffs):
         sys.exit(2)
-    sys.exit(1 if all_diffs else 0)
+    sys.exit(3 if all_diffs else 0)
 
 
 if __name__ == '__main__':

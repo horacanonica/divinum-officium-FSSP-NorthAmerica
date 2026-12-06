@@ -17,16 +17,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build and start the engine
+        id: engine
         run: |
           docker build -t do-engine-image .
-          docker run -d --name do-engine -v "$PWD/web:/var/www/web" do-engine-image
+          docker run -d --name do-engine -v "$PWD/web:/var/www/web" -v "$PWD/t:/var/www/t" do-engine-image
           for i in $(seq 60); do
-            docker exec do-engine curl -sf http://localhost:8080/ >/dev/null && break; sleep 2
+            docker exec do-engine curl -sf http://localhost:8080/ >/dev/null && exit 0; sleep 2
           done
+          docker logs do-engine
+          exit 1
       - name: Regenerate
         run: python3 -I scripts/na_province/gen.py
       - name: Generated files must be committed
         run: |
           git diff --exit-code -- Tabulae web fssp || { echo "Generated files are stale - run gen.py and commit"; exit 1; }
       - name: Tests
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
         run: python3 -I scripts/na_province/test_na.py
+      - name: Perl engine tests
+        if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
+        run: docker exec -w /var/www do-engine prove -r -I web/cgi-bin/ t
+
+  epub-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Calendar discovery and fingerprint tests
+        run: python3 -m unittest discover -s scripts/epub_library -p test_library.py
+      - name: Install generator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcgi-pm-perl libcgi-session-perl libwww-perl zip ncal
+      - name: Build one Latin Sacramento EPUB (no publishing)
+        run: python3 scripts/epub_library/cli.py build --slug sacramento --year 2026 --variant la --output "${RUNNER_TEMP}/epub"

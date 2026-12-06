@@ -47,8 +47,10 @@ _EXCLUDE_CODES  = {"USA1960", "FSSP", "1960"}
 
 def load_calendars():
     parish, seen = [], set()
-    if DATA_TXT.exists() and KALENDARIA_DIR.exists():
-        with open(DATA_TXT) as f:
+    for registry in (DATA_TXT, DATA_TXT.with_name("data.particular.txt")):
+        if not registry.exists() or not KALENDARIA_DIR.exists():
+            continue
+        with open(registry, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith('#') or line.startswith('version'):

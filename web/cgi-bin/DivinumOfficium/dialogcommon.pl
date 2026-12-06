@@ -40,15 +40,19 @@ sub getdialog {
     my ($dialog_type) = $datafolder =~ /(missa|horas)$/;
     %_dialog = %{setupstring('', "$dialog_type.dialog")};
     foreach (keys %_dialog) { chomp($_dialog{$_}) }
+
     # Both Office and Mass use the particular calendars, but keep the
     # upstream dialogs unchanged. The supplement is optional.
     my $extra = "$datafolder/../horas/horas.particular.versions";
+
     if ($dialog_type && open my $ef, '<:encoding(UTF-8)', $extra) {
       my $add = <$ef>;
       close $ef;
+
       if ($add) {
         chomp $add;
         $add =~ s/^\s+|\s+$//g;
+
         if ($add ne '') {
           my %have = map { $_ => 1 } split /,/, ($_dialog{versions} || '');
           my @new = grep { $_ ne '' && !$have{$_} } split /,/, $add;

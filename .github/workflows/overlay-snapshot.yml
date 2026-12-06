@@ -38,7 +38,8 @@ jobs:
         run: |
           status=0
           python3 -u fssp/migration-snapshot/verify_live.py --shard ${{ matrix.shard }} --shards 12 --report overlay-report.txt || status=$?
-          if [ "$status" = 1 ]; then
+          test -s overlay-report.txt
+          if [ "$status" = 3 ]; then
             echo "::warning::Snapshot differs; review the report before merging."
           elif [ "$status" != 0 ]; then
             exit "$status"
@@ -48,4 +49,4 @@ jobs:
         with:
           name: overlay-report-${{ matrix.shard }}
           path: overlay-report.txt
-          if-no-files-found: warn
+          if-no-files-found: error

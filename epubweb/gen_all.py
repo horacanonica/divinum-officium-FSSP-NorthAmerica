@@ -28,8 +28,10 @@ _PARISH_PARENTS = {"Rubrics 1960 - FSSP USA", "Rubrics 1960 - FSSP"}
 def load_calendars():
     """Return list of (code, label) for all active calendars."""
     seen, result = set(), []
-    if DATA_TXT.exists() and KALENDARIA_DIR.exists():
-        with open(DATA_TXT) as f:
+    for registry in (DATA_TXT, DATA_TXT.with_name("data.particular.txt")):
+        if not registry.exists() or not KALENDARIA_DIR.exists():
+            continue
+        with open(registry, encoding="utf-8") as f:
             for line in f:
                 line = line.strip()
                 if not line or line.startswith('#') or line.startswith('version'):

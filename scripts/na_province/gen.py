@@ -164,8 +164,8 @@ class Gen:
         title = info.get('Officium') or info['rank_title']
         if not title:
             raise RuntimeError('no title for ' + tok)
-        com = info['commune']
-        rule = list(info['rule'])
+        com = info['commune'].replace('C2-1b', 'C2b-1')
+        rule = [r.replace('C2-1b', 'C2b-1') for r in info['rule']]
         if rk == 'I':
             com = re.sub(r'^vide ', 'ex ', com)
             rule = [re.sub(r'^vide ', 'ex ', rule[0])] + rule[1:] if rule else []

@@ -118,6 +118,7 @@ sub load_tempora {
     my (@tempora) = ();
     my $general = !$dioecesis || $dioecesis eq 'Generale';
     my @lines = load_transfer_file($dioecesis, 0, 'Tempora');
+
     # Fork Holy Family (and any other NAP tempora) lines. File is Tempora/Particular.txt.
     push @lines, load_transfer_file('Particular', 0, 'Tempora') if $general;
 
@@ -157,6 +158,7 @@ sub load_transfers {
     my @lines = load_transfer_file($letters[$letter], $isleap, $type, $dioecesis);
 
     my $easter_code = $easter;
+
     push(@lines, load_transfer_file($easter, $isleap, $type, $dioecesis));
 
     if ($isleap) {
@@ -176,6 +178,7 @@ sub load_transfers {
     # which calendar sees the line. Missing files yield an empty list.
     push(@lines, load_transfer_file($letters[$letter], $isleap, $type, 'Particular'));
     push(@lines, load_transfer_file($easter_code, $isleap, $type, 'Particular'));
+
     if ($isleap) {
       push(@lines, load_transfer_file($easter_code . 'bis', 0, $type, 'Particular'));
       push(@lines, load_transfer_file($letters[$letter - 6], 2, $type, 'Particular'));

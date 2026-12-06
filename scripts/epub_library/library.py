@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plan and build the public Divine Office EPUB library.
 
-Calendars are discovered from web/www/Tabulae/data.txt. A version is published
+Calendars are discovered from web/www/Tabulae/data.txt and data.particular.txt. A version is published
 when it is ``Rubrics 1960 - FSSP`` or its base chain reaches that version.
 Region headings come from regions.tsv; a calendar with no row is listed under
 Other, so a new data.txt row appears on the page without a code change.
@@ -151,20 +151,27 @@ def _rel(path: Path) -> str:
 
 
 def load_versions(path: Path | None = None) -> dict[str, Version]:
-    """First row for each version name wins (later missa aliases are ignored)."""
+    """First row per registry wins; particular rows override stock rows."""
     versions: dict[str, Version] = {}
-    text = (path or DATA_TXT).read_text(encoding="utf-8", errors="replace")
-    for line in text.splitlines():
-        raw = line.strip()
-        if not raw or raw.startswith("#") or raw.startswith("version,"):
+    stock = path or DATA_TXT
+    for registry in (stock, stock.with_name('data.particular.txt')):
+        if not registry.exists():
+            if registry == stock:
+                raise FileNotFoundError(registry)
             continue
-        parts = [p.strip() for p in raw.split(",")]
-        name = parts[0]
-        if not name or name in versions:
-            continue
-        kalendar = parts[1] if len(parts) > 1 else ""
-        base = parts[4] if len(parts) > 4 else ""
-        versions[name] = Version(name, kalendar, base, raw)
+        seen = set()
+        for line in registry.read_text(encoding="utf-8", errors="replace").splitlines():
+            raw = line.strip()
+            if not raw or raw.startswith("#") or raw.startswith("version,"):
+                continue
+            parts = [p.strip() for p in raw.split(",")]
+            name = parts[0]
+            if not name or name in seen:
+                continue
+            seen.add(name)
+            kalendar = parts[1] if len(parts) > 1 else ""
+            base = parts[4] if len(parts) > 4 else ""
+            versions[name] = Version(name, kalendar, base, raw)
     return versions
 
 
@@ -575,7 +582,7 @@ def affected_slugs(paths: list[str], calendars: list[Calendar] | None = None) ->
             continue
         if shared_path(rel):
             return set(all_slugs)
-        if rel == "web/www/Tabulae/data.txt":
+        if rel in ("web/www/Tabulae/data.txt", "web/www/Tabulae/data.particular.txt"):
             # Which rows changed is decided by the per-chain fingerprint.
             # Marking every calendar affected is safe: unchanged fingerprints
             # still skip the build.
