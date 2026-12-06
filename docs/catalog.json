@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-06T17:05:53Z",
+  "updated": "2026-12-06T17:43:37Z",
   "languages": "Latin",
   "variants": [
     {
@@ -57,21 +57,21 @@
           "type": "year",
           "year": 2026,
           "name": "fssp-2026-la.epub",
-          "bytes": 14817204,
+          "bytes": 14817205,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "fssp-2027-la.epub",
-          "bytes": 14821322,
+          "bytes": 14821323,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "fssp-2028-la.epub",
-          "bytes": 14850576,
+          "bytes": 14850577,
           "variant": "la"
         }
       ],
@@ -220,14 +220,14 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-denver-2026-la.epub",
-          "bytes": 14828379,
+          "bytes": 14828378,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-denver-2027-la.epub",
-          "bytes": 14831382,
+          "bytes": 14831383,
           "variant": "la"
         },
         {
@@ -326,21 +326,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-los-angeles-2026-la.epub",
-          "bytes": 14828709,
+          "bytes": 14828708,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-los-angeles-2027-la.epub",
-          "bytes": 14832266,
+          "bytes": 14832265,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-los-angeles-2028-la.epub",
-          "bytes": 14865648,
+          "bytes": 14865647,
           "variant": "la"
         }
       ],
@@ -552,7 +552,7 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-boise-2026-la.epub",
-          "bytes": 14823228,
+          "bytes": 14823227,
           "variant": "la"
         },
         {
@@ -566,7 +566,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-boise-2028-la.epub",
-          "bytes": 14861631,
+          "bytes": 14861630,
           "variant": "la"
         }
       ],
@@ -679,7 +679,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-colorado-springs-2028-la.epub",
-          "bytes": 14871338,
+          "bytes": 14871337,
           "variant": "la"
         }
       ],
@@ -771,14 +771,14 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-fresno-2026-la.epub",
-          "bytes": 14828535,
+          "bytes": 14828534,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-fresno-2027-la.epub",
-          "bytes": 14834531,
+          "bytes": 14834532,
           "variant": "la"
         },
         {
@@ -884,7 +884,7 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-phoenix-2026-la.epub",
-          "bytes": 14827831,
+          "bytes": 14827830,
           "variant": "la"
         },
         {
@@ -990,7 +990,7 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-san-diego-2026-la.epub",
-          "bytes": 14825304,
+          "bytes": 14825305,
           "variant": "la"
         },
         {
@@ -1004,7 +1004,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-san-diego-2028-la.epub",
-          "bytes": 14863035,
+          "bytes": 14863036,
           "variant": "la"
         }
       ],
@@ -1103,14 +1103,14 @@
           "type": "year",
           "year": 2027,
           "name": "immaculate-conception-colorado-springs-co-2027-la.epub",
-          "bytes": 14831393,
+          "bytes": 14831392,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "immaculate-conception-colorado-springs-co-2028-la.epub",
-          "bytes": 14871419,
+          "bytes": 14871417,
           "variant": "la"
         }
       ],
@@ -1202,14 +1202,14 @@
           "type": "year",
           "year": 2026,
           "name": "north-american-martyrs-church-edmonds-wa-2026-la.epub",
-          "bytes": 14830362,
+          "bytes": 14830361,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "north-american-martyrs-church-edmonds-wa-2027-la.epub",
-          "bytes": 14839015,
+          "bytes": 14839014,
           "variant": "la"
         },
         {
@@ -1315,14 +1315,14 @@
           "type": "year",
           "year": 2026,
           "name": "our-lady-of-mount-carmel-littleton-co-2026-la.epub",
-          "bytes": 14833791,
+          "bytes": 14833790,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "our-lady-of-mount-carmel-littleton-co-2027-la.epub",
-          "bytes": 14834437,
+          "bytes": 14834436,
           "variant": "la"
         },
         {
@@ -1428,21 +1428,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-anne-church-san-diego-ca-2026-la.epub",
-          "bytes": 14827879,
+          "bytes": 14827878,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-anne-church-san-diego-ca-2027-la.epub",
-          "bytes": 14832002,
+          "bytes": 14832001,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-anne-church-san-diego-ca-2028-la.epub",
-          "bytes": 14863249,
+          "bytes": 14863248,
           "variant": "la"
         }
       ],
@@ -1654,21 +1654,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-joseph-church-tacoma-wa-2026-la.epub",
-          "bytes": 14827595,
+          "bytes": 14827594,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-joseph-church-tacoma-wa-2027-la.epub",
-          "bytes": 14833036,
+          "bytes": 14833037,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-joseph-church-tacoma-wa-2028-la.epub",
-          "bytes": 14860852,
+          "bytes": 14860851,
           "variant": "la"
         }
       ],
