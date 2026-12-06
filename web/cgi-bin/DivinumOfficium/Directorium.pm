@@ -285,10 +285,13 @@ sub transfered {
 
       if ($val =~ /Tempora/i && $val !~ /Epi1\-0/i) { next; }
 
-      if ( $val !~ /^$key/
-        && (($str =~ /$val/i && $val =~ /^$strFolder/) || $val =~ /(?:^|~)\Q$str\E(?:~|;;|$)/i)
-        && $transfer{$key} !~ /v\s*$/i)
-      {
+      if (
+        $val !~ /^$key/
+        && ( ($str =~ /$val/i && $val =~ /^$strFolder/)
+          || $val =~ /(?:^|~)\Q$str\E(?:~|;;|$)/i
+          || ($str eq "Epi1-0" && $val =~ m+^Tempora/Epi1-0(?:~|;;|$)+i))
+        && $transfer{$key} !~ /v\s*$/i
+      ) {
         return $key;
       }
     }

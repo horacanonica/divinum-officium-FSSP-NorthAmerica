@@ -28,6 +28,8 @@ def check_version(port, version, kal, q):
             'kyear': year, 'kmonth': 14, 'version': version, 'compare': 0,
         })
         days = cap.parse_ordo(page)
+        if [d['date'] for d in days] != [d['date'] for d in base]:
+            diffs.append('ORDO %s %d date sequence mismatch' % (version, year))
         if days != base:
             bm = {d['date']: d for d in base}
             for d in days:
@@ -39,27 +41,41 @@ def check_version(port, version, kal, q):
             if len(days) != len(base):
                 diffs.append('ORDO %s %d length %d vs %d' % (version, year, len(days), len(base)))
     gz = os.path.join(TEXT, key + '.jsonl.gz')
-    want = {}
+    # Read one captured text at a time; the full corpus is many GB uncompressed.
+    # Preserve evidence for each unequal digest, without putting megabytes of
+    # Matins text into each report. The source snapshot stays immutable.
+    seen = set()
     with gzip.open(gz, 'rt', encoding='utf-8') as f:
         for line in f:
             r = json.loads(line)
-            want[(r['date'], r['rite'], r['lang'])] = r['sha256']
-    # Compare exactly the date/hour/language keys actually captured before the
-    # migration, not dates regenerated from a changed calendar or language menu.
-    for (date, rite, lang), expected in want.items():
-        if rite == 'SanctaMissa':
-            page = cap.fetch(port, '/cgi-bin/missa/missa.pl', {
-                'date': date, 'command': 'praySanctaMissa',
-                'version': version, 'lang2': lang, 'votive': '', 'content': 1,
-            })
-        else:
-            page = cap.fetch(port, '/cgi-bin/horas/officium.pl', {
+            date, rite, lang = key3 = (r['date'], r['rite'], r['lang'])
+            if key3 in seen:
+                raise ValueError('duplicate captured text key: ' + str(key3))
+            seen.add(key3)
+            expected = r['sha256']
+            before = r['text']
+            if hashlib.sha256(before.encode('utf-8')).hexdigest() != expected:
+                raise ValueError('snapshot digest does not match its text: ' + str(key3))
+            script = '/cgi-bin/missa/missa.pl' if rite == 'SanctaMissa' else '/cgi-bin/horas/officium.pl'
+            page = cap.fetch(port, script, {
                 'date': date, 'command': 'pray' + rite,
                 'version': version, 'lang2': lang, 'votive': '', 'content': 1,
             })
-        digest = hashlib.sha256(cap.strip(page).encode('utf-8')).hexdigest()
-        if expected != digest:
-            diffs.append('TEXT %s %s %s %s' % (version, date, rite, lang))
+            after = cap.strip(page)
+            digest = hashlib.sha256(after.encode('utf-8')).hexdigest()
+            if expected != digest:
+                # First differing character, with surrounding context. This is
+                # diagnostic evidence; hashes still govern the full comparison.
+                offset = 0
+                while offset < min(len(before), len(after)) and before[offset] == after[offset]:
+                    offset += 1
+                start, end = max(0, offset - 80), offset + 200
+                diffs.append('TEXT %s %s %s %s\n  base %s %s\n  now %s %s' % (
+                    version, date, rite, lang, expected,
+                    json.dumps(before[start:end], ensure_ascii=False), digest,
+                    json.dumps(after[start:end], ensure_ascii=False)))
+    if not seen:
+        raise ValueError('no captured text keys')
     q.put((version, diffs))
     print('checked', version, 'diffs', len(diffs), flush=True)
 

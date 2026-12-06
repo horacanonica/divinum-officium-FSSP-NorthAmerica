@@ -108,3 +108,20 @@ lacks Docker and Perl CGI/date dependencies. The 1 December snapshot predates
 the approved June 30, RG 105, Compline and dedication changes and Mass menu
 registration: classify these, upstream text changes, and any unexpected
 differences separately. Do not merge into production until reviewed.
+
+### CI follow-up, 6 December
+
+Run 47697285396 passed EPUB smoke and regeneration; calendar tests failed
+(missing dedication helpers from the merge, new Ordo brevis display format,
+and old golden mismatch), and the Perl suite identified an Epi1-0 transfer
+exception lost in exact-name matching. Run 47697285455 found formatting in
+two files. Run 47697285404 was still comparing the 110 snapshots. Restored
+the dedication helpers, restricted the fork dedication test to its own
+flat Sancti namespace, separated the new inline commemorations from rank
+without deleting them from comparison, and restored the exact Epi1-0
+exception. Added verification evidence from the first differing text
+location and its hashes, plus captured text integrity/duplicate-key checks.
+The original snapshot and USA golden are unchanged. The upstream Ordo brevis
+display now rearranges, abbreviates and adds detail; old goldens must not be
+rewritten or passed over without establishing semantic equivalence. Full
+comparisons and all suites are still mandatory. Do not merge until verified.

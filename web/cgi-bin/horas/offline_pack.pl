@@ -66,28 +66,28 @@ if ($start_raw =~ /^(\d{4})-(\d{2})-(\d{2})$/) {
 my @HORAS = (
   {
     key => 'matins',
-    hora => 'Matutinum'
+    hora => 'Matutinum',
   }, {
     key => 'lauds',
-    hora => 'Laudes'
+    hora => 'Laudes',
   }, {
     key => 'prime',
-    hora => 'Prima'
+    hora => 'Prima',
   }, {
     key => 'terce',
-    hora => 'Tertia'
+    hora => 'Tertia',
   }, {
     key => 'sext',
-    hora => 'Sexta'
+    hora => 'Sexta',
   }, {
     key => 'none',
-    hora => 'Nona'
+    hora => 'Nona',
   }, {
     key => 'vespers',
-    hora => 'Vespera'
+    hora => 'Vespera',
   }, {
     key => 'compline',
-    hora => 'Completorium'
+    hora => 'Completorium',
   },
 );
 
@@ -158,7 +158,7 @@ sub call_hora {
   require File::Temp;
   my ($tmpfh, $tmpfile) = File::Temp::tempfile(
     UNLINK => 1,
-    SUFFIX => '.html'
+    SUFFIX => '.html',
   );
   close $tmpfh;
 

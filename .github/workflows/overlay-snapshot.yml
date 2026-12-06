@@ -5,6 +5,9 @@ name: Overlay snapshot comparison
 on:
   pull_request:
     paths:
+      - 'web/**'
+      - 'Dockerfile'
+      - 'app.psgi'
       - 'fssp/migration-snapshot/**'
       - '.github/workflows/overlay-snapshot.yml'
   workflow_dispatch:

@@ -294,6 +294,10 @@ class DedicationDoesNotInheritTheSaint(unittest.TestCase):
         horas = os.path.join(n.ROOT, 'web/www/horas')
         bad = []
         for dirpath, _, files in os.walk(horas):
+            # Fork-specific dedication texts live directly in each language's Sancti directory.
+            # Upstream nested regional calendars have their own rules.
+            if os.path.relpath(dirpath, horas).count(os.sep) != 1 or os.path.basename(dirpath) != 'Sancti':
+                continue
             for fn in files:
                 if not fn.endswith('.txt'):
                     continue
@@ -307,6 +311,34 @@ class DedicationDoesNotInheritTheSaint(unittest.TestCase):
                     bad.append('%s: %s' % (os.path.relpath(path, n.ROOT), ', '.join(incs)))
         self.assertEqual(bad, [])
 
+
+
+# Incipit of the C8 collect for the anniversary (not the day of consecration).
+C8_ANNIVERSARY = 'síngulos annos'
+BIBIANA_MARKS = ('Bibián', 'Bibiana', 'Bibianæ', 'largítor bonórum')
+
+
+def dedication_basenames():
+    """Latin offices that are a I-class anniversary of a dedication (ex C8)."""
+    out = []
+    for fn in sorted(os.listdir(n.SANCTI)):
+        if not fn.endswith('.txt'):
+            continue
+        with open(os.path.join(n.SANCTI, fn), encoding='utf-8') as fh:
+            text = fh.read()
+        if 'Duplex I classis' in text and 'ex C8' in text:
+            out.append((fn[:-4], text))
+    return out
+
+
+def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin'):
+    import urllib.parse, html as htmlmod
+    q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command})
+    out = subprocess.run(
+        ['docker', 'exec', render.CONTAINER, 'curl', '-s',
+         'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
+        capture_output=True, text=True, check=True).stdout
+    return htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))
 
 
 class DedicationSources(unittest.TestCase):
