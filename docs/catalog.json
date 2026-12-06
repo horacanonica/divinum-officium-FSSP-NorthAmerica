@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-06T00:34:43Z",
+  "updated": "2026-12-06T01:12:40Z",
   "languages": "Latin",
   "variants": [
     {
@@ -5362,21 +5362,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-manchester-2026-la.epub",
-          "bytes": 14811247,
+          "bytes": 14811249,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-manchester-2027-la.epub",
-          "bytes": 14813004,
+          "bytes": 14813006,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-manchester-2028-la.epub",
-          "bytes": 14841748,
+          "bytes": 14841750,
           "variant": "la"
         }
       ],
@@ -5482,7 +5482,7 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-paterson-2027-la.epub",
-          "bytes": 14811001,
+          "bytes": 14811002,
           "variant": "la"
         },
         {
@@ -5581,14 +5581,14 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-providence-2026-la.epub",
-          "bytes": 14809566,
+          "bytes": 14809569,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-providence-2027-la.epub",
-          "bytes": 14811007,
+          "bytes": 14811011,
           "variant": "la"
         },
         {
@@ -5694,7 +5694,7 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-richmond-2027-la.epub",
-          "bytes": 14816235,
+          "bytes": 14816236,
           "variant": "la"
         },
         {
@@ -5800,14 +5800,14 @@
           "type": "year",
           "year": 2026,
           "name": "richmond-2026-la.epub",
-          "bytes": 14810858,
+          "bytes": 14810859,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "richmond-2027-la.epub",
-          "bytes": 14813809,
+          "bytes": 14813810,
           "variant": "la"
         },
         {
@@ -5913,21 +5913,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-scranton-2026-la.epub",
-          "bytes": 14812843,
+          "bytes": 14812844,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-scranton-2027-la.epub",
-          "bytes": 14814486,
+          "bytes": 14814488,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-scranton-2028-la.epub",
-          "bytes": 14850527,
+          "bytes": 14850528,
           "variant": "la"
         }
       ],
@@ -6026,21 +6026,21 @@
           "type": "year",
           "year": 2026,
           "name": "our-lady-of-fatima-chapel-pequannock-nj-2026-la.epub",
-          "bytes": 14813902,
+          "bytes": 14813904,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "our-lady-of-fatima-chapel-pequannock-nj-2027-la.epub",
-          "bytes": 14815275,
+          "bytes": 14815276,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "our-lady-of-fatima-chapel-pequannock-nj-2028-la.epub",
-          "bytes": 14846745,
+          "bytes": 14846744,
           "variant": "la"
         }
       ],
@@ -6139,21 +6139,21 @@
           "type": "year",
           "year": 2026,
           "name": "baltimore-2026-la.epub",
-          "bytes": 14814109,
+          "bytes": 14814111,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "baltimore-2027-la.epub",
-          "bytes": 14814447,
+          "bytes": 14814449,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "baltimore-2028-la.epub",
-          "bytes": 14846899,
+          "bytes": 14846903,
           "variant": "la"
         }
       ],
@@ -6259,21 +6259,21 @@
           "type": "year",
           "year": 2026,
           "name": "chesapeake-2026-la.epub",
-          "bytes": 14811145,
+          "bytes": 14811146,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "chesapeake-2027-la.epub",
-          "bytes": 14814461,
+          "bytes": 14814465,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "chesapeake-2028-la.epub",
-          "bytes": 14852211,
+          "bytes": 14852215,
           "variant": "la"
         }
       ],
@@ -6386,14 +6386,14 @@
           "type": "year",
           "year": 2027,
           "name": "st-joseph-parish-richmond-va-2027-la.epub",
-          "bytes": 14816299,
+          "bytes": 14816302,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-joseph-parish-richmond-va-2028-la.epub",
-          "bytes": 14850104,
+          "bytes": 14850106,
           "variant": "la"
         }
       ],
@@ -6492,21 +6492,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-lawrence-church-harrisburg-pa-2026-la.epub",
-          "bytes": 14813331,
+          "bytes": 14813333,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-lawrence-church-harrisburg-pa-2027-la.epub",
-          "bytes": 14815133,
+          "bytes": 14815134,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-lawrence-church-harrisburg-pa-2028-la.epub",
-          "bytes": 14846443,
+          "bytes": 14846444,
           "variant": "la"
         }
       ],
@@ -6612,21 +6612,21 @@
           "type": "year",
           "year": 2026,
           "name": "scranton-2026-la.epub",
-          "bytes": 14813963,
+          "bytes": 14813964,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "scranton-2027-la.epub",
-          "bytes": 14818641,
+          "bytes": 14818642,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "scranton-2028-la.epub",
-          "bytes": 14854828,
+          "bytes": 14854829,
           "variant": "la"
         }
       ],
@@ -6732,14 +6732,14 @@
           "type": "year",
           "year": 2026,
           "name": "nashua-2026-la.epub",
-          "bytes": 14814938,
+          "bytes": 14814940,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "nashua-2027-la.epub",
-          "bytes": 14814070,
+          "bytes": 14814071,
           "variant": "la"
         },
         {
@@ -6859,7 +6859,7 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-cincinnati-2026-la.epub",
-          "bytes": 14816153,
+          "bytes": 14816155,
           "variant": "la"
         },
         {
@@ -6993,7 +6993,7 @@
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-indianapolis-2027-la.epub",
-          "bytes": 14817593,
+          "bytes": 14817594,
           "variant": "la"
         },
         {
@@ -7113,7 +7113,7 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-kansas-city-in-kansas-2026-la.epub",
-          "bytes": 14811921,
+          "bytes": 14811923,
           "variant": "la"
         },
         {
@@ -7127,7 +7127,7 @@
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-kansas-city-in-kansas-2028-la.epub",
-          "bytes": 14843667,
+          "bytes": 14843666,
           "variant": "la"
         }
       ],
