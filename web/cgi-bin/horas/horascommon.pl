@@ -1232,7 +1232,9 @@ sub concurrence {
       )
 
       # In 1960, in concurrence of days of equal rank, the preceding takes precedence
-      || ($version =~ /196/ && $rank >= $crank)
+      || ($version =~ /196/ && ($rank >= $crank
+        # RG 105: rank 6.01 encodes a Sunday\x27s occurrence priority, not a higher class in concurrence.
+        || ($rank == 6 && $crank == 6.01 && $cwrank[0] =~ /Dominica/i)))
     ) {
       $vespera = 3;
       $cvespera = 1;
