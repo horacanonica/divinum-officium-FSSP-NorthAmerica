@@ -64,6 +64,91 @@ class ParticularOverlaySources(unittest.TestCase):
 
 
 
+# Exact wording changes verified against upstream b1478da49f Latin Sancti.
+# Normalize only the same saint on its own date; title, rank, and obligations
+# are still checked. Keep fssp/golden_usa_chain.json unchanged.
+_COMM_TITLE_ALIASES = {
+    '01-23': ('S. Emerentianæ Virgini et Martyris', 'S. Emerentianæ Virginis et Martyris'),  # 01-23o
+    '06-12': ('Ss. Basilidis, Cyrini, Naboris and Nazarii Martyrum', 'Ss. Basilidis, Cyrini, Naboris et Nazarii Martyrum'),  # 06-12o
+    '10-08': ('Ss. Sergii, Bacchi, Marcelli et Apuleji Martyrum', 'Ss. Sergii, Bacchi, Marcelli et Apulei Martyrum'),  # 10-07cc
+    '10-09': ('S. Dionysii Epíscopi, Rustici et Eleutherii Martyrum', 'Ss. Dionysii Epíscopi, Rustici et Eleutherii Martyrum'),  # 10-09t
+    '11-04': ('Ss. Mart. Vitalis et Agricolæ', 'Ss. Vitalis et Agricolæ, Martyrum'),  # 11-04cc
+    '11-26': ('S. Petri Alexandrini Martyris', 'S. Petri Alexandrini Episcopi et Martyris'),  # 11-26t
+}
+
+_EXTRA_SECTION = re.compile(r'(?=(?:Tempora|Scriptura):|Commemoratio(?::|\s+ad\s)|(?:Vespera|Vesp\.) (?:a cap|de ))')
+_VESPERS_ABBR = re.compile(r'(era|itulo|uenti|memoratio|edenti|urente|ore|icio)\.?')
+
+
+def ordo_sections(day, extra):
+    """Canonical labels for presentation changes only, not occurrence logic."""
+    parts = []
+    for fragment in _EXTRA_SECTION.split(' '.join(extra.split())):
+        fragment = fragment.strip()
+        if not fragment:
+            continue
+        if fragment.startswith(('Vespera ', 'Vesp. ')):
+            fragment = _VESPERS_ABBR.sub('.', fragment)
+        if day in _COMM_TITLE_ALIASES:
+            old, new = _COMM_TITLE_ALIASES[day]
+            prefix = 'Commemoratio ad Laudes tantum: '
+            if fragment == prefix + old:
+                fragment = prefix + new
+        # The old Ordo listed these two distinct commemorations in one cell.
+        if day == '12-04':
+            prefix = 'Commemoratio: '
+            match = re.fullmatch(r'Commemoratio: ((?:Feria VI|Sabbato) infra Hebd I Adventus) & (S\. Barbaræ Virginis et Martyris)', fragment)
+            if match:
+                parts.extend(prefix + item for item in match.groups())
+                continue
+        parts.append(fragment)
+    return sorted(parts)
+
+
+def compare_golden_ordo_row(day, old, current):
+    old_title, old_rank, old_extra = old
+    new_title, new_rank, new_extra = current
+    if day == '11-12' and old_title == 'S. Martini Papæ et Martyris':
+        old_title = 'S. Martini I Papæ et Martyris'
+    old_parts, new_parts = (ordo_sections(day, x) for x in (old_extra, new_extra))
+    # The upstream renderer prints a previously unlisted temporal feria before
+    # the winner's commemorations. Drop only the one new informational label,
+    # never a commemoration, a previous label, or an Ordo Vespers decision.
+    temporal = [s for s in new_parts if s.startswith('Tempora:')]
+    if (not any(s.startswith('Tempora:') for s in old_parts)
+            and len(temporal) == 1
+            and re.match(r'^Tempora: (?:Feria |Sabbato )', temporal[0])
+            and any(s.startswith('Commemoratio') for s in old_parts)):
+        new_parts.remove(temporal[0])
+    return (old_title, old_rank, old_parts), (new_title, new_rank, new_parts)
+
+
+class GoldenOrdoCompatibility(unittest.TestCase):
+    def test_abbreviation_does_not_ignore_a_changed_vespers_choice(self):
+        row = ['Test', 'I. classis', 'Vespera de sequenti; commemoratio de præcedenti']
+        same = ['Test', 'I. classis', 'Vesp. de seq.; com. de præc.']
+        different = ['Test', 'I. classis', 'Vesp. de præc.; com. de seq.']
+        old, new = compare_golden_ordo_row('03-01', row, same)
+        self.assertEqual(old, new)
+        old, new = compare_golden_ordo_row('03-01', row, different)
+        self.assertNotEqual(old, new)
+
+    def test_added_ferial_label_does_not_hide_a_lost_commemoration(self):
+        old = ['Test', 'III. classis', 'Commemoratio ad Laudes tantum: S. Felicis']
+        same = ['Test', 'III. classis', 'Tempora: Feria IV infra Hebd I post Epiphaniam ' + old[2]]
+        lost = ['Test', 'III. classis', 'Tempora: Feria IV infra Hebd I post Epiphaniam']
+        a, b = compare_golden_ordo_row('01-14', old, same)
+        self.assertEqual(a, b)
+        a, b = compare_golden_ordo_row('01-14', old, lost)
+        self.assertNotEqual(a, b)
+
+    def test_known_title_alias_does_not_hide_rank_change(self):
+        old = ['S. Martini Papæ et Martyris', 'III. classis', '']
+        new = ['S. Martini I Papæ et Martyris', 'II. classis', '']
+        a, b = compare_golden_ordo_row('11-12', old, new)
+        self.assertNotEqual(a, b)
+
+
 class UsaRegression(unittest.TestCase):
     """The FSSP / USA1960 / FSSP USA output must not change when local layers are added."""
 
@@ -77,7 +162,11 @@ class UsaRegression(unittest.TestCase):
                     # the one intended change: Chair of St. Peter (FSSP, I class) moves Feb 22 -> Feb 23, 2026
                     for d in ('02-22', '02-23'):
                         cur.pop(d); old.pop(d)
-                self.assertEqual(cur, old, '%s %d changed' % (v, y))
+                self.assertEqual(set(cur), set(old), '%s %d date coverage changed' % (v, y))
+                for day in sorted(old):
+                    with self.subTest(calendar=v, year=y, day=day):
+                        before, after = compare_golden_ordo_row(day, old[day], cur[day])
+                        self.assertEqual(after, before)
 
 
 class NoUsaInCanada(unittest.TestCase):
