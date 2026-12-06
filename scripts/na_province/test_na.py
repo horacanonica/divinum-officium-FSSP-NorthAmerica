@@ -420,14 +420,37 @@ def dedication_basenames():
     return out
 
 
-def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin'):
+def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin', **extra):
     import urllib.parse, html as htmlmod
-    q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command})
+    q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command, **extra})
     out = subprocess.run(
         ['docker', 'exec', render.CONTAINER, 'curl', '-s',
          'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
         capture_output=True, text=True, check=True).stdout
     return htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))
+
+
+class MassRenders(unittest.TestCase):
+    def test_ascension_vigil_yields_to_second_class_local_feast(self):
+        cases = (
+            ('Archdiocese of Cincinnati', '05-13-2026', r'S\. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris'),
+            ('Guadalajara', '05-16-2012', r'S\. Joannis Nepomucéni Martyris'),
+        )
+        for calendar, date, feast in cases:
+            with self.subTest(calendar=calendar, date=date):
+                rendered = _office('Rubrics 1960 - ' + calendar, date, 'praySanctaMissa', 'missa/missa.pl', content=1, votive='')
+                self.assertRegex(rendered, feast + r'\s+II\. classis')
+                self.assertRegex(' '.join(rendered.split()), r'Commemoratio\s+In Vigilia Ascensionis\s+D\s*eus, a quo bona cuncta procédunt')
+
+    def test_ascension_vigil_still_precedes_third_class_feast(self):
+        rendered = _office('Rubrics 1960 - 1960', '05-13-2026', 'praySanctaMissa', 'missa/missa.pl', content=1, votive='')
+        self.assertRegex(rendered, r'In Vigilia Ascensionis\s+II\. classis')
+
+    def test_english_mass_qui_tecum_uses_third_person(self):
+        rendered = _office('Rubrics 1960 - Sacramento', '10-25-2026', 'praySanctaMissa', 'missa/missa.pl', 'English', content=1, votive='')
+        rendered = ' '.join(rendered.split())
+        self.assertRegex(rendered, r'W\s*ho liveth and reigneth with thee')
+        self.assertNotRegex(rendered, r'W\s*ho livest and reignest with thee')
 
 
 class DedicationSources(unittest.TestCase):

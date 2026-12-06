@@ -8,7 +8,7 @@ In Vigilia Ascensionis
 ;;Feria;;1
 
 [Rank] (rubrica 196)
-;;Feria;;5
+;;Feria;;4.95
 
 [Rule]
 Oratio Dominica
