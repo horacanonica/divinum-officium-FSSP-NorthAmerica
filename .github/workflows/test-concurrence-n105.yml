@@ -23,7 +23,7 @@ jobs:
           perl-version: '5.40'
 
       - name: Install repository Perl dependencies
-        run: cpanm --installdeps --verbose .
+        run: cpanm --notest CGI CGI::Carp CGI::Cookie Test::Cmd Test::Carp DateTime List::MoreUtils
 
       - name: Run existing unit tests
         run: prove -r -I web/cgi-bin/ t
