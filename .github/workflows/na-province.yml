@@ -4,6 +4,11 @@ name: NA Province calendars
 # inside the real engine and runs the test suite. Fails if the committed generated
 # files are stale. Needs no server: the engine runs as a container on the runner.
 on:
+  workflow_call:
+    inputs:
+      checkout_ref:
+        type: string
+        required: true
   workflow_dispatch: {}
   pull_request:
     paths: ['fssp/**', 'scripts/na_province/**', 'web/www/Tabulae/**', 'web/www/horas/**/Sancti/**']
@@ -16,6 +21,9 @@ jobs:
       DO_ENGINE_CONTAINER: do-engine
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.ref }}
+          persist-credentials: false
       - name: Build and start the engine
         id: engine
         run: |
@@ -43,6 +51,9 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.ref }}
+          persist-credentials: false
       - name: Calendar discovery and fingerprint tests
         run: python3 -m unittest discover -s scripts/epub_library -p test_library.py
       - name: Install generator dependencies

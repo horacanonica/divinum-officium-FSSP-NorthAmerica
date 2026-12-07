@@ -1,6 +1,11 @@
 name: Check code
 
 on:
+  workflow_call:
+    inputs:
+      checkout_ref:
+        type: string
+        required: true
   pull_request:
     paths:
       - '**/*.pl'
@@ -12,6 +17,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.checkout_ref || github.ref }}
+          persist-credentials: false
 
       - name: Set up Perl
         uses: shogo82148/actions-setup-perl@v1

@@ -1,0 +1,219 @@
+name: Review Divinum Officium upstream sync
+
+on:
+  schedule:
+    - cron: '27 17 * * 1'
+  workflow_dispatch:
+    inputs:
+      through:
+        description: 'Optional full SHA on upstream master; leave blank for the latest'
+        type: string
+        required: false
+  pull_request:
+    paths:
+      - '.github/workflows/upstream-sync.yml'
+      - 'scripts/upstream_sync/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sync-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  self-test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          bash scripts/upstream_sync/test.sh
+          bash scripts/upstream_sync/test_supersede.sh
+
+  prepare:
+    # A PR cannot execute this write job. Dispatch also requires the trusted ref.
+    if: github.repository == 'horacanonica/divinum-officium-FSSP-NorthAmerica' && github.ref == 'refs/heads/master' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      candidate: ${{ steps.plan.outputs.candidate }}
+      number: ${{ steps.plan.outputs.number }}
+      base: ${{ steps.plan.outputs.base }}
+      target: ${{ steps.plan.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/master
+          fetch-depth: 0
+      - name: Open a draft without updating master
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THROUGH: ${{ inputs.through }}
+        run: |
+          base=$(git rev-parse HEAD)
+          git fetch --no-tags https://github.com/DivinumOfficium/divinum-officium.git refs/heads/master
+          upstream=$(git rev-parse FETCH_HEAD)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          status=0
+          target=$(bash scripts/upstream_sync/candidate.sh "$upstream" "$THROUGH" 2>"$RUNNER_TEMP/sync-plan.log") || status=$?
+          cat "$RUNNER_TEMP/sync-plan.log"
+          if (( status == 3 )); then
+            echo 'Selected upstream history is already in the fork.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          elif (( status != 0 )); then
+            echo 'Sync blocked. See the prepare log for the conflict or guard that stopped it.' >> "$GITHUB_STEP_SUMMARY"
+            exit "$status"
+          fi
+          candidate=$(git rev-parse HEAD)
+          branch="automation/upstream-sync/${target:0:12}-${base:0:12}"
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base master --head "$branch" \
+            --json url --jq '.[].url')
+          if [[ -n "$existing" ]]; then
+            printf 'This exact sync batch already has a PR: %s\n' "$existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          live_base=$(git ls-remote origin refs/heads/master | cut -f1)
+          [[ "$base" == "$live_base" ]] || { echo 'Fork master moved during preparation; rerun.'; exit 1; }
+          # Never overwrite a branch. A run can recover its own previous push
+          # (e.g. if repository settings initially blocked draft creation).
+          existing_ref=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [[ -n "$existing_ref" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base $target" &&
+               "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$(git rev-parse 'HEAD^{tree}')" ]] ||
+              { echo 'Existing sync branch does not match the prepared candidate.'; exit 1; }
+            candidate=$existing_ref
+          else
+            git push origin "$candidate:refs/heads/$branch"
+          fi
+          body="$RUNNER_TEMP/upstream-sync-pr.md"
+          {
+            printf 'This draft imports upstream through `%s` on fork base `%s`.\n\n' "$target" "$base"
+            printf 'Review the [calendar and rendered-text reports](%s/%s/actions/runs/%s) before approving. A completed snapshot run is not proof of liturgical equivalence.\n\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf '**Use Create a merge commit**, not squash or rebase, to preserve upstream ancestry for the next batch. No automatic merge is enabled.\n\n'
+            printf '### File summary\n\n'
+            printf '```text\n'
+            git diff --stat=100,65,60 --no-ext-diff "$base" "$candidate"
+            printf '```\n'
+          } > "$body"
+          body_hash=$(printf '%s' "$(cat "$body")" | sha256sum | cut -d' ' -f1)
+          printf '<!-- do-upstream-sync:%s:%s:%s:%s -->\n' "$candidate" "$base" "$target" "$body_hash" >> "$body"
+          pr=$(gh pr create --repo "$GITHUB_REPOSITORY" --draft --base master --head "$branch" \
+            --title "Sync Divinum Officium upstream through ${target:0:12}" --body-file "$body") ||
+            { echo 'Could not open draft. Check Actions permission to create pull requests.'; exit 1; }
+          number=${pr##*/}
+          [[ "$number" =~ ^[0-9]+$ ]] || { echo 'Could not identify the new PR.'; exit 1; }
+          printf 'candidate=%s\nnumber=%s\nbase=%s\ntarget=%s\n' "$candidate" "$number" "$base" "$target" >> "$GITHUB_OUTPUT"
+          printf 'Draft: %s\n\nFork base: `%s`\n\nUpstream target: `%s`\n\nCandidate: `%s`\n' \
+            "$pr" "$base" "$target" "$candidate" >> "$GITHUB_STEP_SUMMARY"
+
+  calendar:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/na-province.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
+
+  snapshot:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/overlay-snapshot.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
+
+  lint:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/lint.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
+
+
+  parish-parity:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.base }}
+          path: current
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.candidate }}
+          path: candidate
+          persist-credentials: false
+      - name: Verify local calendar definitions and inheritance
+        run: |
+          for file in fssp/na_province.yaml web/www/Tabulae/data.particular.txt; do
+            diff -u "current/$file" "candidate/$file"
+          done
+          # Compare every registered particular calendar's actual definition.
+          while IFS=, read -r version stem rest; do
+            [[ "$version" == Rubrics* ]] || continue
+            cmp "current/web/www/Tabulae/Kalendaria/$stem.txt" "candidate/web/www/Tabulae/Kalendaria/$stem.txt"
+          done < current/web/www/Tabulae/data.particular.txt
+      - name: Start current and candidate engines
+        run: |
+          docker build -t sync-current current &
+          current_pid=$!
+          docker build -t sync-candidate candidate &
+          candidate_pid=$!
+          wait "$current_pid"
+          wait "$candidate_pid"
+          docker run -d --name sync-current -p 127.0.0.1:8080:8080 sync-current
+          docker run -d --name sync-candidate -p 127.0.0.1:8081:8080 sync-candidate
+          for i in $(seq 90); do
+            if curl -sf http://127.0.0.1:8080/ >/dev/null && curl -sf http://127.0.0.1:8081/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          docker logs sync-current
+          docker logs sync-candidate
+          exit 1
+      - name: Compare current and next-year rendered calendars
+        run: |
+          set -o pipefail
+          python3 -u current/scripts/upstream_sync/parish_parity.py --shard ${{ matrix.shard }} 2>&1 | tee parish-parity.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parish-parity-${{ matrix.shard }}
+          path: parish-parity.txt
+          if-no-files-found: ignore
+
+  supersede:
+    # A failed or cancelled validation must not close the last useful draft.
+    needs: [prepare, calendar, snapshot, lint, parish-parity]
+    if: needs.prepare.outputs.candidate != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.base }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Close untouched drafts included in this tested candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEW_NUMBER: ${{ needs.prepare.outputs.number }}
+          NEW_HEAD: ${{ needs.prepare.outputs.candidate }}
+          NEW_BASE: ${{ needs.prepare.outputs.base }}
+          NEW_TARGET: ${{ needs.prepare.outputs.target }}
+        run: bash scripts/upstream_sync/supersede.sh
