@@ -1,0 +1,128 @@
+name: Review Divinum Officium upstream sync
+
+on:
+  schedule:
+    - cron: '27 17 * * 1'
+  workflow_dispatch:
+    inputs:
+      through:
+        description: 'Optional full SHA on upstream master; leave blank for the latest'
+        type: string
+        required: false
+  pull_request:
+    paths:
+      - '.github/workflows/upstream-sync.yml'
+      - 'scripts/upstream_sync/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-sync-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  self-test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/upstream_sync/test.sh
+
+  prepare:
+    # A PR cannot execute this write job. Dispatch also requires the trusted ref.
+    if: github.repository == 'horacanonica/divinum-officium-FSSP-NorthAmerica' && github.ref == 'refs/heads/master' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      candidate: ${{ steps.plan.outputs.candidate }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/master
+          fetch-depth: 0
+      - name: Open a draft without updating master
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THROUGH: ${{ inputs.through }}
+        run: |
+          base=$(git rev-parse HEAD)
+          git fetch --no-tags https://github.com/DivinumOfficium/divinum-officium.git refs/heads/master
+          upstream=$(git rev-parse FETCH_HEAD)
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --base master --limit 100 \
+            --json headRefName,url --jq '.[] | select(.headRefName | startswith("automation/upstream-sync/")) | .url')
+          if [[ -n "$existing" ]]; then
+            printf 'An upstream-sync PR is already open. It was left untouched.\n\n%s\n' "$existing" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          status=0
+          target=$(bash scripts/upstream_sync/candidate.sh "$upstream" "$THROUGH" 2>"$RUNNER_TEMP/sync-plan.log") || status=$?
+          cat "$RUNNER_TEMP/sync-plan.log"
+          if (( status == 3 )); then
+            echo 'Selected upstream history is already in the fork.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          elif (( status != 0 )); then
+            echo 'Sync blocked. See the prepare log for the conflict or guard that stopped it.' >> "$GITHUB_STEP_SUMMARY"
+            exit "$status"
+          fi
+          candidate=$(git rev-parse HEAD)
+          branch="automation/upstream-sync/${target:0:12}-${base:0:12}"
+          live_base=$(git ls-remote origin refs/heads/master | cut -f1)
+          [[ "$base" == "$live_base" ]] || { echo 'Fork master moved during preparation; rerun.'; exit 1; }
+          # Never overwrite a branch. A run can recover its own previous push
+          # (e.g. if repository settings initially blocked draft creation).
+          existing_ref=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [[ -n "$existing_ref" ]]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            [[ "$(git show -s --format=%P FETCH_HEAD)" == "$base $target" &&
+               "$(git rev-parse 'FETCH_HEAD^{tree}')" == "$(git rev-parse 'HEAD^{tree}')" ]] ||
+              { echo 'Existing sync branch does not match the prepared candidate.'; exit 1; }
+            candidate=$existing_ref
+          else
+            git push origin "$candidate:refs/heads/$branch"
+          fi
+          body="$RUNNER_TEMP/upstream-sync-pr.md"
+          {
+            printf 'This draft imports upstream through `%s` on fork base `%s`.\n\n' "$target" "$base"
+            printf 'Review the [calendar and rendered-text reports](%s/%s/actions/runs/%s) before approving. A completed snapshot run is not proof of liturgical equivalence.\n\n' \
+              "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            printf '**Use Create a merge commit**, not squash or rebase, to preserve upstream ancestry for the next batch. No automatic merge is enabled.\n\n'
+            printf '### File summary\n\n'
+            printf '```text\n'
+            git diff --stat=100,65,60 --no-ext-diff "$base" "$candidate"
+            printf '```\n'
+          } > "$body"
+          pr=$(gh pr create --repo "$GITHUB_REPOSITORY" --draft --base master --head "$branch" \
+            --title "Sync Divinum Officium upstream through ${target:0:12}" --body-file "$body") ||
+            { echo 'Could not open draft. Check Actions permission to create pull requests.'; exit 1; }
+          printf 'candidate=%s\n' "$candidate" >> "$GITHUB_OUTPUT"
+          printf 'Draft: %s\n\nFork base: `%s`\n\nUpstream target: `%s`\n\nCandidate: `%s`\n' \
+            "$pr" "$base" "$target" "$candidate" >> "$GITHUB_STEP_SUMMARY"
+
+  calendar:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/na-province.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
+
+  snapshot:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/overlay-snapshot.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
+
+  lint:
+    needs: prepare
+    if: needs.prepare.outputs.candidate != ''
+    uses: ./.github/workflows/lint.yml
+    with:
+      checkout_ref: ${{ needs.prepare.outputs.candidate }}
