@@ -37,14 +37,19 @@ def camel(s):
 
 
 def read_data_txt():
+    """Upstream data.txt, then fork-only rows in data.particular.txt (later rows win)."""
     rows = {}
-    with open(os.path.join(TAB, 'data.txt'), encoding='utf-8') as f:
-        lines = f.read().splitlines()
-    for l in lines[1:]:
-        if not l.strip():
+    paths = [os.path.join(TAB, 'data.txt'), os.path.join(TAB, 'data.particular.txt')]
+    for path in paths:
+        if not os.path.isfile(path):
             continue
-        p = l.split(',')
-        rows[p[0]] = p
+        with open(path, encoding='utf-8') as f:
+            lines = f.read().splitlines()
+        for i, l in enumerate(lines):
+            if not l.strip() or l.startswith('#') or (i == 0 and l.startswith('version,')):
+                continue
+            p = l.split(',')
+            rows[p[0]] = p
     return rows
 
 

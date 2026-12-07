@@ -37,9 +37,29 @@ sub getdialog {
   my ($name) = @_;
 
   if (!$_dialog{'loaded'}) {
-    $datafolder =~ /(missa|horas)$/;
-    %_dialog = %{setupstring('', "$1.dialog")};
+    my ($dialog_type) = $datafolder =~ /(missa|horas)$/;
+    %_dialog = %{setupstring('', "$dialog_type.dialog")};
     foreach (keys %_dialog) { chomp($_dialog{$_}) }
+
+    # Both Office and Mass use the particular calendars, but keep the
+    # upstream dialogs unchanged. The supplement is optional.
+    my $extra = "$datafolder/../horas/horas.particular.versions";
+
+    if ($dialog_type && open my $ef, '<:encoding(UTF-8)', $extra) {
+      my $add = <$ef>;
+      close $ef;
+
+      if ($add) {
+        chomp $add;
+        $add =~ s/^\s+|\s+$//g;
+
+        if ($add ne '') {
+          my %have = map { $_ => 1 } split /,/, ($_dialog{versions} || '');
+          my @new = grep { $_ ne '' && !$have{$_} } split /,/, $add;
+          $_dialog{versions} .= ',' . join(',', @new) if @new;
+        }
+      }
+    }
     $_dialog{'loaded'} = 1;
   }
   chomp($_dialog{$name});
@@ -84,7 +104,9 @@ sub set_runtime_options {
     if ($p ne '') {
       setsetupvalue($name, $parpos - 1, $p);
     } else {
-      $p = substr($setupt[$parpos - 1], index($setupt[$parpos - 1], '=') + 2, -1);
+      my $raw = $setupt[$parpos - 1];
+      $raw =~ s/\s+$//;
+      $p = substr($raw, index($raw, '=') + 2, -1);
     }
     $$parvalue = $p;
   }

@@ -41,6 +41,114 @@ class OpenQuestionMarker(unittest.TestCase):
         self.assertFalse(n.is_open({'note': 'ANSWERED'}))
 
 
+class ParticularOverlaySources(unittest.TestCase):
+    def test_all_local_versions_have_registry_and_menu_entries(self):
+        from pathlib import Path
+        base = Path(n.TAB)
+        local = (base / 'data.particular.txt').read_text(encoding='utf-8').splitlines()[1:]
+        versions = [l.split(',', 1)[0] for l in local if l and not l.startswith('#')]
+        menu = (Path(n.ROOT) / 'web/www/horas/horas.particular.versions').read_text(encoding='utf-8').strip().split(',')
+        self.assertEqual(menu, versions)
+        self.assertEqual(len(versions), len(set(versions)))
+        for path in ('web/www/horas/horas.dialog', 'web/www/missa/missa.dialog'):
+            stock = (Path(n.ROOT) / path).read_text(encoding='utf-8').splitlines()
+            self.assertFalse(set(versions) & set(stock[stock.index('[versions]') + 1].split(',')))
+        rows = n.read_data_txt()
+        self.assertEqual(rows['Rubrics 1960 - Sacramento'][4], 'Rubrics 1960 - FSSP USA')
+        self.assertEqual(rows['Rubrics 1960 - Guadalajara'][4], 'Rubrics 1960 - FSSP')
+        self.assertEqual(n.read_kalendar('Sacramento')['06-30'], '06-30s')
+        self.assertEqual(n.read_kalendar('Guadalajara')['10-12'], '10-12g')
+        self.assertEqual(n.read_kalendar('Guadalajara')['12-12'], '12-12s')
+        for path in (base / 'Transfer' / 'Particular').glob('*.txt'):
+            self.assertNotRegex(path.read_text(encoding='utf-8'), r'(?m);;Sacramento\s*$')
+
+
+
+# Exact wording changes verified against upstream b1478da49f Latin Sancti.
+# Normalize only the same saint on its own date; title, rank, and obligations
+# are still checked. Keep fssp/golden_usa_chain.json unchanged.
+_COMM_TITLE_ALIASES = {
+    '01-23': ('S. Emerentianæ Virgini et Martyris', 'S. Emerentianæ Virginis et Martyris'),  # 01-23o
+    '06-12': ('Ss. Basilidis, Cyrini, Naboris and Nazarii Martyrum', 'Ss. Basilidis, Cyrini, Naboris et Nazarii Martyrum'),  # 06-12o
+    '10-08': ('Ss. Sergii, Bacchi, Marcelli et Apuleji Martyrum', 'Ss. Sergii, Bacchi, Marcelli et Apulei Martyrum'),  # 10-07cc
+    '10-09': ('S. Dionysii Epíscopi, Rustici et Eleutherii Martyrum', 'Ss. Dionysii Epíscopi, Rustici et Eleutherii Martyrum'),  # 10-09t
+    '11-04': ('Ss. Mart. Vitalis et Agricolæ', 'Ss. Vitalis et Agricolæ, Martyrum'),  # 11-04cc
+    '11-26': ('S. Petri Alexandrini Martyris', 'S. Petri Alexandrini Episcopi et Martyris'),  # 11-26t
+}
+
+_EXTRA_SECTION = re.compile(r'(?=(?:Tempora|Scriptura):|Commemoratio(?::|\s+ad\s)|(?:Vespera|Vesp\.) (?:a cap|de ))')
+_VESPERS_ABBR = re.compile(r'(era|itulo|uenti|memoratio|edenti|urente|ore|icio)\.?')
+
+
+def ordo_sections(day, extra):
+    """Canonical labels for presentation changes only, not occurrence logic."""
+    parts = []
+    for fragment in _EXTRA_SECTION.split(' '.join(extra.split())):
+        fragment = fragment.strip()
+        if not fragment:
+            continue
+        if fragment.startswith(('Vespera ', 'Vesp. ')):
+            fragment = _VESPERS_ABBR.sub('.', fragment)
+        if day in _COMM_TITLE_ALIASES:
+            old, new = _COMM_TITLE_ALIASES[day]
+            prefix = 'Commemoratio ad Laudes tantum: '
+            if fragment == prefix + old:
+                fragment = prefix + new
+        # The old Ordo listed these two distinct commemorations in one cell.
+        if day == '12-04':
+            prefix = 'Commemoratio: '
+            match = re.fullmatch(r'Commemoratio: ((?:Feria VI|Sabbato) infra Hebd I Adventus) & (S\. Barbaræ Virginis et Martyris)', fragment)
+            if match:
+                parts.extend(prefix + item for item in match.groups())
+                continue
+        parts.append(fragment)
+    return sorted(parts)
+
+
+def compare_golden_ordo_row(day, old, current):
+    old_title, old_rank, old_extra = old
+    new_title, new_rank, new_extra = current
+    if day == '11-12' and old_title == 'S. Martini Papæ et Martyris':
+        old_title = 'S. Martini I Papæ et Martyris'
+    old_parts, new_parts = (ordo_sections(day, x) for x in (old_extra, new_extra))
+    # The upstream renderer prints a previously unlisted temporal feria before
+    # the winner's commemorations. Drop only the one new informational label,
+    # never a commemoration, a previous label, or an Ordo Vespers decision.
+    temporal = [s for s in new_parts if s.startswith('Tempora:')]
+    if (not any(s.startswith('Tempora:') for s in old_parts)
+            and len(temporal) == 1
+            and re.match(r'^Tempora: (?:Feria |Sabbato )', temporal[0])
+            and any(s.startswith('Commemoratio') for s in old_parts)):
+        new_parts.remove(temporal[0])
+    return (old_title, old_rank, old_parts), (new_title, new_rank, new_parts)
+
+
+class GoldenOrdoCompatibility(unittest.TestCase):
+    def test_abbreviation_does_not_ignore_a_changed_vespers_choice(self):
+        row = ['Test', 'I. classis', 'Vespera de sequenti; commemoratio de præcedenti']
+        same = ['Test', 'I. classis', 'Vesp. de seq.; com. de præc.']
+        different = ['Test', 'I. classis', 'Vesp. de præc.; com. de seq.']
+        old, new = compare_golden_ordo_row('03-01', row, same)
+        self.assertEqual(old, new)
+        old, new = compare_golden_ordo_row('03-01', row, different)
+        self.assertNotEqual(old, new)
+
+    def test_added_ferial_label_does_not_hide_a_lost_commemoration(self):
+        old = ['Test', 'III. classis', 'Commemoratio ad Laudes tantum: S. Felicis']
+        same = ['Test', 'III. classis', 'Tempora: Feria IV infra Hebd I post Epiphaniam ' + old[2]]
+        lost = ['Test', 'III. classis', 'Tempora: Feria IV infra Hebd I post Epiphaniam']
+        a, b = compare_golden_ordo_row('01-14', old, same)
+        self.assertEqual(a, b)
+        a, b = compare_golden_ordo_row('01-14', old, lost)
+        self.assertNotEqual(a, b)
+
+    def test_known_title_alias_does_not_hide_rank_change(self):
+        old = ['S. Martini Papæ et Martyris', 'III. classis', '']
+        new = ['S. Martini I Papæ et Martyris', 'II. classis', '']
+        a, b = compare_golden_ordo_row('11-12', old, new)
+        self.assertNotEqual(a, b)
+
+
 class UsaRegression(unittest.TestCase):
     """The FSSP / USA1960 / FSSP USA output must not change when local layers are added."""
 
@@ -54,7 +162,11 @@ class UsaRegression(unittest.TestCase):
                     # the one intended change: Chair of St. Peter (FSSP, I class) moves Feb 22 -> Feb 23, 2026
                     for d in ('02-22', '02-23'):
                         cur.pop(d); old.pop(d)
-                self.assertEqual(cur, old, '%s %d changed' % (v, y))
+                self.assertEqual(set(cur), set(old), '%s %d date coverage changed' % (v, y))
+                for day in sorted(old):
+                    with self.subTest(calendar=v, year=y, day=day):
+                        before, after = compare_golden_ordo_row(day, old[day], cur[day])
+                        self.assertEqual(after, before)
 
 
 class NoUsaInCanada(unittest.TestCase):
@@ -103,7 +215,7 @@ class NoUsaInCanada(unittest.TestCase):
             for a in ancestors(v, rows):
                 self.assertNotEqual(rows[a][1], 'USA1960')
         # Dec 12 lives independently in CAN1960
-        self.assertEqual(n.read_kalendar('CAN1960').get('12-12'), '12-12n')
+        self.assertEqual(n.read_kalendar('CAN1960').get('12-12'), '12-12np')
         self.assertEqual(set(n.read_kalendar('CAN1960')), {'12-12'})
 
     def test_can1960_dec12_is_iii_class(self):
@@ -116,6 +228,9 @@ class SitesRender(unittest.TestCase):
         man = json.load(open(os.path.join(n.ROOT, 'fssp/generated_manifest.json')))
         rows = n.read_data_txt()
         dialog = open(os.path.join(n.ROOT, 'web/www/horas/horas.dialog'), encoding='utf-8').read()
+        extra_path = os.path.join(n.ROOT, 'web/www/horas/horas.particular.versions')
+        if os.path.isfile(extra_path):
+            dialog += '\n' + open(extra_path, encoding='utf-8').read()
         for v in man['versions']:
             self.assertIn(v, dialog, v + ' missing from horas.dialog [versions]')
             self.assertIn(v, rows)
@@ -134,6 +249,19 @@ class OrdoSpotChecks(unittest.TestCase):
         v = 'Rubrics 1960 - Sacramento'
         self.assertEqual(self.rank(v, 2026, '12-12')[1], 'I. classis')
         self.assertEqual(self.rank(v, 2026, '03-17')[1], 'I. classis')
+
+    def test_guadalajara_legacy_chain(self):
+        v = 'Rubrics 1960 - Guadalajara'
+        for d, title in (('08-30', 'Ros'), ('10-12', 'Zapopan'),
+                         ('10-22', 'Dedicationis'), ('12-12', 'Guadalupe')):
+            name, rank = self.rank(v, 2026, d)
+            self.assertIn(title, name)
+            self.assertEqual(rank, 'I. classis')
+        # Mexican calendar inherits FSSP but never USA.
+        self.assertEqual(self.rank(v, 2026, '03-07')[1], 'II. classis')
+        for d in ('09-09', '09-26', '10-25', '11-13'):
+            self.assertEqual(self.rank(v, 2026, d),
+                             self.rank('Rubrics 1960 - FSSP', 2026, d))
 
     def test_indianapolis(self):
         v = 'Rubrics 1960 - Archdiocese of Indianapolis'
@@ -248,6 +376,32 @@ class QuincyDedication(unittest.TestCase):
             self.assertNotIn('Bibián', text, '%s %s' % (mdy, command))
 
 
+class DedicationDoesNotInheritTheSaint(unittest.TestCase):
+    """No dedication office may @-include the saint who happens to fall that day."""
+
+    def test_dedication_files_do_not_include_a_sancti_file(self):
+        horas = os.path.join(n.ROOT, 'web/www/horas')
+        bad = []
+        for dirpath, _, files in os.walk(horas):
+            # Fork-specific dedication texts live directly in each language's Sancti directory.
+            # Upstream nested regional calendars have their own rules.
+            if os.path.relpath(dirpath, horas).count(os.sep) != 1 or os.path.basename(dirpath) != 'Sancti':
+                continue
+            for fn in files:
+                if not fn.endswith('.txt'):
+                    continue
+                path = os.path.join(dirpath, fn)
+                with open(path, encoding='utf-8', errors='replace') as fh:
+                    text = fh.read()
+                if 'Dedicationis Ecclesi' not in text:
+                    continue
+                incs = re.findall(r'^@Sancti/\S+', text, re.M)
+                if incs:
+                    bad.append('%s: %s' % (os.path.relpath(path, n.ROOT), ', '.join(incs)))
+        self.assertEqual(bad, [])
+
+
+
 # Incipit of the C8 collect for the anniversary (not the day of consecration).
 C8_ANNIVERSARY = 'síngulos annos'
 BIBIANA_MARKS = ('Bibián', 'Bibiana', 'Bibianæ', 'largítor bonórum')
@@ -266,14 +420,37 @@ def dedication_basenames():
     return out
 
 
-def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin'):
+def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin', **extra):
     import urllib.parse, html as htmlmod
-    q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command})
+    q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command, **extra})
     out = subprocess.run(
         ['docker', 'exec', render.CONTAINER, 'curl', '-s',
          'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
         capture_output=True, text=True, check=True).stdout
     return htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))
+
+
+class MassRenders(unittest.TestCase):
+    def test_ascension_vigil_yields_to_second_class_local_feast(self):
+        cases = (
+            ('Archdiocese of Cincinnati', '05-13-2026', r'S\. Roberti Bellarmino Episcopi Confessoris et Ecclesiæ Doctoris'),
+            ('Guadalajara', '05-16-2012', r'S\. Joannis Nepomucéni Martyris'),
+        )
+        for calendar, date, feast in cases:
+            with self.subTest(calendar=calendar, date=date):
+                rendered = _office('Rubrics 1960 - ' + calendar, date, 'praySanctaMissa', 'missa/missa.pl', content=1, votive='')
+                self.assertRegex(rendered, feast + r'\s+II\. classis')
+                self.assertRegex(' '.join(rendered.split()), r'Commemoratio\s+In Vigilia Ascensionis\s+D\s*eus, a quo bona cuncta procédunt')
+
+    def test_ascension_vigil_still_precedes_third_class_feast(self):
+        rendered = _office('Rubrics 1960 - 1960', '05-13-2026', 'praySanctaMissa', 'missa/missa.pl', content=1, votive='')
+        self.assertRegex(rendered, r'In Vigilia Ascensionis\s+II\. classis')
+
+    def test_english_mass_qui_tecum_uses_third_person(self):
+        rendered = _office('Rubrics 1960 - Sacramento', '10-25-2026', 'praySanctaMissa', 'missa/missa.pl', 'English', content=1, votive='')
+        rendered = ' '.join(rendered.split())
+        self.assertRegex(rendered, r'W\s*ho liveth and reigneth with thee')
+        self.assertNotRegex(rendered, r'W\s*ho livest and reignest with thee')
 
 
 class DedicationSources(unittest.TestCase):
@@ -388,8 +565,11 @@ class DedicationRenders(unittest.TestCase):
         # Lord, I class); the dedication office has no second Vespers.  On 29 June the Vespers are of
         # Ss. Peter and Paul with a commemoration of the dedication (engine behaviour, recorded in the docs).
         vday = yr(sac, 2026)['06-30']['extra']
-        self.assertIn('Vespera de sequenti', vday)
-        self.assertIn('nihil de præcedenti', vday)
+        self.assertRegex(vday, r'(?:Vespera de sequenti|Vesp\. de seq\.)')
+        self.assertRegex(vday, r'(?:nihil de præcedenti|nihil de præc\.)')
+        evening = _office(sac, '06-30-2026', 'prayVesperae')
+        self.assertIn('Pretiosissimi Sanguinis', evening)
+        self.assertNotIn('Sacramentensis', evening)
         self.assertIn('Sacramentensis', _office(sac, '06-29-2026', 'prayVesperae'))
         # ... and Sunday 28 June (formerly the transferred office) is the ordinary Sunday.
         sunday = yr(sac, 2026)['06-28']

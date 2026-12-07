@@ -1,0 +1,17 @@
+Proposed upstream issue (not submitted)
+
+Title: English Common of a Confessor: Responsory 4 verse does not match the Latin
+
+In web/www/horas/English/Commune/C5.txt the verse of Responsory 4 reads:
+
+  V. He went down with him into the pit, and left him not in bonds.
+
+The Latin in web/www/horas/Latin/Commune/C5.txt is:
+
+  V. Justum dedúxit Dóminus per vias rectas, et osténdit illi regnum Dei.
+
+That verse is Wisdom 10:10 (the Lord led the just through right paths and showed him the kingdom of God), not the verse about the pit. Suggested English:
+
+  V. The Lord led the just through right paths, and showed him the kingdom of God.
+
+The responsory's respond (Honestum fecit illum) can stay as it is.

@@ -115,6 +115,9 @@ class Gen:
         return name
 
     def ded_file(self, date, sfx='ndc', title=None):
+        # A dedication is the Common of the Dedication (C8) alone. Do not
+        # @-include Sancti/MM-DD: that file is the saint of the day (Quincy
+        # 12-02q used to pull St Bibiana that way).
         title = title or DED_TITLE
         c = ('[Officium]\n%s\n\n[Rank]\n%s;;Duplex I classis;;6;;ex C8\n\n[Rule]\nex C8;\n9 lectiones\nFestum Domini\n'
              % (title, title))
@@ -161,8 +164,8 @@ class Gen:
         title = info.get('Officium') or info['rank_title']
         if not title:
             raise RuntimeError('no title for ' + tok)
-        com = info['commune']
-        rule = list(info['rule'])
+        com = info['commune'].replace('C2-1b', 'C2b-1')
+        rule = [r.replace('C2-1b', 'C2b-1') for r in info['rule']]
         if rk == 'I':
             com = re.sub(r'^vide ', 'ex ', com)
             rule = [re.sub(r'^vide ', 'ex ', rule[0])] + rule[1:] if rule else []
@@ -224,7 +227,8 @@ class Gen:
             else:
                 # base elevation
                 if it.get('special_dec12') and rank == 'I':
-                    f, title, saint = '12-12s', 'Beatæ Mariæ Virginis de Guadalupe', '12-12n'
+                    # 12-12np is our copy of the Guadalupe office. The shared 12-12n stays upstream's.
+                    f, title, saint = '12-12s', 'Beatæ Mariæ Virginis de Guadalupe', '12-12np'
                     self.files  # file exists already
                 else:
                     cbent = self.resolve(country_base, it.get('base_date', date))
@@ -311,13 +315,13 @@ class Gen:
         self.hidden_d, self.hidden_s = hidden_d, hidden_s
         # tokens (transfer-regex markers) – none a substring of another
         # CAN base
-        self.cals_by_file['CAN1960'] = {'12-12': '12-12n'}
+        self.cals_by_file['CAN1960'] = {'12-12': '12-12np'}
         self.newrows.append('Rubrics 1960 - FSSP Canada,CAN1960,1960,1960,Rubrics 1960 - FSSP')
         self.rows['Rubrics 1960 - FSSP Canada'] = ['Rubrics 1960 - FSSP Canada', 'CAN1960', '1960', '1960', 'Rubrics 1960 - FSSP']
         self.files['web/www/Tabulae/Kalendaria/CAN1960.txt'] = (
             '#PENDING — Officia Propria Canadensis (1962) not yet supplied. See docs/ai/CANADA_PROPERS.md\n'
             '#Only item: Dec 12 Our Lady of Guadalupe, III class (CAN & USA; CDW decree 25 Mar 1999), same texts as USA.\n'
-            '12-12=12-12n=Beatae Mariae Virginis de Guadalupe=3=\n')
+            '12-12=12-12np=Beatae Mariae Virginis de Guadalupe=3=\n')
         dio_ver = {}
         for x in d['dioceses']:
             if x['id'] in hidden_d or x.get('legacy'):
@@ -409,15 +413,29 @@ class Gen:
             os.makedirs(os.path.dirname(fp), exist_ok=True)
             open(fp, 'w', encoding='utf-8').write(c)
         all_vers = ['Rubrics 1960 - FSSP Canada'] + self.versions
-        # data.txt
-        dp = os.path.join(n.TAB, 'data.txt')
-        lines = [l for l in open(dp, encoding='utf-8').read().splitlines()
-                 if not any(l.startswith(v + ',') for v in (json.load(open(MANIFEST))['versions'] if os.path.exists(MANIFEST) else []))
-                 and not l.startswith('Rubrics 1960 - FSSP Canada,')]
-        # insert after Niagara row (before monastic block)
-        idx = max(i for i, l in enumerate(lines) if l.startswith('Rubrics 1960 - '))
-        lines[idx + 1:idx + 1] = self.newrows
-        # every non-generated calendar stacking on FSSP also sees FSSP transfer lines (Chair of St. Peter, 2026)
+        # Fork calendars live in data.particular.txt so upstream data.txt stays untouched.
+        dp = os.path.join(n.TAB, 'data.particular.txt')
+        old_generated = json.load(open(MANIFEST))['versions'] if os.path.exists(MANIFEST) else []
+        def fork_rows(path):
+            kept = []
+            for l in open(path, encoding='utf-8').read().splitlines():
+                if not l.strip() or l.startswith('#') or l.startswith('version,'):
+                    continue
+                name = l.split(',', 1)[0]
+                if name in ('Rubrics 1960 - 1960', 'Rubrics 1960 - 2020 USA'):
+                    continue
+                if name.startswith('Rubrics 1960 - '):
+                    kept.append(l)
+            return kept
+        if os.path.isfile(dp):
+            lines = [l for l in fork_rows(dp)
+                     if not any(l.startswith(v + ',') for v in old_generated)
+                     and not l.startswith('Rubrics 1960 - FSSP Canada,')]
+        else:
+            lines = [l for l in fork_rows(os.path.join(n.TAB, 'data.txt'))
+                     if not any(l.startswith(v + ',') for v in old_generated)
+                     and not l.startswith('Rubrics 1960 - FSSP Canada,')]
+        lines.extend(self.newrows)
         def anc(v):
             out = []
             while v and v in self.rows:
@@ -433,34 +451,21 @@ class Gen:
                 p_[2] = '1960|' + FSSP_TOKEN
                 l = ','.join(p_)
             fixed.append(l)
-        lines = fixed
-        # rebase Niagara onto Canada chain
-        lines = [re.sub(r'^(Rubrics 1960 - Niagara,Niagara,1960,1960,)Rubrics 1960 - FSSP$', r'\1Rubrics 1960 - FSSP Canada', l) for l in lines]
-        open(dp, 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-        # Tempora
-        tp = os.path.join(n.TAB, 'Tempora/Generale.txt')
-        tl = [l for l in open(tp, encoding='utf-8').read().splitlines() if 'NAP-' not in l]
-        tl += self.tempora
-        open(tp, 'w', encoding='utf-8').write('\n'.join(tl) + '\n')
-        # horas.dialog
-        hp = os.path.join(R, 'web/www/horas/horas.dialog')
-        txt = open(hp, encoding='utf-8').read().split('\n')
-        i = txt.index('[versions]') + 1
-        cur = txt[i].split(',')
-        oldv = json.load(open(MANIFEST))['versions'] if os.path.exists(MANIFEST) else []
-        cur = [v for v in cur if v not in oldv and v != 'Rubrics 1960 - FSSP Canada']
-        txt[i] = ','.join(cur + all_vers)
-        open(hp, 'w', encoding='utf-8').write('\n'.join(txt))
-        # missa.dialog: the missal accepts only versions listed here. Local 1960
-        # calendars must be listed or the Mass falls back to the universal day.
-        mp = os.path.join(R, 'web/www/missa/missa.dialog')
-        mtxt = open(mp, encoding='utf-8').read().split('\n')
-        mi = mtxt.index('[versions]') + 1
-        have = mtxt[mi].split(',')
-        extra = [v for v in (cur + all_vers) if v not in have]
-        if extra:
-            mtxt[mi] = ','.join(have + extra)
-            open(mp, 'w', encoding='utf-8').write('\n'.join(mtxt))
+        lines = [re.sub(r'^(Rubrics 1960 - Niagara,Niagara,1960,1960,)Rubrics 1960 - FSSP$',
+                        r'\1Rubrics 1960 - FSSP Canada', l) for l in fixed]
+        # legacy rows (FSSP, USA, Sacramento, ...) are kept above; generated rows were replaced
+        header = 'version,kalendar,transfer,stransfer,base,transferbase'
+        body = [header] + lines
+        open(dp, 'w', encoding='utf-8').write('\n'.join(body) + '\n')
+        # Holy Family and any other NAP tempora lines. The general file is upstream's.
+        tp = os.path.join(n.TAB, 'Tempora/Particular.txt')
+        open(tp, 'w', encoding='utf-8').write('\n'.join(self.tempora) + ('\n' if self.tempora else ''))
+        # Both menus read the supplement at runtime. Include legacy calendars
+        # as well as generated ones; never rewrite an upstream dialog.
+        vp = os.path.join(R, 'web/www/horas/horas.particular.versions')
+        menu_versions = [l.split(',', 1)[0] for l in lines]
+        open(vp, 'w', encoding='utf-8').write(','.join(menu_versions) + '\n')
+
         json.dump({'files': sorted(self.files), 'versions': all_vers}, open(MANIFEST, 'w'), indent=1, ensure_ascii=False)
         json.dump({'tags': self.report['tags'], 'collisions': self.report['collisions'],
                    'elevated': self.report['elevated'], 'hidden_dioceses': self.hidden_d,

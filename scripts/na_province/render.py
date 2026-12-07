@@ -23,9 +23,18 @@ def year(version, y):
         wi = next((i for i, t in enumerate(tds) if '<B>' in t), None)
         if wi is None:
             continue
-        win = strip(tds[wi])
-        title, _, rank = win.partition('\u2002')
-        other = ' '.join(strip(t) for i, t in enumerate(tds[:-1]) if i != wi and strip(t))
+        win_html = tds[wi]
+        win = strip(win_html)
+        # Upstream now displays commemorations beneath the winner in the same
+        # cell. Keep them out of rank, but preserve them in extra.
+        title, _, rank_and_more = win.partition('\u2002')
+        rank_match = re.match(r'((?:I|V|X)+\. classis)(?:\s|$)', rank_and_more.strip())
+        rank = rank_match.group(1) if rank_match else rank_and_more
+        inline_extra = rank_and_more.strip()[len(rank):].strip() if rank_match else ''
+        other = ' '.join(part for part in [
+            *(strip(t) for i, t in enumerate(tds[:-1]) if i != wi),
+            inline_extra,
+        ] if part)
         days['%s-%s' % (mo, d)] = {'title': title.strip(), 'rank': rank.strip(), 'extra': other, 'raw': win}
     return days
 
