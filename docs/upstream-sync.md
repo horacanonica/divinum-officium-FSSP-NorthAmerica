@@ -2,7 +2,11 @@
 The **Review Divinum Officium upstream sync** Action runs Mondays after
 this workflow is installed on the fork's `master`. It fetches upstream
 `master`, creates a separate candidate branch and opens a draft PR. An
-existing sync PR is deliberately left alone. The workflow's run summary
+existing draft for the same fork base and upstream target is reused as-is.
+A newer cumulative draft closes an older, untouched bot draft only after
+the new checks finish successfully and both histories have been carried
+forward. A human-edited or discussed draft is left alone. Closed drafts and
+their branches are retained. The workflow's run summary
 links to the candidate and its checks. The candidate is never merged,
 marked ready, or deployed automatically by this workflow.
 
@@ -21,12 +25,17 @@ parent workflow and use read-only permissions, without repository secrets.
    is a good stopping point. Defaults to the latest upstream commit.
 2. On the fork, select **Actions → Review Divinum Officium upstream sync →
    Run workflow**, leave the workflow branch on `master`, and enter the SHA
-   under `through`. If a newer sync draft is already open, close it only
-   if you mean to replace it before running the smaller batch.
+   under `through`. A newer sync draft may stay open while you review a smaller batch. The
+   smaller batch never supersedes a larger one.
 3. Review the draft's file summary and the calendar, Office/Mass, Perl and
    EPUB results. The saved 110-calendar snapshot is a comparison baseline,
    **not** proof that every upstream delta is correct. Inspect the differences
-   and preserve the original snapshot. Confirm the fork base has not moved.
+   and preserve the original snapshot. The separate **parish-parity** gate
+   verifies local calendar files and compares the current and next year of
+   rendered Ordo rows with the current fork across the registered snapshot
+   calendars. Any row difference, even a legitimate change in presentation,
+   blocks automatic closure of older drafts and needs review. Confirm the
+   fork base has not moved.
 4. Mark ready and use **Create a merge commit**, not squash or rebase.
    A merge commit records upstream ancestry, so the next batch adds only the
    remaining upstream history. Repeat with the next upstream SHA.

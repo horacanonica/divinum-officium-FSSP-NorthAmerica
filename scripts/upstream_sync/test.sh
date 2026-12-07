@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-planner="$(cd "$(dirname "$0")" && pwd)/candidate.sh"
+scripts="$(cd "$(dirname "$0")" && pwd)"
+planner="$scripts/candidate.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
@@ -31,6 +32,10 @@ batch=$(git rev-parse HEAD)
 test "$(bash "$planner" "$second")" = "$second"
 test "$(git show -s --format=%P HEAD)" = "$batch $second"
 test -f second.txt
+after=$(git rev-parse HEAD)
+bash "$scripts/covered.sh" "$fork" "$first" "$after" "$second"
+if bash "$scripts/covered.sh" "$fork" "$second" "$after" "$first"; then exit 1; fi
+if bash "$scripts/covered.sh" "$fork" "$first" "$old" "$second"; then exit 1; fi
 status=0
 bash "$planner" "$second" "$first" || status=$?
 test "$status" -eq 3
