@@ -18,9 +18,11 @@ This fork adds custom Kalendaria for FSSP parishes and an automated workflow tha
 generates a **supplement bundle** containing the Office texts for all feasts
 unique to each parish calendar.
 
+See [overlay architecture](docs/overlay-architecture.md), [adding a parish calendar](docs/adding-a-parish-calendar.md), and the [running change log](docs/change-log.md).
+
 ### Parish Kalendaria
 
-Custom calendar files live in `web/www/Tabulae/`:
+Custom calendar files live in `web/www/Tabulae/Kalendaria/`:
 
 | File | Calendar |
 |---|---|
@@ -64,9 +66,7 @@ the plan job checks that each location's own propers exist in the planned
 vernacular languages (English, Spanish, and French). A location that only
 uses the commons is skipped. Anything missing is listed on the workflow run;
 the Latin build still runs.
-Adding a calendar is a `data.txt` row in the FSSP chain; an optional place
-and region go in `scripts/epub_library/regions.tsv`. The download page,
-including its list of locations, is filled from that data.
+Add a generated site in `fssp/na_province.yaml`. The fork registry is `web/www/Tabulae/data.particular.txt`. Optional EPUB labels go in `scripts/epub_library/regions.tsv`.
 
 ---
 

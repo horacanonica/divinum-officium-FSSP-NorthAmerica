@@ -13,6 +13,8 @@ of the North American supplement with minimal effort.
 
 ---
 
+Use [the overlay architecture](docs/overlay-architecture.md) and [the parish guide](docs/adding-a-parish-calendar.md) for current maintenance. Examples are illustrative; check the live registry.
+
 ## How the Calendar Chain Works
 
 The DO engine resolves any date by walking up an inheritance chain. Each level only
@@ -33,7 +35,7 @@ Rubrics 1960 - 1960           (stock DO — base for all 1960 rubrics)
     |
     └── Rubrics 1960 - Sacramento   adds everything above, plus:
     |       (inherits from FSSP USA)       Mar 17 (St. Patrick, I cl.)
-    |                                      Jun 30* (Cathedral Dedication, I cl. — nearest Sunday to Jun 30)
+    |                                      Jun 30* (Cathedral Dedication, I cl. — June 30)
     |                                      Aug 2  (St. Stephen — I Vespers, I cl.)
     |                                      Aug 3  (Finding of St. Stephen, I cl.)
     |                                      Dec 12 (Guadalupe promoted to I cl.)
@@ -63,7 +65,7 @@ Rubrics 1960 - 1960           (stock DO — base for all 1960 rubrics)
                                            Dec 18 (In Expectatione Partus B.M.V. — Commemoratio ad Laudes)
 ```
 
-A new diocese or parish = one small `.txt` file + one line in `data.txt`.
+Keep new local registrations in the particular registry; follow the parish guide.
 
 ---
 
@@ -88,7 +90,7 @@ A new diocese or parish = one small `.txt` file + one line in `data.txt`.
 | `11-13n.txt` | S. Frances Xavier Cabrini (Nov 13) | Added Invit, Ant 2/3, Capitula |
 | `12-12n.txt` | B.M.V. de Guadalupe (Dec 12) — III cl. | USA-only; corrected spelling, removed erroneous 9-lesson rule |
 | `12-12s.txt` | B.M.V. de Guadalupe (Dec 12) — I cl. | Sacramento-only override |
-| `06-30s.txt` | In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis (nearest Sunday to Jun 30) | Sacramento-specific; celebrated on nearest Sunday via Transfer table |
+| `06-30s.txt` | In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis (June 30) | Sacramento-specific; any Sunday external solemnity is separate from the Office |
 | `08-02s.txt` | Inventio S. Stephani Protomartyris — I Vespers (Aug 2) | Sacramento-specific |
 | `08-03s.txt` | Inventio S. Stephani Protomartyris (Aug 3) | Sacramento-specific |
 | `09-14olg.txt` | Dedicatio Ecclesiae Cathedralis Lincolniensis (Sep 14) | OLG Seminary-specific |
@@ -115,112 +117,9 @@ A new diocese or parish = one small `.txt` file + one line in `data.txt`.
 
 ---
 
-## Installation
+## Installation and maintenance
 
-### Prerequisites
-- A working installation of [Divinum Officium](https://github.com/DivinumOfficium/divinum-officium)
-- The root of that installation is referred to below as `DO_ROOT/`
-
----
-
-### Step 1 — Copy Sancti files
-
-```bash
-cp Sancti/*.txt DO_ROOT/web/www/horas/Latin/Sancti/
-```
-
----
-
-### Step 2 — Copy Kalendaria files
-
-```bash
-cp Kalendaria/*.txt DO_ROOT/web/www/Tabulae/Kalendaria/
-```
-
----
-
-### Step 3 — Add entries to data.txt
-
-Open `DO_ROOT/web/www/Tabulae/data.txt` and find this line:
-
-```
-Rubrics 1960 - 1960,1960,1960,1960,Reduced - 1955
-```
-
-Insert the following four lines **immediately after it**:
-
-```
-Rubrics 1960 - FSSP,FSSP,FSSP,FSSP,Rubrics 1960 - 1960
-Rubrics 1960 - USA 1960,USA1960,FSSP,FSSP,Rubrics 1960 - 1960
-Rubrics 1960 - FSSP USA,USA1960,FSSP,FSSP,Rubrics 1960 - FSSP
-Rubrics 1960 - Sacramento,Sacramento,FSSP,FSSP,Rubrics 1960 - FSSP USA
-```
-
-**Column reference:** `version, kalendar, transfer, stransfer, base`
-
-- `version` — the full name used in the UI and EPUB generator
-- `kalendar` — which `.txt` file in `Kalendaria/` to use
-- `transfer` / `stransfer` — which Transfer/Stransfer rule set applies
-- `base` — the parent version (inheritance chain)
-
----
-
-### Step 4 — Update Transfer and Stransfer files
-
-The FSSP transfer rules use the code `FSSP` to identify which calendar versions they apply to.
-Run the following from `DO_ROOT/` to apply the rename:
-
-**macOS:**
-```bash
-find web/www/Tabulae/Transfer web/www/Tabulae/Stransfer -name "*.txt" \
-  -exec sed -i '' 's/;;Newcal/;;FSSP/g; s/ Newcal/ FSSP/g' {} +
-```
-
-**Linux:**
-```bash
-find web/www/Tabulae/Transfer web/www/Tabulae/Stransfer -name "*.txt" \
-  -exec sed -i 's/;;Newcal/;;FSSP/g; s/ Newcal/ FSSP/g' {} +
-```
-
----
-
-### Step 5 — Patch epubgen2.sh (for EPUB generation)
-
-If you plan to generate EPUBs, two edits are needed in
-`DO_ROOT/standalone/tools/epubgen2/epubgen2.sh`:
-
-#### 5a — Add custom rubrics to the lookup arrays
-
-Find the three array lines (around line 84) and append the new entries:
-
-```bash
-# Before:
-ALL_RUBRICS_CODES=(1570 1888 1906 DA 1955 1960 Newcal 1617 1930 1963 1951 Altovado Dominican)
-ALL_RUBRICS=("Tridentine - 1570" ... "Ordo Praedicatorum - 1962")
-ALL_RUBRICS_NAME=(_1570 _1888 _1906 _DA _1955 "" _NC _M1617 _M1930 Monastic _Cist _Altovado _OP)
-
-# After (append the new entries to each array):
-ALL_RUBRICS_CODES=(1570 1888 1906 DA 1955 1960 Newcal 1617 1930 1963 1951 Altovado Dominican FSSP USA1960 FSSPUSA Sacramento Guadalajara Chesapeake Nashua OLGSeminary)
-ALL_RUBRICS=("Tridentine - 1570" ... "Ordo Praedicatorum - 1962" "Rubrics 1960 - FSSP" "Rubrics 1960 - USA 1960" "Rubrics 1960 - FSSP USA" "Rubrics 1960 - Sacramento" "Rubrics 1960 - Guadalajara" "Rubrics 1960 - Chesapeake" "Rubrics 1960 - Nashua" "Rubrics 1960 - OLG Seminary")
-ALL_RUBRICS_NAME=(_1570 _1888 _1906 _DA _1955 "" _NC _M1617 _M1930 Monastic _Cist _Altovado _OP _FSSP _USA1960 _FSSPUSA _Sac _GLD _Ches _Nas _OLG)
-```
-
-#### 5b — Fix bash 3.2 compatibility (macOS only)
-
-macOS ships with bash 3.2, which does not support the `&>>` operator.
-Find the two occurrences of:
-
-```bash
-$OPTIONAL_KINDLEGEN_PATH $EPUB_FILENAME &>> "${EPUBDIR}/kindlegen.log"
-```
-
-Replace each with:
-
-```bash
-$OPTIONAL_KINDLEGEN_PATH $EPUB_FILENAME >> "${EPUBDIR}/kindlegen.log" 2>&1
-```
-
----
+Use this fork and follow the [province runbook](fssp/README.md). Earlier instructions for patching upstream tables or menus no longer apply.
 
 ## Generating EPUBs
 
@@ -255,62 +154,7 @@ bash epubgen2.sh -y 2026 -r MapleHill -o /path/to/output/MapleHill
 
 ## Creating a Custom Calendar for a New Diocese or Parish
 
-### 1. Create the calendar file
-
-Create `DO_ROOT/web/www/Tabulae/Kalendaria/MyDiocese.txt`:
-
-```
-#My Diocese Proper Offices
-*January*
-*February*
-*March*
-*April*
-*May*
-06-29=06-29n~06-29=Dedicatio Ecclesiae Cathedralis=1=
-*June*
-*July*
-*Augustus*
-*September*
-*October*
-*November*
-*December*
-```
-
-**Entry format:** `MM-DD=SanctiFile~FallbackFile=Feast Name=Class=`
-
-| Part | Meaning |
-|------|---------|
-| `MM-DD` | Date |
-| `SanctiFile` | Filename (without `.txt`) in `Sancti/` |
-| `~FallbackFile` | Optional: used as automatic commemoration when feast is superseded |
-| `Feast Name` | Display name |
-| `Class` | `1` = I classis, `2` = II classis, `3` = III classis |
-
-### 2. Add to data.txt
-
-```
-Rubrics 1960 - MyDiocese,MyDiocese,FSSP,FSSP,Rubrics 1960 - FSSP USA
-```
-
-### 3. For a parish beneath the diocese
-
-Create `Kalendaria/MyParish.txt` and add to `data.txt`:
-
-```
-Rubrics 1960 - MyParish,MyParish,FSSP,FSSP,Rubrics 1960 - MyDiocese
-```
-
-The parish inherits all feasts from the diocese, which inherits from FSSP USA, and so on.
-
-A new row whose base chain reaches `Rubrics 1960 - FSSP` is picked up by the
-public download page on the next rebuild, including the location list at the
-top of the page. No edit to the page is required. The files are Latin.
-To place it under a region, add one line to `scripts/epub_library/regions.tsv`.
-Until then it is listed under Other. `epubgen2.sh -r` accepts the name after
-`Rubrics 1960 - ` (including spaces, as in `-r "Maple Hill"`), so a new
-calendar does not need a new entry in the rubrics arrays.
-
----
+Follow [Adding a parish calendar](docs/adding-a-parish-calendar.md).
 
 ## Creating a New Sancti File
 
