@@ -1292,6 +1292,15 @@ sub concurrence {
         && $version !~ /cist/i
         && $cwrank[0] !~ /Dominica|feria|in.*octava/i)
 
+      # RG 108-109: a preceding second-class saint is not commemorated at
+      # First Vespers of Ascension. Do not advertise an ordinary commemoration
+      # in the heading or Ordo when the Office already omits it.
+      || ( $version =~ /1960/
+        && $cwinner eq 'Tempora/Pasc5-4.txt'
+        && $sanctoraloffice
+        && $rank >= 5
+        && $rank < 6)
+
       # on Christmas Eve and New Year's Eve, nothing of a preceding Sunday
       || ($cwinner =~ /12-25|01-01/ && $version !~ /cist/i)
 
