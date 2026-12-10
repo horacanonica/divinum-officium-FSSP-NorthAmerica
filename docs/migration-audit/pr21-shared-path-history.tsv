@@ -1,0 +1,37 @@
+path	change_kind	prior_tracking	last_fork_commit_touch	commit_date	subject
+.github/workflows/cleanup.yml	content	not-listed-in-brief	d88d1f0a9789345e45a5f8235c7d9d39ff799496	2026-07-06T16:36:31-07:00	ci: allow manual trigger of cleanup workflow
+.gitignore	content	named-in-audit-brief	2356dac7061efd8f0f4ed12c23426f8475a3ed9c	2026-06-27T17:41:36-07:00	Refine signup flow: Ordo prompt, direct request access link
+Dockerfile	content	named-in-audit-brief	aa38ad4844e8f2c603c819b4e34dc68f698eee55	2026-12-06T09:05:13-08:00	Run web server under watchdog and avoid permission failures in cache cron
+README.md	content	not-listed-in-brief	d9f52aa2c13cd466ecbee547950df79a51160563	2026-10-17T15:21:41Z	Warn when a location's own proper is missing a vernacular file (#8)
+app.psgi	content	not-listed-in-brief	c0d9cf98eb4133f8389c30473b13424c92d8fc26	2026-06-30T01:16:51-07:00	app.psgi: serve /pwa/index.html for /pwa and /pwa/ requests
+standalone/tools/epubgen2/EofficiumXhtml.pl	content	not-listed-in-brief	416aef6de9bef73c51773343cbf37666666c2c79	2026-05-28T11:52:06-07:00	Add FSSP/USA1960/Sacramento calendar layers with custom Sancti files
+standalone/tools/epubgen2/epubgen2.sh	content	not-listed-in-brief	68b3ef1c350c81ca8f3b7d6cd72e4acb9f90bda7	2026-10-16T18:48:04Z	Add a public EPUB download library for FSSP calendars
+web/cgi-bin/DivinumOfficium/Directorium.pm	content	named-in-audit-brief	d136ad59f51a721e38439f198c5617e5ce0594fd	2026-12-06T12:44:22-08:00	Repair CI test helpers and preserve snapshot comparison evidence
+web/cgi-bin/DivinumOfficium/SetupString.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/DivinumOfficium/dialogcommon.pl	content-and-mode	not-listed-in-brief	66e945f965008f3273e1205c69afb481f15bdb3d	2026-12-06T12:22:44-08:00	Repair migration validation, generated overlays and EPUB registry discovery
+web/cgi-bin/horas/altovadum.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/appendix.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/horas.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/horascommon.pl	content-and-mode	not-listed-in-brief	66e945f965008f3273e1205c69afb481f15bdb3d	2026-12-06T12:22:44-08:00	Repair migration validation, generated overlays and EPUB registry discovery
+web/cgi-bin/horas/horasjs.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/horasscripts.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/kalendar/ical.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/kalendar/kal.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/kalendar/ordo.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/monastic.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/officium_html.pl	content-and-mode	named-in-audit-brief	743961d0a0b1d3d2596486951c440f5c1abfbd37	2026-10-16T22:03:24-07:00	Restore Report a problem links (form owner confirmed)
+web/cgi-bin/horas/specials.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/specials/capitulis.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/specials/hymni.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/specials/orationes.pl	content-and-mode	not-listed-in-brief	4a4a673b5116b4d0deb7d4d5e05f1e29b0d2130f	2026-12-02T02:14:37Z	Omit ordinary saint commemorations on first-class dedication days.
+web/cgi-bin/horas/specials/preces.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/specials/psalmi.pl	content-and-mode	not-listed-in-brief	fd939ef11886759a49a0b40dcc016ae090f0b882	2026-12-05T15:44:59-08:00	Fix Saturday Compline psalms after First Vespers
+web/cgi-bin/horas/specials/specprima.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/specmatins.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/cgi-bin/horas/webdia.pl	content-and-mode	named-in-audit-brief	66e945f965008f3273e1205c69afb481f15bdb3d	2026-12-06T12:22:44-08:00	Repair migration validation, generated overlays and EPUB registry discovery
+web/cgi-bin/missa/propers.pl	mode-only	not-listed-in-brief	107329ce249d2611a280fd50cd7eae69aca920b8	2026-06-30T22:15:03-07:00	fix(sacramento): implement Cathedral Dedication on nearest Sunday to Jun 30
+web/manifest.json	content	not-listed-in-brief	d8607e278b3cdb7a64801050bd9740679b4c213c	2026-06-29T23:00:14-07:00	feat: improve PWA mobile experience
+web/www/horas/English/Commune/C5.txt	content	named-in-audit-brief	1e8501276a5360436301ea4342439319ac16919d	2026-08-01T11:07:38-07:00	Translate remaining Latin-in-English gaps found in vernacular audit
+web/www/horas/Latin/Sancti/07-19.txt	content	named-in-audit-brief	b18647ee9dc68044ca31566cf827281789df1fb0	2026-07-19T12:56:22-07:00	Fix Vespers/Lauds antiphons and 3rd Nocturn reading for S. Vincentii a Paulo (07-19)
+web/www/missa/English/Ordo/Prayers.txt	content	named-in-audit-brief	5f213c602dfedffa7eaa49a8aed6efe16ba2dd40	2026-12-06T15:58:29-08:00	Align Ascension Vigil Mass precedence and correct English Qui tecum
+web/www/missa/Latin/Tempora/Pasc5-3.txt	content	named-in-audit-brief	5f213c602dfedffa7eaa49a8aed6efe16ba2dd40	2026-12-06T15:58:29-08:00	Align Ascension Vigil Mass precedence and correct English Qui tecum
