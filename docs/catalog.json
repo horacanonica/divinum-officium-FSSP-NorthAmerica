@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-14T00:26:27Z",
+  "updated": "2026-12-15T05:42:55Z",
   "languages": "Latin",
   "variants": [
     {
@@ -5461,13 +5461,13 @@
       "place": "Paterson, New Jersey",
       "built": {
         "2026": {
-          "la": "e25a034abe676a64ac56acf73184dea0f91953dac04a9622beedded743017973"
+          "la": "ab80eca92a7dd519ddeaecf0de32fd0813a094260319a1db69190182749511d6"
         },
         "2027": {
-          "la": "e25a034abe676a64ac56acf73184dea0f91953dac04a9622beedded743017973"
+          "la": "ab80eca92a7dd519ddeaecf0de32fd0813a094260319a1db69190182749511d6"
         },
         "2028": {
-          "la": "e25a034abe676a64ac56acf73184dea0f91953dac04a9622beedded743017973"
+          "la": "ab80eca92a7dd519ddeaecf0de32fd0813a094260319a1db69190182749511d6"
         }
       },
       "files": [
@@ -5475,21 +5475,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-paterson-2026-la.epub",
-          "bytes": 14791713,
+          "bytes": 14791715,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-paterson-2027-la.epub",
-          "bytes": 14795675,
+          "bytes": 14795677,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-paterson-2028-la.epub",
-          "bytes": 14825530,
+          "bytes": 14825532,
           "variant": "la"
         }
       ],
@@ -5567,13 +5567,13 @@
       "place": "Providence, Rhode Island",
       "built": {
         "2026": {
-          "la": "3f3a90a50e1e8cfa36fb3cf9f384bc91599b454493809218c6fcfb108c888077"
+          "la": "cf6bba7c11363811539d44c0a62451a3e028bbf300f2c62b0ecb9baeb0a638ab"
         },
         "2027": {
-          "la": "3f3a90a50e1e8cfa36fb3cf9f384bc91599b454493809218c6fcfb108c888077"
+          "la": "cf6bba7c11363811539d44c0a62451a3e028bbf300f2c62b0ecb9baeb0a638ab"
         },
         "2028": {
-          "la": "3f3a90a50e1e8cfa36fb3cf9f384bc91599b454493809218c6fcfb108c888077"
+          "la": "cf6bba7c11363811539d44c0a62451a3e028bbf300f2c62b0ecb9baeb0a638ab"
         }
       },
       "files": [
@@ -5581,21 +5581,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-providence-2026-la.epub",
-          "bytes": 14791720,
+          "bytes": 14791721,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-providence-2027-la.epub",
-          "bytes": 14795682,
+          "bytes": 14795687,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-providence-2028-la.epub",
-          "bytes": 14825537,
+          "bytes": 14825539,
           "variant": "la"
         }
       ],
@@ -5673,13 +5673,13 @@
       "place": "Richmond, Virginia",
       "built": {
         "2026": {
-          "la": "8ac18632398fbbd30e9313ca5db3aca06432507172b3df8475955c6057ea3086"
+          "la": "2684bab02250a5a53d78ae758d7c96a37365bb7059fced8ce7e1c56ea506c064"
         },
         "2027": {
-          "la": "8ac18632398fbbd30e9313ca5db3aca06432507172b3df8475955c6057ea3086"
+          "la": "2684bab02250a5a53d78ae758d7c96a37365bb7059fced8ce7e1c56ea506c064"
         },
         "2028": {
-          "la": "8ac18632398fbbd30e9313ca5db3aca06432507172b3df8475955c6057ea3086"
+          "la": "2684bab02250a5a53d78ae758d7c96a37365bb7059fced8ce7e1c56ea506c064"
         }
       },
       "files": [
@@ -5687,21 +5687,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-richmond-2026-la.epub",
-          "bytes": 14798419,
+          "bytes": 14798421,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-richmond-2027-la.epub",
-          "bytes": 14800881,
+          "bytes": 14800883,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-richmond-2028-la.epub",
-          "bytes": 14831337,
+          "bytes": 14831341,
           "variant": "la"
         }
       ],
@@ -5786,13 +5786,13 @@
       "place": "Richmond, Virginia",
       "built": {
         "2026": {
-          "la": "e17eb894e34c57afc56e5d65ccf596b37d5d012e8c1065eeef0f26b15f851d79"
+          "la": "49950f8d43186019c4225dfe148d829b55152c06ea59860931b16cf1844a7c6c"
         },
         "2027": {
-          "la": "e17eb894e34c57afc56e5d65ccf596b37d5d012e8c1065eeef0f26b15f851d79"
+          "la": "49950f8d43186019c4225dfe148d829b55152c06ea59860931b16cf1844a7c6c"
         },
         "2028": {
-          "la": "e17eb894e34c57afc56e5d65ccf596b37d5d012e8c1065eeef0f26b15f851d79"
+          "la": "49950f8d43186019c4225dfe148d829b55152c06ea59860931b16cf1844a7c6c"
         }
       },
       "files": [
@@ -5800,21 +5800,21 @@
           "type": "year",
           "year": 2026,
           "name": "richmond-2026-la.epub",
-          "bytes": 14792335,
+          "bytes": 14792336,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "richmond-2027-la.epub",
-          "bytes": 14798454,
+          "bytes": 14798455,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "richmond-2028-la.epub",
-          "bytes": 14828891,
+          "bytes": 14828893,
           "variant": "la"
         }
       ],
@@ -5899,13 +5899,13 @@
       "place": "Scranton, Pennsylvania",
       "built": {
         "2026": {
-          "la": "c1e82b26d58906a65617771ebb4ec2119e5ce28adf4d49fd64680bc4940a1872"
+          "la": "34081ec306d483d4ffa4cf6fa6bd14e8a5dd9613f25624496b96d8204720aa33"
         },
         "2027": {
-          "la": "c1e82b26d58906a65617771ebb4ec2119e5ce28adf4d49fd64680bc4940a1872"
+          "la": "34081ec306d483d4ffa4cf6fa6bd14e8a5dd9613f25624496b96d8204720aa33"
         },
         "2028": {
-          "la": "c1e82b26d58906a65617771ebb4ec2119e5ce28adf4d49fd64680bc4940a1872"
+          "la": "34081ec306d483d4ffa4cf6fa6bd14e8a5dd9613f25624496b96d8204720aa33"
         }
       },
       "files": [
@@ -5920,14 +5920,14 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-scranton-2027-la.epub",
-          "bytes": 14799552,
+          "bytes": 14799553,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-scranton-2028-la.epub",
-          "bytes": 14831534,
+          "bytes": 14831536,
           "variant": "la"
         }
       ],
@@ -6012,13 +6012,13 @@
       "place": "Pequannock, New Jersey",
       "built": {
         "2026": {
-          "la": "8b5c364cd8bb27f7fa31c4a37b4375539dda30fbd79943d895f80a84b569c93b"
+          "la": "00be212ff0354159d737ff01fe93ccdc07de6dfb726f40422c1a752420e82e43"
         },
         "2027": {
-          "la": "8b5c364cd8bb27f7fa31c4a37b4375539dda30fbd79943d895f80a84b569c93b"
+          "la": "00be212ff0354159d737ff01fe93ccdc07de6dfb726f40422c1a752420e82e43"
         },
         "2028": {
-          "la": "8b5c364cd8bb27f7fa31c4a37b4375539dda30fbd79943d895f80a84b569c93b"
+          "la": "00be212ff0354159d737ff01fe93ccdc07de6dfb726f40422c1a752420e82e43"
         }
       },
       "files": [
@@ -6026,7 +6026,7 @@
           "type": "year",
           "year": 2026,
           "name": "our-lady-of-fatima-chapel-pequannock-nj-2026-la.epub",
-          "bytes": 14796033,
+          "bytes": 14796034,
           "variant": "la"
         },
         {
@@ -6040,7 +6040,7 @@
           "type": "year",
           "year": 2028,
           "name": "our-lady-of-fatima-chapel-pequannock-nj-2028-la.epub",
-          "bytes": 14827906,
+          "bytes": 14827909,
           "variant": "la"
         }
       ],
@@ -6125,13 +6125,13 @@
       "place": "Baltimore, Maryland",
       "built": {
         "2026": {
-          "la": "b00946e316245fcf8c852b0fa22262ffefaa2f50077ae17ae56b60f21e45fcfe"
+          "la": "67c852477e72aad0dc7731a4aa482f6a6667d57e86684c5ad9e2f467a18ac92b"
         },
         "2027": {
-          "la": "b00946e316245fcf8c852b0fa22262ffefaa2f50077ae17ae56b60f21e45fcfe"
+          "la": "67c852477e72aad0dc7731a4aa482f6a6667d57e86684c5ad9e2f467a18ac92b"
         },
         "2028": {
-          "la": "b00946e316245fcf8c852b0fa22262ffefaa2f50077ae17ae56b60f21e45fcfe"
+          "la": "67c852477e72aad0dc7731a4aa482f6a6667d57e86684c5ad9e2f467a18ac92b"
         }
       },
       "files": [
@@ -6139,7 +6139,7 @@
           "type": "year",
           "year": 2026,
           "name": "baltimore-2026-la.epub",
-          "bytes": 14795167,
+          "bytes": 14795169,
           "variant": "la"
         },
         {
@@ -6153,7 +6153,7 @@
           "type": "year",
           "year": 2028,
           "name": "baltimore-2028-la.epub",
-          "bytes": 14828258,
+          "bytes": 14828262,
           "variant": "la"
         }
       ],
@@ -6245,13 +6245,13 @@
       "place": "Chesapeake, Virginia",
       "built": {
         "2026": {
-          "la": "6ed0b1228ee876d78b78e4d0565e6549925ad76160edfd5b5a11e941d983c00a"
+          "la": "59c24eef6b6dc9815f021a4d5400b0ce376a49efba12bb49241cd4d2dfc086dc"
         },
         "2027": {
-          "la": "6ed0b1228ee876d78b78e4d0565e6549925ad76160edfd5b5a11e941d983c00a"
+          "la": "59c24eef6b6dc9815f021a4d5400b0ce376a49efba12bb49241cd4d2dfc086dc"
         },
         "2028": {
-          "la": "6ed0b1228ee876d78b78e4d0565e6549925ad76160edfd5b5a11e941d983c00a"
+          "la": "59c24eef6b6dc9815f021a4d5400b0ce376a49efba12bb49241cd4d2dfc086dc"
         }
       },
       "files": [
@@ -6259,21 +6259,21 @@
           "type": "year",
           "year": 2026,
           "name": "chesapeake-2026-la.epub",
-          "bytes": 14792189,
+          "bytes": 14792188,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "chesapeake-2027-la.epub",
-          "bytes": 14799127,
+          "bytes": 14799126,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "chesapeake-2028-la.epub",
-          "bytes": 14833478,
+          "bytes": 14833479,
           "variant": "la"
         }
       ],
@@ -6365,13 +6365,13 @@
       "place": "Richmond, Virginia",
       "built": {
         "2026": {
-          "la": "cc36046b4a3e0138500113b83b8089eed178713227f376988b77f6ddfa7bb51b"
+          "la": "8d8eca3e4af08f8760d37e3d3ef93a81b741bbee596efe783b5ed9a1d4cc798c"
         },
         "2027": {
-          "la": "cc36046b4a3e0138500113b83b8089eed178713227f376988b77f6ddfa7bb51b"
+          "la": "8d8eca3e4af08f8760d37e3d3ef93a81b741bbee596efe783b5ed9a1d4cc798c"
         },
         "2028": {
-          "la": "cc36046b4a3e0138500113b83b8089eed178713227f376988b77f6ddfa7bb51b"
+          "la": "8d8eca3e4af08f8760d37e3d3ef93a81b741bbee596efe783b5ed9a1d4cc798c"
         }
       },
       "files": [
@@ -6393,7 +6393,7 @@
           "type": "year",
           "year": 2028,
           "name": "st-joseph-parish-richmond-va-2028-la.epub",
-          "bytes": 14831396,
+          "bytes": 14831397,
           "variant": "la"
         }
       ],
@@ -6478,13 +6478,13 @@
       "place": "Harrisburg, Pennsylvania",
       "built": {
         "2026": {
-          "la": "e4b58c78296d9ed7c5fe69faeccf9189cb56f5bc40f56c5d6227580541cda3a9"
+          "la": "412f93e7cb5dfefac35c327db9661e4e6e6e86ac0c362deb1e7f45adfe24c779"
         },
         "2027": {
-          "la": "e4b58c78296d9ed7c5fe69faeccf9189cb56f5bc40f56c5d6227580541cda3a9"
+          "la": "412f93e7cb5dfefac35c327db9661e4e6e6e86ac0c362deb1e7f45adfe24c779"
         },
         "2028": {
-          "la": "e4b58c78296d9ed7c5fe69faeccf9189cb56f5bc40f56c5d6227580541cda3a9"
+          "la": "412f93e7cb5dfefac35c327db9661e4e6e6e86ac0c362deb1e7f45adfe24c779"
         }
       },
       "files": [
@@ -6499,14 +6499,14 @@
           "type": "year",
           "year": 2027,
           "name": "st-lawrence-church-harrisburg-pa-2027-la.epub",
-          "bytes": 14799778,
+          "bytes": 14799779,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-lawrence-church-harrisburg-pa-2028-la.epub",
-          "bytes": 14827383,
+          "bytes": 14827385,
           "variant": "la"
         }
       ],
@@ -6598,13 +6598,13 @@
       "place": "Scranton, Pennsylvania",
       "built": {
         "2026": {
-          "la": "f33c227425f2cb09313b7340ecd642358e6f7a3ace8a802eac70a1b2a17705bc"
+          "la": "20d235b4d1a2552e4e197f3af2a6e81034ecc223e2704685e00bc59852da1dcc"
         },
         "2027": {
-          "la": "f33c227425f2cb09313b7340ecd642358e6f7a3ace8a802eac70a1b2a17705bc"
+          "la": "20d235b4d1a2552e4e197f3af2a6e81034ecc223e2704685e00bc59852da1dcc"
         },
         "2028": {
-          "la": "f33c227425f2cb09313b7340ecd642358e6f7a3ace8a802eac70a1b2a17705bc"
+          "la": "20d235b4d1a2552e4e197f3af2a6e81034ecc223e2704685e00bc59852da1dcc"
         }
       },
       "files": [
@@ -6612,7 +6612,7 @@
           "type": "year",
           "year": 2026,
           "name": "scranton-2026-la.epub",
-          "bytes": 14796582,
+          "bytes": 14796584,
           "variant": "la"
         },
         {
@@ -6626,7 +6626,7 @@
           "type": "year",
           "year": 2028,
           "name": "scranton-2028-la.epub",
-          "bytes": 14835807,
+          "bytes": 14835810,
           "variant": "la"
         }
       ],
@@ -6718,13 +6718,13 @@
       "place": "Nashua, New Hampshire",
       "built": {
         "2026": {
-          "la": "b1c338a550e6ba1a72800a15dab0b22529c38746687740d57cc563e2f23b85ae"
+          "la": "74a5e03ba216a3e4d4d1c02970ecb5b991049240591703da39a3309e92cfb121"
         },
         "2027": {
-          "la": "b1c338a550e6ba1a72800a15dab0b22529c38746687740d57cc563e2f23b85ae"
+          "la": "74a5e03ba216a3e4d4d1c02970ecb5b991049240591703da39a3309e92cfb121"
         },
         "2028": {
-          "la": "b1c338a550e6ba1a72800a15dab0b22529c38746687740d57cc563e2f23b85ae"
+          "la": "74a5e03ba216a3e4d4d1c02970ecb5b991049240591703da39a3309e92cfb121"
         }
       },
       "files": [
@@ -6746,7 +6746,7 @@
           "type": "year",
           "year": 2028,
           "name": "nashua-2028-la.epub",
-          "bytes": 14822454,
+          "bytes": 14822455,
           "variant": "la"
         }
       ],
@@ -6845,13 +6845,13 @@
       "place": "Cincinnati, Ohio",
       "built": {
         "2026": {
-          "la": "f7b9fe1d3ad6731fb6eb986799b1b4537d7f748f184f26da5e3caedf924b41b5"
+          "la": "257292a5104f7f6d15551e13b3c503421cdff8779f39da371ac702b6c56b7d94"
         },
         "2027": {
-          "la": "f7b9fe1d3ad6731fb6eb986799b1b4537d7f748f184f26da5e3caedf924b41b5"
+          "la": "257292a5104f7f6d15551e13b3c503421cdff8779f39da371ac702b6c56b7d94"
         },
         "2028": {
-          "la": "f7b9fe1d3ad6731fb6eb986799b1b4537d7f748f184f26da5e3caedf924b41b5"
+          "la": "257292a5104f7f6d15551e13b3c503421cdff8779f39da371ac702b6c56b7d94"
         }
       },
       "files": [
@@ -6866,14 +6866,14 @@
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-cincinnati-2027-la.epub",
-          "bytes": 14804119,
+          "bytes": 14804120,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-cincinnati-2028-la.epub",
-          "bytes": 14833321,
+          "bytes": 14833323,
           "variant": "la"
         }
       ],
@@ -6972,13 +6972,13 @@
       "place": "Indianapolis, Indiana",
       "built": {
         "2026": {
-          "la": "cb01c9bd8311b035c9901596c32f75837dd909ad428cec4065507dd396b9c0e9"
+          "la": "e33f9a5e44726fef117d04df62f1df739e858c500a71f9cf24f0d20bd9b5f0df"
         },
         "2027": {
-          "la": "cb01c9bd8311b035c9901596c32f75837dd909ad428cec4065507dd396b9c0e9"
+          "la": "e33f9a5e44726fef117d04df62f1df739e858c500a71f9cf24f0d20bd9b5f0df"
         },
         "2028": {
-          "la": "cb01c9bd8311b035c9901596c32f75837dd909ad428cec4065507dd396b9c0e9"
+          "la": "e33f9a5e44726fef117d04df62f1df739e858c500a71f9cf24f0d20bd9b5f0df"
         }
       },
       "files": [
@@ -6986,21 +6986,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-indianapolis-2026-la.epub",
-          "bytes": 14798375,
+          "bytes": 14798376,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-indianapolis-2027-la.epub",
-          "bytes": 14801502,
+          "bytes": 14801503,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-indianapolis-2028-la.epub",
-          "bytes": 14828295,
+          "bytes": 14828298,
           "variant": "la"
         }
       ],
@@ -7099,13 +7099,13 @@
       "place": "Kansas City, Kansas",
       "built": {
         "2026": {
-          "la": "d8430e3b22c9a5ecbb596f3136e293cc5890970e181840739276d887938c6370"
+          "la": "eb7a6c23358c3b8d39e0a366beb2fb6735a276329569d600061e6dedc677e933"
         },
         "2027": {
-          "la": "d8430e3b22c9a5ecbb596f3136e293cc5890970e181840739276d887938c6370"
+          "la": "eb7a6c23358c3b8d39e0a366beb2fb6735a276329569d600061e6dedc677e933"
         },
         "2028": {
-          "la": "d8430e3b22c9a5ecbb596f3136e293cc5890970e181840739276d887938c6370"
+          "la": "eb7a6c23358c3b8d39e0a366beb2fb6735a276329569d600061e6dedc677e933"
         }
       },
       "files": [
@@ -7113,21 +7113,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-kansas-city-in-kansas-2026-la.epub",
-          "bytes": 14794089,
+          "bytes": 14794090,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-kansas-city-in-kansas-2027-la.epub",
-          "bytes": 14798301,
+          "bytes": 14798302,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-kansas-city-in-kansas-2028-la.epub",
-          "bytes": 14825029,
+          "bytes": 14825032,
           "variant": "la"
         }
       ],
@@ -7212,13 +7212,13 @@
       "place": "Omaha, Nebraska",
       "built": {
         "2026": {
-          "la": "331e3f230d5eb6ff4477f739e128504f4d1d6cfb777eb82e3cf74e0349c3f7d8"
+          "la": "60805ccbad53fd25776cd4e082405c2f68e7c24f87c143f771e1c8ff4edbcae2"
         },
         "2027": {
-          "la": "331e3f230d5eb6ff4477f739e128504f4d1d6cfb777eb82e3cf74e0349c3f7d8"
+          "la": "60805ccbad53fd25776cd4e082405c2f68e7c24f87c143f771e1c8ff4edbcae2"
         },
         "2028": {
-          "la": "331e3f230d5eb6ff4477f739e128504f4d1d6cfb777eb82e3cf74e0349c3f7d8"
+          "la": "60805ccbad53fd25776cd4e082405c2f68e7c24f87c143f771e1c8ff4edbcae2"
         }
       },
       "files": [
@@ -7226,21 +7226,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-omaha-2026-la.epub",
-          "bytes": 14794974,
+          "bytes": 14794976,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-omaha-2027-la.epub",
-          "bytes": 14798779,
+          "bytes": 14798781,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-omaha-2028-la.epub",
-          "bytes": 14826609,
+          "bytes": 14826611,
           "variant": "la"
         }
       ],
