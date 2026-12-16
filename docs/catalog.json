@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-16T04:23:30Z",
+  "updated": "2026-12-16T19:38:34Z",
   "languages": "Latin",
   "variants": [
     {
@@ -7995,7 +7995,7 @@
           "la": "b9e93894c8ae9563581ad7b05c78355ef566b55e142ec831f8bcf7026616bd55"
         },
         "2028": {
-          "la": "4d6bc44e94dd21b887de7c378d11d0851f25defa5db741ea63b06b71b8415562"
+          "la": "b9e93894c8ae9563581ad7b05c78355ef566b55e142ec831f8bcf7026616bd55"
         }
       },
       "files": [
@@ -8017,7 +8017,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-springfield-in-illinois-2028-la.epub",
-          "bytes": 14824779,
+          "bytes": 14824781,
           "variant": "la"
         }
       ],
@@ -9119,13 +9119,13 @@
       "place": "Maple Hill, Kansas",
       "built": {
         "2026": {
-          "la": "cf91f6d53011ec8e1541f674f8c0e0e759160cf26144e116c838f3cd43af3c3e"
+          "la": "fccf3be0acb684782505b774f4fd1c63f501ab492b8202ef5e166b5ecdc9ebda"
         },
         "2027": {
-          "la": "cf91f6d53011ec8e1541f674f8c0e0e759160cf26144e116c838f3cd43af3c3e"
+          "la": "fccf3be0acb684782505b774f4fd1c63f501ab492b8202ef5e166b5ecdc9ebda"
         },
         "2028": {
-          "la": "cf91f6d53011ec8e1541f674f8c0e0e759160cf26144e116c838f3cd43af3c3e"
+          "la": "fccf3be0acb684782505b774f4fd1c63f501ab492b8202ef5e166b5ecdc9ebda"
         }
       },
       "files": [
@@ -9133,21 +9133,21 @@
           "type": "year",
           "year": 2026,
           "name": "maple-hill-2026-la.epub",
-          "bytes": 14813777,
+          "bytes": 14794904,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "maple-hill-2027-la.epub",
-          "bytes": 14818496,
+          "bytes": 14801636,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "maple-hill-2028-la.epub",
-          "bytes": 14847881,
+          "bytes": 14828625,
           "variant": "la"
         }
       ],
@@ -9239,13 +9239,13 @@
       "place": "Rockdale, Illinois",
       "built": {
         "2026": {
-          "la": "7bb40d6b2776acf37d5a8716cea659f1eb3f73e90306b76a220c3dd70b12a1ff"
+          "la": "e0681ef9c45dadfbf94e3030d7b26a6e058520604e08754c76c86272de375532"
         },
         "2027": {
-          "la": "7bb40d6b2776acf37d5a8716cea659f1eb3f73e90306b76a220c3dd70b12a1ff"
+          "la": "e0681ef9c45dadfbf94e3030d7b26a6e058520604e08754c76c86272de375532"
         },
         "2028": {
-          "la": "7bb40d6b2776acf37d5a8716cea659f1eb3f73e90306b76a220c3dd70b12a1ff"
+          "la": "e0681ef9c45dadfbf94e3030d7b26a6e058520604e08754c76c86272de375532"
         }
       },
       "files": [
@@ -9253,21 +9253,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-joseph-parish-rockdale-il-2026-la.epub",
-          "bytes": 14813590,
+          "bytes": 14795162,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-joseph-parish-rockdale-il-2027-la.epub",
-          "bytes": 14813714,
+          "bytes": 14797005,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-joseph-parish-rockdale-il-2028-la.epub",
-          "bytes": 14843853,
+          "bytes": 14824386,
           "variant": "la"
         }
       ],
@@ -9352,13 +9352,13 @@
       "place": "Quincy, Illinois",
       "built": {
         "2026": {
-          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
+          "la": "4a5ee2870ffab0b896cb3236c9d875caee46325ea9544389742f75fe97a34863"
         },
         "2027": {
-          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
+          "la": "4a5ee2870ffab0b896cb3236c9d875caee46325ea9544389742f75fe97a34863"
         },
         "2028": {
-          "la": "006988ab027f5d3f33d5378c4e1354f632448ee369faf859a5834257b2c5b191"
+          "la": "4a5ee2870ffab0b896cb3236c9d875caee46325ea9544389742f75fe97a34863"
         }
       },
       "files": [
@@ -9366,21 +9366,21 @@
           "type": "year",
           "year": 2026,
           "name": "quincy-2026-la.epub",
-          "bytes": 14814598,
+          "bytes": 14796478,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "quincy-2027-la.epub",
-          "bytes": 14814837,
+          "bytes": 14798668,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "quincy-2028-la.epub",
-          "bytes": 14844791,
+          "bytes": 14826577,
           "variant": "la"
         }
       ],
@@ -9472,13 +9472,13 @@
       "place": "Westwood, Kansas",
       "built": {
         "2026": {
-          "la": "66089f17d285461c4f14846a88ff1acfc108614b7aef6a03b781b8abc1f59caa"
+          "la": "7d4add9395054170f3571a1367d88e5acbd6d9b3bfa61c038e18468e9d2062f7"
         },
         "2027": {
-          "la": "66089f17d285461c4f14846a88ff1acfc108614b7aef6a03b781b8abc1f59caa"
+          "la": "7d4add9395054170f3571a1367d88e5acbd6d9b3bfa61c038e18468e9d2062f7"
         },
         "2028": {
-          "la": "66089f17d285461c4f14846a88ff1acfc108614b7aef6a03b781b8abc1f59caa"
+          "la": "7d4add9395054170f3571a1367d88e5acbd6d9b3bfa61c038e18468e9d2062f7"
         }
       },
       "files": [
@@ -9486,21 +9486,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-rose-philippine-duchesne-catholic-church-westwood-ks-2026-la.epub",
-          "bytes": 14817727,
+          "bytes": 14798692,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-rose-philippine-duchesne-catholic-church-westwood-ks-2027-la.epub",
-          "bytes": 14818407,
+          "bytes": 14801344,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-rose-philippine-duchesne-catholic-church-westwood-ks-2028-la.epub",
-          "bytes": 14845376,
+          "bytes": 14825539,
           "variant": "la"
         }
       ],
@@ -9585,13 +9585,13 @@
       "place": "South Bend, Indiana",
       "built": {
         "2026": {
-          "la": "8b8f8f8f0c62a551798508d6569494b2ee842021e6d0f4f303e6dfaed52476e4"
+          "la": "dddbfd5a386d585ab9aaa92a19f9541dc06d12e4842d022a71fbc99f32d9d5ac"
         },
         "2027": {
-          "la": "8b8f8f8f0c62a551798508d6569494b2ee842021e6d0f4f303e6dfaed52476e4"
+          "la": "dddbfd5a386d585ab9aaa92a19f9541dc06d12e4842d022a71fbc99f32d9d5ac"
         },
         "2028": {
-          "la": "8b8f8f8f0c62a551798508d6569494b2ee842021e6d0f4f303e6dfaed52476e4"
+          "la": "dddbfd5a386d585ab9aaa92a19f9541dc06d12e4842d022a71fbc99f32d9d5ac"
         }
       },
       "files": [
@@ -9599,21 +9599,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-stanislaus-church-south-bend-in-2026-la.epub",
-          "bytes": 14813170,
+          "bytes": 14795298,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-stanislaus-church-south-bend-in-2027-la.epub",
-          "bytes": 14815672,
+          "bytes": 14799643,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-stanislaus-church-south-bend-in-2028-la.epub",
-          "bytes": 14847787,
+          "bytes": 14828449,
           "variant": "la"
         }
       ],
@@ -9698,13 +9698,13 @@
       "place": "Montreal, Quebec",
       "built": {
         "2026": {
-          "la": "29707d365215573e1d9ff20ac8fc479e0aff206a8fe871ae84b69a5f70dd368f"
+          "la": "c18cd129e6f201991619de958307674fd6db97d6e7393e994b7103a9c8cc1f18"
         },
         "2027": {
-          "la": "29707d365215573e1d9ff20ac8fc479e0aff206a8fe871ae84b69a5f70dd368f"
+          "la": "c18cd129e6f201991619de958307674fd6db97d6e7393e994b7103a9c8cc1f18"
         },
         "2028": {
-          "la": "29707d365215573e1d9ff20ac8fc479e0aff206a8fe871ae84b69a5f70dd368f"
+          "la": "c18cd129e6f201991619de958307674fd6db97d6e7393e994b7103a9c8cc1f18"
         }
       },
       "files": [
@@ -9712,21 +9712,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-montreal-2026-la.epub",
-          "bytes": 14816807,
+          "bytes": 14797731,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-montreal-2027-la.epub",
-          "bytes": 14815612,
+          "bytes": 14798129,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-montreal-2028-la.epub",
-          "bytes": 14845814,
+          "bytes": 14826135,
           "variant": "la"
         }
       ],
@@ -9790,13 +9790,13 @@
       "place": "Ottawa, Ontario",
       "built": {
         "2026": {
-          "la": "92fa11c9ba80e4df32878ee6ac3a3b0b9ca7dcc681aeefd86a9958200ed40779"
+          "la": "de79f0b2d67c7b0dc3ab1e6175e8868f2d022cc00efa5261792f56b603a9864f"
         },
         "2027": {
-          "la": "92fa11c9ba80e4df32878ee6ac3a3b0b9ca7dcc681aeefd86a9958200ed40779"
+          "la": "de79f0b2d67c7b0dc3ab1e6175e8868f2d022cc00efa5261792f56b603a9864f"
         },
         "2028": {
-          "la": "92fa11c9ba80e4df32878ee6ac3a3b0b9ca7dcc681aeefd86a9958200ed40779"
+          "la": "de79f0b2d67c7b0dc3ab1e6175e8868f2d022cc00efa5261792f56b603a9864f"
         }
       },
       "files": [
@@ -9804,21 +9804,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-ottawa-2026-la.epub",
-          "bytes": 14812416,
+          "bytes": 14793957,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-ottawa-2027-la.epub",
-          "bytes": 14810526,
+          "bytes": 14794010,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-ottawa-2028-la.epub",
-          "bytes": 14841816,
+          "bytes": 14822446,
           "variant": "la"
         }
       ],
@@ -9875,13 +9875,13 @@
       "place": "Quebec, Quebec",
       "built": {
         "2026": {
-          "la": "06dc9f8310f2156bed27b7867ae20101823d26cbfa9b17c21df88b6d53c808ed"
+          "la": "4d119a6e4d1291df79c01f95afc773d2e270ee15c534027cee0f008fb59e780a"
         },
         "2027": {
-          "la": "06dc9f8310f2156bed27b7867ae20101823d26cbfa9b17c21df88b6d53c808ed"
+          "la": "4d119a6e4d1291df79c01f95afc773d2e270ee15c534027cee0f008fb59e780a"
         },
         "2028": {
-          "la": "06dc9f8310f2156bed27b7867ae20101823d26cbfa9b17c21df88b6d53c808ed"
+          "la": "4d119a6e4d1291df79c01f95afc773d2e270ee15c534027cee0f008fb59e780a"
         }
       },
       "files": [
@@ -9889,21 +9889,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-quebec-2026-la.epub",
-          "bytes": 14808508,
+          "bytes": 14789147,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-quebec-2027-la.epub",
-          "bytes": 14809829,
+          "bytes": 14792773,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-quebec-2028-la.epub",
-          "bytes": 14843025,
+          "bytes": 14823469,
           "variant": "la"
         }
       ],
@@ -9960,13 +9960,13 @@
       "place": "Vancouver, British Columbia",
       "built": {
         "2026": {
-          "la": "47a9aef488a9208ae57fd577ac98179cb00724063eeabe9731c53a6fb4dc8603"
+          "la": "ce651cabf1db1ad517af6fffb03a3fd23d75d8112eac76f5a6d6a0248915623b"
         },
         "2027": {
-          "la": "47a9aef488a9208ae57fd577ac98179cb00724063eeabe9731c53a6fb4dc8603"
+          "la": "ce651cabf1db1ad517af6fffb03a3fd23d75d8112eac76f5a6d6a0248915623b"
         },
         "2028": {
-          "la": "47a9aef488a9208ae57fd577ac98179cb00724063eeabe9731c53a6fb4dc8603"
+          "la": "ce651cabf1db1ad517af6fffb03a3fd23d75d8112eac76f5a6d6a0248915623b"
         }
       },
       "files": [
@@ -9974,21 +9974,21 @@
           "type": "year",
           "year": 2026,
           "name": "archdiocese-of-vancouver-2026-la.epub",
-          "bytes": 14808300,
+          "bytes": 14788660,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-vancouver-2027-la.epub",
-          "bytes": 14810889,
+          "bytes": 14792908,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-vancouver-2028-la.epub",
-          "bytes": 14842191,
+          "bytes": 14822044,
           "variant": "la"
         }
       ],
@@ -10045,13 +10045,13 @@
       "place": "Calgary, Alberta",
       "built": {
         "2026": {
-          "la": "9b0f4e25346458a292619faca579320f0c13e386605d44ef29c8b40a82e9f7f5"
+          "la": "6450a62d0184c3b6ce21d1a89c3fcf947b60f8b6e35a2c8b18ec5e702729d509"
         },
         "2027": {
-          "la": "9b0f4e25346458a292619faca579320f0c13e386605d44ef29c8b40a82e9f7f5"
+          "la": "6450a62d0184c3b6ce21d1a89c3fcf947b60f8b6e35a2c8b18ec5e702729d509"
         },
         "2028": {
-          "la": "9b0f4e25346458a292619faca579320f0c13e386605d44ef29c8b40a82e9f7f5"
+          "la": "6450a62d0184c3b6ce21d1a89c3fcf947b60f8b6e35a2c8b18ec5e702729d509"
         }
       },
       "files": [
@@ -10059,21 +10059,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-calgary-2026-la.epub",
-          "bytes": 14805344,
+          "bytes": 14787185,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-calgary-2027-la.epub",
-          "bytes": 14806976,
+          "bytes": 14790548,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-calgary-2028-la.epub",
-          "bytes": 14840363,
+          "bytes": 14821306,
           "variant": "la"
         }
       ],
@@ -10130,13 +10130,13 @@
       "place": "Saskatoon, Saskatchewan",
       "built": {
         "2026": {
-          "la": "4ea4971fef9e268d8c2877fdcd54db2acded87ee6783da75c3790caa5d27e881"
+          "la": "fa6b8cffc2dc70a6cadd03ca6ea611c9a824cf0e10250c8e71c6ecaa6fff225e"
         },
         "2027": {
-          "la": "4ea4971fef9e268d8c2877fdcd54db2acded87ee6783da75c3790caa5d27e881"
+          "la": "fa6b8cffc2dc70a6cadd03ca6ea611c9a824cf0e10250c8e71c6ecaa6fff225e"
         },
         "2028": {
-          "la": "4ea4971fef9e268d8c2877fdcd54db2acded87ee6783da75c3790caa5d27e881"
+          "la": "fa6b8cffc2dc70a6cadd03ca6ea611c9a824cf0e10250c8e71c6ecaa6fff225e"
         }
       },
       "files": [
@@ -10144,21 +10144,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-saskatoon-2026-la.epub",
-          "bytes": 14812851,
+          "bytes": 14794024,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-saskatoon-2027-la.epub",
-          "bytes": 14813661,
+          "bytes": 14797065,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-saskatoon-2028-la.epub",
-          "bytes": 14843527,
+          "bytes": 14823584,
           "variant": "la"
         }
       ],
@@ -10215,13 +10215,13 @@
       "place": "St. Catharines, Ontario",
       "built": {
         "2026": {
-          "la": "abebcc71deda2ca44ccc7559f3376ff79863be8e8c8a33db457c942776da9ca9"
+          "la": "56df5e6c27f7d4e4fb36382687dceebafb2e50a7717efc9e42c12b9ba5adce8b"
         },
         "2027": {
-          "la": "abebcc71deda2ca44ccc7559f3376ff79863be8e8c8a33db457c942776da9ca9"
+          "la": "56df5e6c27f7d4e4fb36382687dceebafb2e50a7717efc9e42c12b9ba5adce8b"
         },
         "2028": {
-          "la": "abebcc71deda2ca44ccc7559f3376ff79863be8e8c8a33db457c942776da9ca9"
+          "la": "56df5e6c27f7d4e4fb36382687dceebafb2e50a7717efc9e42c12b9ba5adce8b"
         }
       },
       "files": [
@@ -10229,21 +10229,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-st-catharines-2026-la.epub",
-          "bytes": 14810962,
+          "bytes": 14792362,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-st-catharines-2027-la.epub",
-          "bytes": 14810810,
+          "bytes": 14794194,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-st-catharines-2028-la.epub",
-          "bytes": 14841926,
+          "bytes": 14821992,
           "variant": "la"
         }
       ],
@@ -10300,13 +10300,13 @@
       "place": "Fraternity calendar for Canada",
       "built": {
         "2026": {
-          "la": "515b15cdcf1b368fbf7da410ada165cd82b96b75b327b5fd90e37e5e3ced8a13"
+          "la": "05731c3d9771e8eb0036bcce54f3d26bde6ce442f41a35f717559c74dccf6576"
         },
         "2027": {
-          "la": "515b15cdcf1b368fbf7da410ada165cd82b96b75b327b5fd90e37e5e3ced8a13"
+          "la": "05731c3d9771e8eb0036bcce54f3d26bde6ce442f41a35f717559c74dccf6576"
         },
         "2028": {
-          "la": "515b15cdcf1b368fbf7da410ada165cd82b96b75b327b5fd90e37e5e3ced8a13"
+          "la": "05731c3d9771e8eb0036bcce54f3d26bde6ce442f41a35f717559c74dccf6576"
         }
       },
       "files": [
@@ -10314,21 +10314,21 @@
           "type": "year",
           "year": 2026,
           "name": "fssp-canada-2026-la.epub",
-          "bytes": 14802351,
+          "bytes": 14783929,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "fssp-canada-2027-la.epub",
-          "bytes": 14804211,
+          "bytes": 14787772,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "fssp-canada-2028-la.epub",
-          "bytes": 14835797,
+          "bytes": 14816447,
           "variant": "la"
         }
       ],
@@ -10371,13 +10371,13 @@
       "place": "Vancouver, British Columbia",
       "built": {
         "2026": {
-          "la": "d1e367eb992c7dc77514569242a2dc6b3d8f102852fd48d867d48afdae46c4f0"
+          "la": "40b79a56dae866b39fbfdb8460f7808f7c13155afa54630ddb8bf813e0ec0139"
         },
         "2027": {
-          "la": "d1e367eb992c7dc77514569242a2dc6b3d8f102852fd48d867d48afdae46c4f0"
+          "la": "40b79a56dae866b39fbfdb8460f7808f7c13155afa54630ddb8bf813e0ec0139"
         },
         "2028": {
-          "la": "d1e367eb992c7dc77514569242a2dc6b3d8f102852fd48d867d48afdae46c4f0"
+          "la": "40b79a56dae866b39fbfdb8460f7808f7c13155afa54630ddb8bf813e0ec0139"
         }
       },
       "files": [
@@ -10385,21 +10385,21 @@
           "type": "year",
           "year": 2026,
           "name": "holy-family-parish-vancouver-bc-2026-la.epub",
-          "bytes": 14807961,
+          "bytes": 14788319,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "holy-family-parish-vancouver-bc-2027-la.epub",
-          "bytes": 14810541,
+          "bytes": 14792558,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "holy-family-parish-vancouver-bc-2028-la.epub",
-          "bytes": 14841849,
+          "bytes": 14821703,
           "variant": "la"
         }
       ],
@@ -10456,13 +10456,13 @@
       "place": "Thorold, Ontario",
       "built": {
         "2026": {
-          "la": "1372710e159a4df67ee46c6e7042af5186aca24b3c97040d42e933d3e235cc4f"
+          "la": "51c9570bbdff479a4d5a7679e96bbacd94dc4a95308f15f683834b37b61e8c10"
         },
         "2027": {
-          "la": "1372710e159a4df67ee46c6e7042af5186aca24b3c97040d42e933d3e235cc4f"
+          "la": "51c9570bbdff479a4d5a7679e96bbacd94dc4a95308f15f683834b37b61e8c10"
         },
         "2028": {
-          "la": "1372710e159a4df67ee46c6e7042af5186aca24b3c97040d42e933d3e235cc4f"
+          "la": "51c9570bbdff479a4d5a7679e96bbacd94dc4a95308f15f683834b37b61e8c10"
         }
       },
       "files": [
@@ -10470,21 +10470,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-aloysius-parish-thorold-on-2026-la.epub",
-          "bytes": 14815152,
+          "bytes": 14796155,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-aloysius-parish-thorold-on-2027-la.epub",
-          "bytes": 14813722,
+          "bytes": 14797404,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-aloysius-parish-thorold-on-2028-la.epub",
-          "bytes": 14845126,
+          "bytes": 14825487,
           "variant": "la"
         }
       ],
@@ -10548,10 +10548,10 @@
       "place": "Thorold, Ontario",
       "built": {
         "2026": {
-          "la": "7243f91bdb54d7bf4124306f7a83d36fee78e209168a739270f921a084364cce"
+          "la": "043e8b0a26a5c2f8af15a8c250993916ced42347d1d58f96a4f9f5663912509d"
         },
         "2027": {
-          "la": "7243f91bdb54d7bf4124306f7a83d36fee78e209168a739270f921a084364cce"
+          "la": "043e8b0a26a5c2f8af15a8c250993916ced42347d1d58f96a4f9f5663912509d"
         },
         "2028": {
           "la": "7243f91bdb54d7bf4124306f7a83d36fee78e209168a739270f921a084364cce"
@@ -10562,14 +10562,14 @@
           "type": "year",
           "year": 2026,
           "name": "niagara-2026-la.epub",
-          "bytes": 14813018,
+          "bytes": 14794010,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "niagara-2027-la.epub",
-          "bytes": 14811575,
+          "bytes": 14795254,
           "variant": "la"
         },
         {
