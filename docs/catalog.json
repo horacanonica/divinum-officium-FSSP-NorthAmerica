@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-15T05:42:55Z",
+  "updated": "2026-12-16T04:23:30Z",
   "languages": "Latin",
   "variants": [
     {
@@ -7325,13 +7325,13 @@
       "place": "St. Paul and Minneapolis, Minnesota",
       "built": {
         "2026": {
-          "la": "a19e4cbd4cf5bcf44ed783218481ba5fe1e76fab79e3ebac17a7d5e760113fb3"
+          "la": "dd8c1372f4c281054e8dd2a95752ea3c6ccc302fcccf8688dd770548f89aceba"
         },
         "2027": {
-          "la": "a19e4cbd4cf5bcf44ed783218481ba5fe1e76fab79e3ebac17a7d5e760113fb3"
+          "la": "dd8c1372f4c281054e8dd2a95752ea3c6ccc302fcccf8688dd770548f89aceba"
         },
         "2028": {
-          "la": "a19e4cbd4cf5bcf44ed783218481ba5fe1e76fab79e3ebac17a7d5e760113fb3"
+          "la": "dd8c1372f4c281054e8dd2a95752ea3c6ccc302fcccf8688dd770548f89aceba"
         }
       },
       "files": [
@@ -7346,14 +7346,14 @@
           "type": "year",
           "year": 2027,
           "name": "archdiocese-of-saint-paul-and-minneapolis-2027-la.epub",
-          "bytes": 14801200,
+          "bytes": 14801202,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "archdiocese-of-saint-paul-and-minneapolis-2028-la.epub",
-          "bytes": 14830100,
+          "bytes": 14830101,
           "variant": "la"
         }
       ],
@@ -7438,13 +7438,13 @@
       "place": "Minneapolis, Minnesota",
       "built": {
         "2026": {
-          "la": "d808514ea6515a379b68e82dd5b9f9a21d96c1f8ce8af1df040d727a380156b8"
+          "la": "86b814992514d7f078b8182506d483a9201ec4d40e4fec18e1b5557d408e5347"
         },
         "2027": {
-          "la": "d808514ea6515a379b68e82dd5b9f9a21d96c1f8ce8af1df040d727a380156b8"
+          "la": "86b814992514d7f078b8182506d483a9201ec4d40e4fec18e1b5557d408e5347"
         },
         "2028": {
-          "la": "d808514ea6515a379b68e82dd5b9f9a21d96c1f8ce8af1df040d727a380156b8"
+          "la": "86b814992514d7f078b8182506d483a9201ec4d40e4fec18e1b5557d408e5347"
         }
       },
       "files": [
@@ -7466,7 +7466,7 @@
           "type": "year",
           "year": 2028,
           "name": "church-of-all-saints-minneapolis-mn-2028-la.epub",
-          "bytes": 14830064,
+          "bytes": 14830066,
           "variant": "la"
         }
       ],
@@ -7551,13 +7551,13 @@
       "place": "Fort Wayne and South Bend, Indiana",
       "built": {
         "2026": {
-          "la": "2d741266f31a18e330e591315802ee42a06e0c1ade925bcdaf98afea368ff50f"
+          "la": "17c42415d4a8eefe13d58cd1f37622a0e7ec48ebbf09bd8019084581605e91b2"
         },
         "2027": {
-          "la": "2d741266f31a18e330e591315802ee42a06e0c1ade925bcdaf98afea368ff50f"
+          "la": "17c42415d4a8eefe13d58cd1f37622a0e7ec48ebbf09bd8019084581605e91b2"
         },
         "2028": {
-          "la": "2d741266f31a18e330e591315802ee42a06e0c1ade925bcdaf98afea368ff50f"
+          "la": "17c42415d4a8eefe13d58cd1f37622a0e7ec48ebbf09bd8019084581605e91b2"
         }
       },
       "files": [
@@ -7572,14 +7572,14 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-fort-wayne-south-bend-2027-la.epub",
-          "bytes": 14798057,
+          "bytes": 14798056,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-fort-wayne-south-bend-2028-la.epub",
-          "bytes": 14826458,
+          "bytes": 14826459,
           "variant": "la"
         }
       ],
@@ -7657,13 +7657,13 @@
       "place": "Joliet, Illinois",
       "built": {
         "2026": {
-          "la": "f47db25dbda141d9bf7842f31d651caff9faeef2282f789d2f3fca71355d1f60"
+          "la": "0e99da064b24903852de388f1f29a14a759afa504354150454eea68411c86e37"
         },
         "2027": {
-          "la": "f47db25dbda141d9bf7842f31d651caff9faeef2282f789d2f3fca71355d1f60"
+          "la": "0e99da064b24903852de388f1f29a14a759afa504354150454eea68411c86e37"
         },
         "2028": {
-          "la": "f47db25dbda141d9bf7842f31d651caff9faeef2282f789d2f3fca71355d1f60"
+          "la": "0e99da064b24903852de388f1f29a14a759afa504354150454eea68411c86e37"
         }
       },
       "files": [
@@ -7678,14 +7678,14 @@
           "type": "year",
           "year": 2027,
           "name": "diocese-of-joliet-2027-la.epub",
-          "bytes": 14796929,
+          "bytes": 14796927,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-joliet-2028-la.epub",
-          "bytes": 14824313,
+          "bytes": 14824311,
           "variant": "la"
         }
       ],
@@ -7770,13 +7770,13 @@
       "place": "Lincoln, Nebraska",
       "built": {
         "2026": {
-          "la": "69a5975009169b7ee33957a3384a842e51836929a80ab6cfedcf760f7afb83a9"
+          "la": "3b1a096241a35db690c809f77070f72625baab1c93ccc5a637948e34e5956dd2"
         },
         "2027": {
-          "la": "69a5975009169b7ee33957a3384a842e51836929a80ab6cfedcf760f7afb83a9"
+          "la": "3b1a096241a35db690c809f77070f72625baab1c93ccc5a637948e34e5956dd2"
         },
         "2028": {
-          "la": "69a5975009169b7ee33957a3384a842e51836929a80ab6cfedcf760f7afb83a9"
+          "la": "3b1a096241a35db690c809f77070f72625baab1c93ccc5a637948e34e5956dd2"
         }
       },
       "files": [
@@ -7784,21 +7784,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-lincoln-2026-la.epub",
-          "bytes": 14793839,
+          "bytes": 14793838,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-lincoln-2027-la.epub",
-          "bytes": 14797457,
+          "bytes": 14797456,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-lincoln-2028-la.epub",
-          "bytes": 14825101,
+          "bytes": 14825104,
           "variant": "la"
         }
       ],
@@ -7876,13 +7876,13 @@
       "place": "Rapid City, South Dakota",
       "built": {
         "2026": {
-          "la": "c552de5edbff748ef98bf02004b60193405557928adaed98644b896b51d6e377"
+          "la": "380e895b0035c61b22631a799fbe0502a7ab85efe6e928f33207b8f580cbb3c1"
         },
         "2027": {
-          "la": "c552de5edbff748ef98bf02004b60193405557928adaed98644b896b51d6e377"
+          "la": "380e895b0035c61b22631a799fbe0502a7ab85efe6e928f33207b8f580cbb3c1"
         },
         "2028": {
-          "la": "c552de5edbff748ef98bf02004b60193405557928adaed98644b896b51d6e377"
+          "la": "380e895b0035c61b22631a799fbe0502a7ab85efe6e928f33207b8f580cbb3c1"
         }
       },
       "files": [
@@ -7890,21 +7890,21 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-rapid-city-2026-la.epub",
-          "bytes": 14795873,
+          "bytes": 14795874,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-rapid-city-2027-la.epub",
-          "bytes": 14798543,
+          "bytes": 14798544,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "diocese-of-rapid-city-2028-la.epub",
-          "bytes": 14830655,
+          "bytes": 14830656,
           "variant": "la"
         }
       ],
@@ -7989,10 +7989,10 @@
       "place": "Springfield, Illinois",
       "built": {
         "2026": {
-          "la": "4d6bc44e94dd21b887de7c378d11d0851f25defa5db741ea63b06b71b8415562"
+          "la": "b9e93894c8ae9563581ad7b05c78355ef566b55e142ec831f8bcf7026616bd55"
         },
         "2027": {
-          "la": "4d6bc44e94dd21b887de7c378d11d0851f25defa5db741ea63b06b71b8415562"
+          "la": "b9e93894c8ae9563581ad7b05c78355ef566b55e142ec831f8bcf7026616bd55"
         },
         "2028": {
           "la": "4d6bc44e94dd21b887de7c378d11d0851f25defa5db741ea63b06b71b8415562"
@@ -8003,14 +8003,14 @@
           "type": "year",
           "year": 2026,
           "name": "diocese-of-springfield-in-illinois-2026-la.epub",
-          "bytes": 14791846,
+          "bytes": 14791843,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "diocese-of-springfield-in-illinois-2027-la.epub",
-          "bytes": 14796141,
+          "bytes": 14796142,
           "variant": "la"
         },
         {
@@ -8095,13 +8095,13 @@
       "place": "Youngstown, Ohio",
       "built": {
         "2026": {
-          "la": "fe7cf65c4926fc3d896c84ba7d0cac297f3fb0e29074b073968230770dcd3e80"
+          "la": "d65d71f88fd4fb0d0176b880558a2e176f1cf7c1a1830aa05c9ad178deca96e2"
         },
         "2027": {
-          "la": "fe7cf65c4926fc3d896c84ba7d0cac297f3fb0e29074b073968230770dcd3e80"
+          "la": "d65d71f88fd4fb0d0176b880558a2e176f1cf7c1a1830aa05c9ad178deca96e2"
         },
         "2028": {
-          "la": "fe7cf65c4926fc3d896c84ba7d0cac297f3fb0e29074b073968230770dcd3e80"
+          "la": "d65d71f88fd4fb0d0176b880558a2e176f1cf7c1a1830aa05c9ad178deca96e2"
         }
       },
       "files": [
@@ -8123,7 +8123,7 @@
           "type": "year",
           "year": 2028,
           "name": "diocese-of-youngstown-2028-la.epub",
-          "bytes": 14822476,
+          "bytes": 14822477,
           "variant": "la"
         }
       ],
@@ -8208,13 +8208,13 @@
       "place": "Dayton, Ohio",
       "built": {
         "2026": {
-          "la": "b0a8292ed680b048fe151991354aeca4ae87ef9e92eb7a3145f80409c3626716"
+          "la": "e2affbf15f4c622a4e8e1af0eb544d682648088fdb6d0f94312587f437f86ed8"
         },
         "2027": {
-          "la": "b0a8292ed680b048fe151991354aeca4ae87ef9e92eb7a3145f80409c3626716"
+          "la": "e2affbf15f4c622a4e8e1af0eb544d682648088fdb6d0f94312587f437f86ed8"
         },
         "2028": {
-          "la": "b0a8292ed680b048fe151991354aeca4ae87ef9e92eb7a3145f80409c3626716"
+          "la": "e2affbf15f4c622a4e8e1af0eb544d682648088fdb6d0f94312587f437f86ed8"
         }
       },
       "files": [
@@ -8222,21 +8222,21 @@
           "type": "year",
           "year": 2026,
           "name": "holy-family-church-dayton-oh-2026-la.epub",
-          "bytes": 14802289,
+          "bytes": 14802290,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "holy-family-church-dayton-oh-2027-la.epub",
-          "bytes": 14803752,
+          "bytes": 14803753,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "holy-family-church-dayton-oh-2028-la.epub",
-          "bytes": 14832960,
+          "bytes": 14832965,
           "variant": "la"
         }
       ],
@@ -8335,13 +8335,13 @@
       "place": "Omaha, Nebraska",
       "built": {
         "2026": {
-          "la": "c841044c5715cdeacae101c14873343e461634be587af6a4b981aa19d6e74797"
+          "la": "42d560f414021810b81614b9b8850f56cab532d04e1d114344c5f3250cdb516f"
         },
         "2027": {
-          "la": "c841044c5715cdeacae101c14873343e461634be587af6a4b981aa19d6e74797"
+          "la": "42d560f414021810b81614b9b8850f56cab532d04e1d114344c5f3250cdb516f"
         },
         "2028": {
-          "la": "c841044c5715cdeacae101c14873343e461634be587af6a4b981aa19d6e74797"
+          "la": "42d560f414021810b81614b9b8850f56cab532d04e1d114344c5f3250cdb516f"
         }
       },
       "files": [
@@ -8349,21 +8349,21 @@
           "type": "year",
           "year": 2026,
           "name": "immaculate-conception-church-omaha-ne-2026-la.epub",
-          "bytes": 14795076,
+          "bytes": 14795077,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "immaculate-conception-church-omaha-ne-2027-la.epub",
-          "bytes": 14798880,
+          "bytes": 14798881,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "immaculate-conception-church-omaha-ne-2028-la.epub",
-          "bytes": 14826708,
+          "bytes": 14826710,
           "variant": "la"
         }
       ],
@@ -8448,13 +8448,13 @@
       "place": "Rapid City, South Dakota",
       "built": {
         "2026": {
-          "la": "3f9f6a321272efad2ed04aef05c9811f84d9bd1cd0d595d3c788d38b46082461"
+          "la": "0dbfd25daf51f4ee4e7c836f18b2c8cd7ab1bdd54f4ad935c6f64cede39e1d85"
         },
         "2027": {
-          "la": "3f9f6a321272efad2ed04aef05c9811f84d9bd1cd0d595d3c788d38b46082461"
+          "la": "0dbfd25daf51f4ee4e7c836f18b2c8cd7ab1bdd54f4ad935c6f64cede39e1d85"
         },
         "2028": {
-          "la": "3f9f6a321272efad2ed04aef05c9811f84d9bd1cd0d595d3c788d38b46082461"
+          "la": "0dbfd25daf51f4ee4e7c836f18b2c8cd7ab1bdd54f4ad935c6f64cede39e1d85"
         }
       },
       "files": [
@@ -8476,7 +8476,7 @@
           "type": "year",
           "year": 2028,
           "name": "immaculate-conception-church-rapid-city-sd-2028-la.epub",
-          "bytes": 14830777,
+          "bytes": 14830778,
           "variant": "la"
         }
       ],
@@ -8561,13 +8561,13 @@
       "place": "Denton, Nebraska",
       "built": {
         "2026": {
-          "la": "900c1b797079e2ac9385a3cde0cea9d3c15c90006f370d0726f0f8f4f8ad62e1"
+          "la": "2b6d89985f346c1d1bbafd30faa65c8b6542ae7c0f184a31ec2bd2dc64b407a8"
         },
         "2027": {
-          "la": "900c1b797079e2ac9385a3cde0cea9d3c15c90006f370d0726f0f8f4f8ad62e1"
+          "la": "2b6d89985f346c1d1bbafd30faa65c8b6542ae7c0f184a31ec2bd2dc64b407a8"
         },
         "2028": {
-          "la": "900c1b797079e2ac9385a3cde0cea9d3c15c90006f370d0726f0f8f4f8ad62e1"
+          "la": "2b6d89985f346c1d1bbafd30faa65c8b6542ae7c0f184a31ec2bd2dc64b407a8"
         }
       },
       "files": [
@@ -8589,7 +8589,7 @@
           "type": "year",
           "year": 2028,
           "name": "olg-seminary-2028-la.epub",
-          "bytes": 14830064,
+          "bytes": 14830063,
           "variant": "la"
         }
       ],
@@ -8667,13 +8667,13 @@
       "place": "Vienna, Ohio",
       "built": {
         "2026": {
-          "la": "16d2fe1f3f392848e2f818d3994a82c9229b152b6923e8927a0e132955393419"
+          "la": "f8c7166e106f50f3e7a3e55f720b40d9286a571f759364d7fdcc215b4e77ca72"
         },
         "2027": {
-          "la": "16d2fe1f3f392848e2f818d3994a82c9229b152b6923e8927a0e132955393419"
+          "la": "f8c7166e106f50f3e7a3e55f720b40d9286a571f759364d7fdcc215b4e77ca72"
         },
         "2028": {
-          "la": "16d2fe1f3f392848e2f818d3994a82c9229b152b6923e8927a0e132955393419"
+          "la": "f8c7166e106f50f3e7a3e55f720b40d9286a571f759364d7fdcc215b4e77ca72"
         }
       },
       "files": [
@@ -8681,21 +8681,21 @@
           "type": "year",
           "year": 2026,
           "name": "queen-of-the-holy-rosary-church-vienna-oh-2026-la.epub",
-          "bytes": 14796967,
+          "bytes": 14796966,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "queen-of-the-holy-rosary-church-vienna-oh-2027-la.epub",
-          "bytes": 14801081,
+          "bytes": 14801079,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "queen-of-the-holy-rosary-church-vienna-oh-2028-la.epub",
-          "bytes": 14822245,
+          "bytes": 14822249,
           "variant": "la"
         }
       ],
@@ -8787,13 +8787,13 @@
       "place": "Fort Wayne, Indiana",
       "built": {
         "2026": {
-          "la": "23b1ce3969224d3fad01b2f1296b91ac24f528028532782259074412de21ef4d"
+          "la": "bbc3539b75a20d82128c8174029054ab06d9cd7580902dbc968ef6d9e534636d"
         },
         "2027": {
-          "la": "0f2b3e85d19f0b0ba128ef6cd1e60da0aa13d54b78f4555e0e94c62baa0b7678"
+          "la": "bbc3539b75a20d82128c8174029054ab06d9cd7580902dbc968ef6d9e534636d"
         },
         "2028": {
-          "la": "0f2b3e85d19f0b0ba128ef6cd1e60da0aa13d54b78f4555e0e94c62baa0b7678"
+          "la": "bbc3539b75a20d82128c8174029054ab06d9cd7580902dbc968ef6d9e534636d"
         }
       },
       "files": [
@@ -8801,21 +8801,21 @@
           "type": "year",
           "year": 2026,
           "name": "sacred-heart-parish-fort-wayne-in-2026-la.epub",
-          "bytes": 14809491,
+          "bytes": 14791349,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "sacred-heart-parish-fort-wayne-in-2027-la.epub",
-          "bytes": 14798061,
+          "bytes": 14798060,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "sacred-heart-parish-fort-wayne-in-2028-la.epub",
-          "bytes": 14826462,
+          "bytes": 14826464,
           "variant": "la"
         }
       ],
@@ -8893,13 +8893,13 @@
       "place": "Naperville, Illinois",
       "built": {
         "2026": {
-          "la": "a195e6bddae7d5aec28e63c128d13ea6f44447992a692112a9621cde1878c602"
+          "la": "d494375b76e0245b634ad0bc72621d0917d8ae67fb809ba6bb421adc043e8638"
         },
         "2027": {
-          "la": "a195e6bddae7d5aec28e63c128d13ea6f44447992a692112a9621cde1878c602"
+          "la": "d494375b76e0245b634ad0bc72621d0917d8ae67fb809ba6bb421adc043e8638"
         },
         "2028": {
-          "la": "a195e6bddae7d5aec28e63c128d13ea6f44447992a692112a9621cde1878c602"
+          "la": "d494375b76e0245b634ad0bc72621d0917d8ae67fb809ba6bb421adc043e8638"
         }
       },
       "files": [
@@ -8914,7 +8914,7 @@
           "type": "year",
           "year": 2027,
           "name": "ss-peter-and-paul-church-naperville-il-2027-la.epub",
-          "bytes": 14797054,
+          "bytes": 14797053,
           "variant": "la"
         },
         {
@@ -9006,13 +9006,13 @@
       "place": "Lincoln, Nebraska",
       "built": {
         "2026": {
-          "la": "cc5aecabeba1ddbd388aebf258c50968244ea6c89379cf5e4b2d1c8e36dd15e7"
+          "la": "f908d817878202ca516c881ea58b0fed65f6bf5b818833e99f286d6df2ee8099"
         },
         "2027": {
-          "la": "cc5aecabeba1ddbd388aebf258c50968244ea6c89379cf5e4b2d1c8e36dd15e7"
+          "la": "f908d817878202ca516c881ea58b0fed65f6bf5b818833e99f286d6df2ee8099"
         },
         "2028": {
-          "la": "cc5aecabeba1ddbd388aebf258c50968244ea6c89379cf5e4b2d1c8e36dd15e7"
+          "la": "f908d817878202ca516c881ea58b0fed65f6bf5b818833e99f286d6df2ee8099"
         }
       },
       "files": [
@@ -9020,21 +9020,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-francis-of-assisi-church-lincoln-ne-2026-la.epub",
-          "bytes": 14815837,
+          "bytes": 14796824,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-francis-of-assisi-church-lincoln-ne-2027-la.epub",
-          "bytes": 14816845,
+          "bytes": 14800545,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-francis-of-assisi-church-lincoln-ne-2028-la.epub",
-          "bytes": 14847700,
+          "bytes": 14828591,
           "variant": "la"
         }
       ],
