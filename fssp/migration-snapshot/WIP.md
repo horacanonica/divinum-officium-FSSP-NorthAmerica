@@ -1,6 +1,6 @@
-# Overlay migration, stopped 2 December 2026 (resume Tuesday 8 December, after 10:00 AM Pacific)
+# Overlay migration: archived work notes
 
-Stopped on purpose for the week. Not merged to `master`. Not deployed. No pull request.
+> **Completion note:** PR #21 merged as `a3e5fabe5f`. These notes predate the merge and are preserved for evidence, not as current instructions. See [the migration record](../../docs/migration-2026-12.md) and [change log](../../docs/change-log.md).
 
 Branch `migration/upstream-overlay-2026-12`.
 
@@ -26,7 +26,7 @@ Shared `data.txt`, `horas.dialog`, and the shared Transfer / Stransfer / General
 - `docker-compose.yml` is upstream’s file. The FSSP stack (auth, epubweb, caddy, ports 2015/2016) is `docker-compose.fssp.yml`. Run `docker compose -f docker-compose.fssp.yml up --build`.
 - `.gitignore` keeps the fork lines and upstream’s local-script lines.
 - `webdia.pl` and `officium_html.pl` still have the fork’s manifest, Offline link, and “Report a problem” link.
-- Compline on first Vespers still uses the next day’s psalms (`completoriumDow` in `psalmi.pl`).
+- **Superseded by PR #17:** Saturday after First Vespers of Sunday uses Saturday psalmody. See `t/psalmi_compline.t`.
 - Dedication kalendar lines and the Sacramento / NAP dedication transfer lines have no `~` saint tail. Non-dedication tails (Montreal, Scranton, St Didacus `11-13np`) stay.
 - `missa.dialog` lists the particular calendars, as `4a4a673b51` does, so Mass no longer falls back to the universal day. `gen.py` writes that list, and it writes `data.particular.txt` / `Tempora/Particular.txt` / `horas.particular.versions`. It does not write into `horas.dialog` or `Tempora/Generale.txt`.
 - English `12-12np` has the one missing space after “doors.” The sentence is otherwise his.
