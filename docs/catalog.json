@@ -4,7 +4,7 @@
   "releases": {
     "la": "epub-library-la"
   },
-  "updated": "2026-12-16T19:38:34Z",
+  "updated": "2026-12-17T15:16:07Z",
   "languages": "Latin",
   "variants": [
     {
@@ -10554,7 +10554,7 @@
           "la": "043e8b0a26a5c2f8af15a8c250993916ced42347d1d58f96a4f9f5663912509d"
         },
         "2028": {
-          "la": "7243f91bdb54d7bf4124306f7a83d36fee78e209168a739270f921a084364cce"
+          "la": "043e8b0a26a5c2f8af15a8c250993916ced42347d1d58f96a4f9f5663912509d"
         }
       },
       "files": [
@@ -10576,7 +10576,7 @@
           "type": "year",
           "year": 2028,
           "name": "niagara-2028-la.epub",
-          "bytes": 14842993,
+          "bytes": 14823347,
           "variant": "la"
         }
       ],
@@ -10640,13 +10640,13 @@
       "place": "Calgary, Alberta",
       "built": {
         "2026": {
-          "la": "5bd375a61989ff18436a1d3f7d1a23887ab03813d446d79036c77f426e80644d"
+          "la": "c1420e0015bd0030864469928030dc2f536f257c3d38215fbc8bd8909c099bcd"
         },
         "2027": {
-          "la": "5bd375a61989ff18436a1d3f7d1a23887ab03813d446d79036c77f426e80644d"
+          "la": "c1420e0015bd0030864469928030dc2f536f257c3d38215fbc8bd8909c099bcd"
         },
         "2028": {
-          "la": "5bd375a61989ff18436a1d3f7d1a23887ab03813d446d79036c77f426e80644d"
+          "la": "c1420e0015bd0030864469928030dc2f536f257c3d38215fbc8bd8909c099bcd"
         }
       },
       "files": [
@@ -10654,21 +10654,21 @@
           "type": "year",
           "year": 2026,
           "name": "st-anthony-church-calgary-ab-2026-la.epub",
-          "bytes": 14807600,
+          "bytes": 14789306,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "st-anthony-church-calgary-ab-2027-la.epub",
-          "bytes": 14809962,
+          "bytes": 14793128,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "st-anthony-church-calgary-ab-2028-la.epub",
-          "bytes": 14843266,
+          "bytes": 14824484,
           "variant": "la"
         }
       ],
@@ -10732,13 +10732,13 @@
       "place": "Quebec, Quebec",
       "built": {
         "2026": {
-          "la": "e29e2992bd2a05268d3e7036c916935ae5a2859306badffc9c359a9967096bb4"
+          "la": "de137624acbf169b42ffde110d6e8177207ab641ae7d2ea072bbeab57e8a793b"
         },
         "2027": {
-          "la": "e29e2992bd2a05268d3e7036c916935ae5a2859306badffc9c359a9967096bb4"
+          "la": "de137624acbf169b42ffde110d6e8177207ab641ae7d2ea072bbeab57e8a793b"
         },
         "2028": {
-          "la": "e29e2992bd2a05268d3e7036c916935ae5a2859306badffc9c359a9967096bb4"
+          "la": "de137624acbf169b42ffde110d6e8177207ab641ae7d2ea072bbeab57e8a793b"
         }
       },
       "files": [
@@ -10746,21 +10746,21 @@
           "type": "year",
           "year": 2026,
           "name": "eglise-saint-zephirin-de-stadacona-quebec-qc-2026-la.epub",
-          "bytes": 14812342,
+          "bytes": 14793034,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "eglise-saint-zephirin-de-stadacona-quebec-qc-2027-la.epub",
-          "bytes": 14813829,
+          "bytes": 14796837,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "eglise-saint-zephirin-de-stadacona-quebec-qc-2028-la.epub",
-          "bytes": 14844632,
+          "bytes": 14824791,
           "variant": "la"
         }
       ],
@@ -10824,13 +10824,13 @@
       "place": "Montréal, Quebec",
       "built": {
         "2026": {
-          "la": "32eb138d7dbd4d20b6daac3bdd2d45d7600db2b0fff55c54e47766da45bef700"
+          "la": "551371c4e33b6acc7410d1da7c81b0df3a524fd3b8657a7524e22e1b8f951635"
         },
         "2027": {
-          "la": "32eb138d7dbd4d20b6daac3bdd2d45d7600db2b0fff55c54e47766da45bef700"
+          "la": "551371c4e33b6acc7410d1da7c81b0df3a524fd3b8657a7524e22e1b8f951635"
         },
         "2028": {
-          "la": "32eb138d7dbd4d20b6daac3bdd2d45d7600db2b0fff55c54e47766da45bef700"
+          "la": "551371c4e33b6acc7410d1da7c81b0df3a524fd3b8657a7524e22e1b8f951635"
         }
       },
       "files": [
@@ -10838,21 +10838,21 @@
           "type": "year",
           "year": 2026,
           "name": "eglise-st-irenee-montreal-qc-2026-la.epub",
-          "bytes": 14821924,
+          "bytes": 14802427,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "eglise-st-irenee-montreal-qc-2027-la.epub",
-          "bytes": 14820733,
+          "bytes": 14803055,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "eglise-st-irenee-montreal-qc-2028-la.epub",
-          "bytes": 14852205,
+          "bytes": 14832291,
           "variant": "la"
         }
       ],
@@ -10923,13 +10923,13 @@
       "place": "Guadalajara, Jalisco",
       "built": {
         "2026": {
-          "la": "0b9cc247788f861ed6fb7be24fbfea9b69c55726cb87f20d23bb9ddab830ec22"
+          "la": "c16da42b12620a7f1f54176e3281e9af0d8dbc48de9fc0aad22fc0d2e9b45444"
         },
         "2027": {
-          "la": "0b9cc247788f861ed6fb7be24fbfea9b69c55726cb87f20d23bb9ddab830ec22"
+          "la": "c16da42b12620a7f1f54176e3281e9af0d8dbc48de9fc0aad22fc0d2e9b45444"
         },
         "2028": {
-          "la": "0b9cc247788f861ed6fb7be24fbfea9b69c55726cb87f20d23bb9ddab830ec22"
+          "la": "c16da42b12620a7f1f54176e3281e9af0d8dbc48de9fc0aad22fc0d2e9b45444"
         }
       },
       "files": [
@@ -10937,21 +10937,21 @@
           "type": "year",
           "year": 2026,
           "name": "guadalajara-2026-la.epub",
-          "bytes": 14827995,
+          "bytes": 14806910,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2027,
           "name": "guadalajara-2027-la.epub",
-          "bytes": 14824268,
+          "bytes": 14806792,
           "variant": "la"
         },
         {
           "type": "year",
           "year": 2028,
           "name": "guadalajara-2028-la.epub",
-          "bytes": 14860246,
+          "bytes": 14839132,
           "variant": "la"
         }
       ],
