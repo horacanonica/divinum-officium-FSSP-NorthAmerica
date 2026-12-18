@@ -261,6 +261,7 @@ sub transfered {
   my $dioecesis = shift;
 
   $str =~ s+Sancti(M|Cist|OP)?/++;
+
   # XXXXX denotes an empty sanctoral slot, not a transferable office.
   return '' if !$str || uc($str) eq 'XXXXX';
 

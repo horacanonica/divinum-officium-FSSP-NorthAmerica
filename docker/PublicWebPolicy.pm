@@ -1,4 +1,5 @@
 package PublicWebPolicy;
+
 use strict;
 use warnings;
 use Exporter qw(import);
@@ -22,6 +23,7 @@ sub canonical_ordo_snapshot {
   my $query = $env->{QUERY_STRING} // '';
   return if length($query) > 1024;
   my %values;
+
   for my $pair (split /&/, $query, -1) {
     my ($key, $raw) = split /=/, $pair, 2;
     return unless defined($raw) && $key =~ /\A(?:kmonth|kyear|version)\z/ && !exists $values{$key};
