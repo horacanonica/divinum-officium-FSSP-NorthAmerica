@@ -9,10 +9,12 @@ import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 HOST = "http://127.0.0.1:18080"
+ORDO_LANE = Lock()
 ROW = re.compile(r"""callbrevi\('(\d\d)-(\d\d)-(\d{4})'\);">\d+</A></TD>(.*?)</TR>""", re.S)
 TAG = re.compile(r"<[^>]*>")
 ERROR = re.compile(
@@ -86,8 +88,11 @@ def versions():
     return sorted(selected)
 
 def check_year(v, year):
-    page, _ = get("horas/kalendar.pl", kyear=year, kmonth=14,
-                  version=v, compare=0, yearlist=1, command="")
+    # The server reserves one lane for costly calendar renders. Keep this
+    # correctness test serial for annual renders while ordinary reads overlap.
+    with ORDO_LANE:
+        page, _ = get("horas/kalendar.pl", kyear=year, kmonth=14,
+                      version=v, compare=0, yearlist=1, command="")
     head = re.search(r"<H1>(.*?)</H1>", page, re.S | re.I)
     if not head or v not in html.unescape(TAG.sub(" ", head[1])):
         raise ValueError(f"Ordo {year} did not echo requested calendar in heading")
