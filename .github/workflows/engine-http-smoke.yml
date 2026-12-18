@@ -1,6 +1,8 @@
 name: Local liturgical engine smoke
 on:
   workflow_dispatch:
+  push:
+    branches: ['review/dec17-readiness']
   schedule:
     - cron: '17 13 * * 2'
   pull_request:
