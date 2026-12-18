@@ -41,7 +41,9 @@ def get(path, **params):
     page = raw.decode("utf-8")
     visible = html.unescape(TAG.sub(" ", page))
     if match := ERROR.search(visible):
-        raise ValueError("rendering diagnostic: " + match[0][:180])
+        scope = " ".join(f"{key}={params[key]}" for key in ("date", "kyear", "command", "version") if key in params)
+        excerpt = re.sub(r"\s+", " ", visible[max(0, match.start()-100):match.end()+160]).strip()
+        raise ValueError(f"{path} {scope}: rendering diagnostic: {excerpt}")
     return page, visible
 
 def menu(path):
