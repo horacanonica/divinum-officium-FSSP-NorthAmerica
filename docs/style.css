@@ -291,6 +291,19 @@ footer {
   }
 }
 
+.report-callout {
+  margin: 0.95rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--maroon);
+  background: #fff;
+  line-height: 1.4;
+}
+
+.report-callout a {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
 .install-jump {
   margin: 0.95rem 0 0;
 }
