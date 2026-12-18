@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Access Review — Divinum Officium{% endblock %}
+{% block content %}
+<div class="subtitle">Review access requests</div>
+<p>Before approval, independently confirm both the applicant's identity and their control of the login email. Do not rely on the details entered in this request alone.</p>
+
+{% for row in rows %}
+<section>
+  <hr>
+  <h2>{{ row.full_name }}</h2>
+  <dl>
+    <dt>Login email</dt><dd>{{ row.email }}</dd>
+    <dt>Apostolate</dt><dd>{{ row.apostolate_location }}</dd>
+    <dt>Parish email</dt><dd>{{ row.parish_email }}</dd>
+    <dt>Requested</dt><dd>{{ row.requested_at }}</dd>
+  </dl>
+  <form method="post" action="/auth/review">
+    <input type="hidden" name="decision" value="approve">
+    <input type="hidden" name="token" value="{{ row.approve_token }}">
+    <label><input type="checkbox" name="ownership_verified" value="yes" required style="width:auto">
+      Identity and control of the login address independently verified
+    </label>
+    <button class="btn" type="submit">Approve this request</button>
+  </form>
+  <form method="post" action="/auth/review">
+    <input type="hidden" name="decision" value="reject">
+    <input type="hidden" name="token" value="{{ row.reject_token }}">
+    <button class="btn btn-outline" type="submit">Reject this request</button>
+  </form>
+</section>
+{% else %}
+<p>No pending requests.</p>
+{% endfor %}
+{% endblock %}
