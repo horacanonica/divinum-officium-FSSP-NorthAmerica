@@ -99,6 +99,14 @@ is(
   '10-10', 'Falls back through the transferbase chain to Fixture TBase',
 );
 
+# A destination may clear its ordinary entry after placing a real office.
+is(transfered('Sancti/04-16', 2023, 'Fixture Derived'), '08-08',
+  'Transfer of a real office survives a trailing empty-slot marker');
+is(transfered('Sancti/XXXXX', 2023, 'Fixture Derived'), '',
+  'The empty slot itself is not transferred');
+is(transfered('SanctiM/XXXXX', 2023, 'Fixture Derived'), '',
+  'The alternate sanctoral empty slot is not transferred');
+
 ### dirge
 # Transfer/409.txt also contains 'dirge1=03-03;;derived'.
 

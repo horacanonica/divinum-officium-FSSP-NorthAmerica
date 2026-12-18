@@ -11,7 +11,10 @@ on:
         required: true
   workflow_dispatch: {}
   pull_request:
-    paths: ['fssp/**', 'scripts/na_province/**', 'web/www/Tabulae/**', 'web/www/horas/**/Sancti/**']
+    paths: ['fssp/**', 'scripts/na_province/**', 'web/**', 't/**', 'lexicon-tools/**', 'Dockerfile', 'app.psgi', 'docker/**', 'warm-ordo-cache.sh', '.github/workflows/na-province.yml']
+
+permissions:
+  contents: read
 
 jobs:
   check:
@@ -28,9 +31,13 @@ jobs:
         id: engine
         run: |
           docker build -t do-engine-image .
-          docker run -d --name do-engine -v "$PWD/web:/var/www/web" -v "$PWD/t:/var/www/t" do-engine-image
+          docker build -t do-engine-ci - <<'CI_DOCKERFILE'
+          FROM do-engine-image
+          RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
+          CI_DOCKERFILE
+          docker run -d --name do-engine -e ORDO_WARM_ON_START=0 -v "$PWD/web:/var/www/web" do-engine-ci
           for i in $(seq 60); do
-            docker exec do-engine curl -sf http://localhost:8080/ >/dev/null && exit 0; sleep 2
+            docker exec do-engine curl --fail --silent --max-time 2 http://localhost:8080/healthz >/dev/null && exit 0; sleep 2
           done
           docker logs do-engine
           exit 1
@@ -44,7 +51,13 @@ jobs:
         run: python3 -I scripts/na_province/test_na.py
       - name: Perl engine tests
         if: ${{ !cancelled() && steps.engine.outcome == 'success' }}
-        run: docker exec -w /var/www do-engine prove -r -I web/cgi-bin/ t
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libtest2-suite-perl
+          prove -r -I web/cgi-bin/ t
+      - name: Remove test container
+        if: always()
+        run: docker rm -f do-engine >/dev/null 2>&1 || true
 
   epub-smoke:
     runs-on: ubuntu-latest
