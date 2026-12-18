@@ -10,6 +10,12 @@ pray the office, please [visit the website](http://www.divinumofficium.com/).
 To generate standalone files (e.g. for electronic eBook readers) see
 [How to generate Divine Office files](standalone/tools/epubgen2/README.md).
 
+To report a problem with this fork, open a
+[GitHub issue](https://github.com/horacanonica/divinum-officium-FSSP-NorthAmerica/issues)
+or email
+[home-server-maint+do-issues@mail.grokbot.com](mailto:home-server-maint+do-issues@mail.grokbot.com).
+Messages sent to that address are reviewed weekly on Tuesdays.
+
 ---
 
 ## FSSP North America — Parish Propers

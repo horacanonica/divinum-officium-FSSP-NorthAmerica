@@ -4,6 +4,12 @@ This is a fork of [DivinumOfficium](https://github.com/DivinumOfficium/divinum-o
 Latin Divine Office project. This fork adds custom calendars and particular feasts for FSSP parishes
 in North America, following the 1962 Roman Rite (Extraordinary Form).
 
+To report a problem with this fork, open a
+[GitHub issue](https://github.com/horacanonica/divinum-officium-FSSP-NorthAmerica/issues)
+or email
+[home-server-maint+do-issues@mail.grokbot.com](mailto:home-server-maint+do-issues@mail.grokbot.com).
+Messages sent to that address are reviewed weekly on Tuesdays.
+
 ---
 
 ## Table of Contents
@@ -411,8 +417,10 @@ DivinumOfficium files must be saved in UTF-8 encoding. Check your text editor's 
 settings and re-save if necessary.
 
 **Something else is broken**
-Open an issue on this repository with the date, the parish, and a description of what
-you expected versus what you saw.
+Open an issue on this repository, or email
+[home-server-maint+do-issues@mail.grokbot.com](mailto:home-server-maint+do-issues@mail.grokbot.com).
+Include the date, the parish, and a description of what you expected versus what you saw.
+Messages sent to that address are reviewed weekly on Tuesdays.
 
 ---
 
