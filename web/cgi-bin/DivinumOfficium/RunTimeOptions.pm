@@ -17,7 +17,7 @@ sub unequivocal {
 
   my @values_array = main::getdialog($tablename);
 
-  my @r = grep {/$value/} @values_array;
+  my @r = grep { index($_, $value) >= 0 } @values_array;
 
   if (@r == 1) {
     return $r[0] =~ s/.*\///r;

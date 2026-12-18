@@ -1,0 +1,79 @@
+name: Secret scan
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '41 8 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gitleaks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan Git history without publishing matches
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          slot="$(mktemp -d "${RUNNER_TEMP}/gitleaks.XXXXXX")"
+          trap 'rm -rf "$slot"' EXIT
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+            --proto '=https' --proto-redir '=https' \
+            'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' \
+            -o "$slot/gitleaks.tgz"
+          printf '%s  %s\n' 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb "$slot/gitleaks.tgz" | sha256sum -c --status
+          tar -xzf "$slot/gitleaks.tgz" -C "$slot" gitleaks
+          printf '[extend]\nuseDefault = true\n' > "$slot/rules.toml"
+          touch "$slot/.gitleaksignore"
+
+          range=HEAD
+          case "$GITHUB_EVENT_NAME" in
+            pull_request|push)
+              if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && "$BASE_SHA" != 0000000000000000000000000000000000000000 ]]; then
+                if ! git cat-file -e "${BASE_SHA}^{commit}"; then
+                  echo '::error::Cannot verify base commit; run the full history scan.'
+                  exit 1
+                fi
+                range="${BASE_SHA}..HEAD"
+              fi
+              opts="--diff-merges=first-parent $range"
+              ;;
+            *)
+              opts='--all --diff-merges=first-parent'
+              ;;
+          esac
+
+          rc=0
+          "$slot/gitleaks" git --no-banner --redact=100 --exit-code=23 \
+            --config "$slot/rules.toml" --gitleaks-ignore-path "$slot/.gitleaksignore" \
+            --ignore-gitleaks-allow --log-opts="$opts" . > "$slot/scan.log" 2>&1 || rc=$?
+          case "$rc" in
+            0)
+              if ! grep -Eq '[1-9][0-9]* commits? scanned\.' "$slot/scan.log"; then
+                if [[ -n "$(git rev-list -n 1 "$range")" ]] || [[ "$GITHUB_EVENT_NAME" != pull_request && "$GITHUB_EVENT_NAME" != push ]]; then
+                  echo '::error::Gitleaks did not confirm scanning commits.'
+                  exit 1
+                fi
+              fi
+              echo 'Gitleaks: no matches in the scanned range.'
+              ;;
+            23)
+              echo '::error::Potential secret found. Investigate privately using the redacted local scanner.'
+              exit 1
+              ;;
+            *)
+              echo '::error::Gitleaks did not complete successfully.'
+              exit 1
+              ;;
+          esac

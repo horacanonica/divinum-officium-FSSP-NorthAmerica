@@ -61,8 +61,13 @@ WORKDIR /var/www
 COPY web /var/www/web
 COPY lexicon-tools /var/www/lexicon-tools
 COPY app.psgi /var/www/app.psgi
+COPY docker/PublicWebPolicy.pm /var/www/PublicWebPolicy.pm
+
+# Administrative batch tools and the offline Mass generator are not public entry points.
+RUN rm -rf /var/www/web/cgi-bin/admin && rm -f /var/www/web/cgi-bin/missa/Emissa.pl
 
 COPY warm-ordo-cache.sh /usr/local/bin/warm-ordo-cache.sh
+COPY docker/warm-ordo-cache.py /usr/local/bin/warm-ordo-cache.py
 COPY docker/web-supervisor.py /usr/local/bin/web-supervisor.py
 COPY --from=gitinfo /build/buildinfo /var/www/web/buildinfo
 
@@ -72,15 +77,15 @@ RUN find /var/www/web -type d -exec chmod 755 {} + && \
     find /var/www/web -type f -exec chmod 644 {} + && \
     find /var/www/web/cgi-bin -type f -name "*.pl" -exec chmod +x {} + && \
     chmod +x /usr/local/bin/warm-ordo-cache.sh && \
-    mkdir -p /var/www/web/ordo-cache && \
-    chown -R www-data:www-data /var/www
+    mkdir -p /var/www/web/ordo-cache /var/www/run && \
+    chown www-data:www-data /var/www/run
 
 # 5. Internalize URLs
 RUN grep -rl 'divinumofficium.com' /var/www/web | xargs sed -i 's|https\?://divinumofficium\.com/|/|g'
 
 # 6. Set up nightly cron job to warm the ordo cache at 2:00 AM UTC
 # Runs as root so the mounted cache and log remain writable.
-RUN echo "0 2 * * * root BASE_URL=http://localhost:8080 /usr/local/bin/warm-ordo-cache.sh >> /var/log/ordo-cache-warm.log 2>&1" \
+RUN echo "0 2 * * * root /usr/local/bin/warm-ordo-cache.sh >> /var/log/ordo-cache-warm.log 2>&1" \
     > /etc/cron.d/ordo-cache && \
     chmod 644 /etc/cron.d/ordo-cache
 
