@@ -16,7 +16,7 @@ FAILURE_LIMIT = 3
 
 def healthy():
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/", timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(f"http://127.0.0.1:{PORT}/healthz", timeout=TIMEOUT) as response:
             return response.status == 200
     except (OSError, ValueError):
         return False
@@ -67,7 +67,7 @@ def main():
         # A persistent cache normally survives deployment. Avoid generating
         # all annual calendars at every startup; the nightly job warms them.
         cache_dir = Path("/var/www/web/ordo-cache")
-        if os.environ.get("ORDO_WARM_ON_START", "1") == "1" and not any(cache_dir.glob("*.html")):
+        if os.environ.get("ORDO_WARM_ON_START", "1") == "1" and not any(cache_dir.glob("*/*.html")):
             with open("/var/log/ordo-cache-warm.log", "a") as log:
                 subprocess.Popen(
                     ["sh", "-c", "sleep 60; exec /usr/local/bin/warm-ordo-cache.sh"],

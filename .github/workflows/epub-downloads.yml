@@ -80,19 +80,23 @@ jobs:
 
       - id: plan
         name: Plan calendar-year jobs
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          FORCE_SLUG: ${{ inputs.slug }}
+          FORCE_REBUILD: ${{ inputs.force }}
         run: |
           set -euo pipefail
           args=(
-            --event "${{ github.event_name }}"
+            --event "$EVENT_NAME"
             --catalog docs/catalog.json
             --github-output "$GITHUB_OUTPUT"
           )
           if [ -f /tmp/changed.txt ]; then
             args+=(--changed /tmp/changed.txt)
           fi
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            args+=(--force-slug "${{ github.event.inputs.slug }}")
-            if [ "${{ github.event.inputs.force }}" = "true" ]; then
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            args+=("--force-slug=$FORCE_SLUG")
+            if [ "$FORCE_REBUILD" = "true" ]; then
               args+=(--force)
             fi
           fi
@@ -125,20 +129,23 @@ jobs:
         env:
           LANG: C.UTF-8
           LC_ALL: C.UTF-8
+          CALENDAR_SLUG: ${{ matrix.slug }}
+          CALENDAR_YEAR: ${{ matrix.year }}
+          EPUB_VARIANT: ${{ matrix.variant }}
         run: |
           set -euo pipefail
           ok=0
           for attempt in 1 2 3; do
             rm -rf "${RUNNER_TEMP}/epub"
             if python3 scripts/epub_library/cli.py build \
-              --slug "${{ matrix.slug }}" \
-              --year "${{ matrix.year }}" \
-              --variant "${{ matrix.variant }}" \
+              "--slug=$CALENDAR_SLUG" \
+              "--year=$CALENDAR_YEAR" \
+              "--variant=$EPUB_VARIANT" \
               --output "${RUNNER_TEMP}/epub"; then
               ok=1
               break
             fi
-            echo "generation failed for ${{ matrix.slug }} ${{ matrix.year }} ${{ matrix.variant }}, attempt ${attempt}" >&2
+            echo "generation failed for $CALENDAR_SLUG $CALENDAR_YEAR $EPUB_VARIANT, attempt ${attempt}" >&2
             sleep $((attempt * 20))
           done
           [ "$ok" = 1 ]

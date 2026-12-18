@@ -1,165 +1,118 @@
 use strict;
 use warnings;
 use Encode qw(encode_utf8);
-use File::Basename;
-use File::Spec;
-use Plack::Builder;
+use Fcntl qw(LOCK_EX LOCK_NB);
+use JSON::PP qw(decode_json);
 use Plack::App::CGIBin;
 use Plack::App::File;
 
-my $app_root = "/var/www";
-my $cache_dir = "$app_root/web/ordo-cache";
+my $app_root = '/var/www';
+my $cache_dir;
+if (open my $build, '<:raw', "$app_root/web/buildinfo") {
+    local $/;
+    my $meta = eval { decode_json(<$build>) };
+    if (ref($meta) eq 'HASH' && ($meta->{commit} // '') =~ /\A[0-9a-f]{40,64}\z/) {
+        $cache_dir = "$app_root/web/ordo-cache/$meta->{commit}";
+    }
+}
+my $registry = "$app_root/web/www/Tabulae";
 
-# Set library paths once at startup, not per-request
-$ENV{PERL5LIB} = join(':',
-    "$app_root/web/cgi-bin",
-    "$app_root/web/DivinumOfficium"
-);
-
-unshift @INC, "$app_root/web/cgi-bin";
+$ENV{PERL5LIB} = join ':', "$app_root/web/cgi-bin", "$app_root/web/DivinumOfficium";
+unshift @INC, $app_root, "$app_root/web/cgi-bin";
+require PublicWebPolicy;
 require DivinumOfficium::Lexicon;
 DivinumOfficium::Lexicon::preload();
 
-# PRE-LOAD: These stay in memory (Persistent)
-my $cgi_app = Plack::App::CGIBin->new(
-    root => "$app_root/web/cgi-bin",
-    exec_cb => sub { 1 }
-)->to_app;
-
-my $static_app = Plack::App::File->new(root => "$app_root/web")->to_app;
-
-# Helper: URL-decode a string
-sub url_decode {
-    my $v = shift;
-    $v =~ s/\+/ /g;
-    $v =~ s/%([0-9A-Fa-f]{2})/chr(hex($1))/ge;
-    return $v;
-}
-
-# Helper: parse a query string or POST body into a hash
-sub parse_params {
-    my $str = shift || '';
-    my %p;
-    for my $pair (split /&/, $str) {
-        my ($k, $v) = split /=/, $pair, 2;
-        next unless defined $k && defined $v;
-        $p{url_decode($k)} = url_decode($v);
+my (%cache_keys, %seen_keys);
+for my $name ('data.txt', 'data.particular.txt') {
+    open my $fh, '<:encoding(UTF-8)', "$registry/$name" or next;
+    while (my $line = <$fh>) {
+        next if $line =~ /\A(?:#|version,)/;
+        my ($version) = split /,/, $line, 2;
+        next unless defined($version) && $line =~ /,/ && !exists $cache_keys{$version};
+        my $key = lc($version);
+        $key =~ s/[^a-z0-9]+/-/g;
+        $key =~ s/\A-|-\z//g;
+        if (exists $seen_keys{$key}) {
+            $cache_keys{$seen_keys{$key}} = undef;
+            $cache_keys{$version} = undef;
+        } else {
+            $seen_keys{$key} = $version;
+            $cache_keys{$version} = $key;
+        }
     }
-    return %p;
 }
 
-# Helper: build a filesystem-safe cache key from a version string.
-# Must match the logic in warm-ordo-cache.sh
-sub version_to_cache_key {
-    my $v = lc(shift);
-    $v =~ s/[^a-z0-9]/-/g;
-    $v =~ s/-+/-/g;
-    $v =~ s/^-//; $v =~ s/-$//;
-    return $v;
+my $cgi = Plack::App::CGIBin->new(root => "$app_root/web/cgi-bin", exec_cb => sub { 1 })->to_app;
+my $static = Plack::App::File->new(root => "$app_root/web")->to_app;
+
+sub plain_response {
+    my ($status, $body, @headers) = @_;
+    return [$status, ['Content-Type' => 'text/plain; charset=utf-8',
+                      'Cache-Control' => 'no-store', @headers], [$body]];
 }
 
-# Helper: serve a cached ordo HTML file with correct encoding
-sub serve_cache_file {
+sub snapshot {
     my ($file) = @_;
-
-    open my $fh, '<:encoding(UTF-8)', $file or return undef;
+    open my $fh, '<:encoding(UTF-8)', $file or return;
     local $/;
     my $content = <$fh>;
     close $fh;
-
-    return undef unless $content;
-
-    # Encode to raw UTF-8 bytes — Starman requires bytes, not Perl wide chars
+    return unless defined($content) && length($content);
     my $bytes = encode_utf8($content);
-    my $size  = length($bytes);
-
-    return [
-        200,
-        [
-            'Content-Type'   => 'text/html; charset=utf-8',
-            'Content-Length' => $size,
-            'X-Ordo-Cache'   => 'HIT',
-        ],
-        [ $bytes ],
-    ];
+    return [200, ['Content-Type' => 'text/html; charset=utf-8',
+                  'Content-Length' => length($bytes), 'X-Ordo-Cache' => 'HIT',
+                  'Cache-Control' => 'private, no-store'], [$bytes]];
 }
 
-builder {
-    # 1. Setup Environment once per request
-    enable sub {
-        my $app = shift;
-        sub {
-            my $env = shift;
-
-            # Handle Root Redirect
-            if ($env->{PATH_INFO} eq '/' || $env->{PATH_INFO} eq '') {
-                $env->{PATH_INFO} = '/index.html';
-            }
-
-            # Serve index.html for directory requests under /pwa/
-            if ($env->{PATH_INFO} =~ m|^/pwa/?$|) {
-                $env->{PATH_INFO} = '/pwa/index.html';
-            }
-
-            return $app->($env);
-        };
-    };
-
-    # 2. THE DISPATCHER: Routes CGI requests vs static files
-    sub {
-        my $env = shift;
-
-        if ($env->{PATH_INFO} =~ m|^/cgi-bin/|) {
-
-            # --- ORDO CACHE: intercept full-year (Totus) kalendar requests ---
-            if ($env->{PATH_INFO} =~ m|kalendar\.pl|) {
-
-                # Read params from both GET query string and POST body
-                my %params = parse_params($env->{QUERY_STRING});
-
-                if ($env->{REQUEST_METHOD} eq 'POST') {
-                    # Read the POST body without consuming it for the CGI handler
-                    my $body = '';
-                    if ($env->{'psgi.input'}) {
-                        $env->{'psgi.input'}->read($body, $env->{CONTENT_LENGTH} || 0);
-                        # Restore the input stream so the CGI handler can read it too
-                        open my $fh, '<', \$body;
-                        $env->{'psgi.input'} = $fh;
-                    }
-                    my %post_params = parse_params($body);
-                    %params = (%params, %post_params);
-                }
-
-                if (($params{kmonth} || '') eq '14') {
-                    my $year    = $params{kyear}   || (localtime)[5] + 1900;
-                    my $version = $params{version} || 'Rubrics 1960 - 1960';
-                    my $key     = version_to_cache_key($version);
-                    my $cache_file = "$cache_dir/${year}-${key}.html";
-
-                    if (-f $cache_file && -s $cache_file) {
-                        my $response = serve_cache_file($cache_file);
-                        return $response if $response;
-                        # Fall through to live CGI if file read fails
-                    }
-                    # Cache miss — fall through to live CGI
-                }
-            }
-            # --- END ORDO CACHE ---
-
-            # Fix CWD for the script so relative file paths in CGI scripts work.
-            # Note: chdir() is global per-worker — acceptable under low concurrency
-            # but may cause intermittent path issues under heavy parallel load.
-            my $script_path = File::Spec->catfile("$app_root/web", $env->{PATH_INFO});
-            my $script_dir = dirname($script_path);
-            chdir($script_dir) if -d $script_dir;
-
-            # Strip '/cgi-bin' so CGIBin finds the file relative to its root
-            $env->{PATH_INFO} =~ s|^/cgi-bin||;
-
-            return $cgi_app->($env);
+sub {
+    my ($env) = @_;
+    my $path = $env->{PATH_INFO} // '/';
+    return plain_response(400, "Bad request.\n") if $path =~ m{//|(?:\A|/)\.{1,2}(?:/|\z)|[\\\x00-\x1f\x7f]};
+    if ($path eq '/healthz') {
+        return plain_response(200, "ok\n");
+    }
+    if ($path =~ m{\A/(?:cgi-bin|ordo-cache)(?:/|\z)}i) {
+        my $script = PublicWebPolicy::public_cgi($path);
+        return plain_response(404, "Not found.\n") unless defined $script;
+        my $method = $env->{REQUEST_METHOD} // '';
+        return plain_response(405, "Method not allowed.\n", Allow => 'GET, HEAD, POST')
+          unless $method eq 'GET' || $method eq 'HEAD' || $method eq 'POST';
+        return plain_response(414, "Query too long.\n") if length($env->{QUERY_STRING} // '') > 16384;
+        if ($method eq 'POST') {
+            my $len = $env->{CONTENT_LENGTH} // '';
+            return plain_response(411, "Content length required.\n") unless $len =~ /\A[0-9]+\z/;
+            return plain_response(413, "Request too large.\n") if $len > 65536;
         }
 
-        # Otherwise, serve as a static file
-        return $static_app->($env);
-    };
+        if (defined $cache_dir && $script eq 'horas/kalendar.pl') {
+            my $name = PublicWebPolicy::canonical_ordo_snapshot($env, \%cache_keys);
+            if (defined $name) {
+                my $file = "$cache_dir/$name";
+                if (-f $file && !-l $file && -s $file && -s $file <= 4 * 1024 * 1024) {
+                    my $cached = snapshot($file);
+                    return $cached if $cached;
+                }
+            }
+        }
+
+        # At most one costly render per Machine. Keep another worker free for
+        # regular Hours and Mass instead of waiting here while holding a worker.
+        my $lane;
+        if ($script eq 'horas/kalendar.pl' || $script eq 'horas/offline_pack.pl') {
+            unless (open($lane, '>>', "$app_root/run/render.lock")
+                && flock($lane, LOCK_EX | LOCK_NB)) {
+                return plain_response(503, "Calendar service busy; please retry.\n", 'Retry-After' => 3);
+            }
+        }
+
+        my ($dir) = split m{/}, $script, 2;
+        return plain_response(503, "Service unavailable.\n") unless chdir "$app_root/web/cgi-bin/$dir";
+        $env->{PATH_INFO} = "/$script";
+        return $cgi->($env);
+    }
+
+    $env->{PATH_INFO} = '/index.html' if $path eq '/' || $path eq '';
+    $env->{PATH_INFO} = '/pwa/index.html' if $path eq '/pwa' || $path eq '/pwa/';
+    return $static->($env);
 };

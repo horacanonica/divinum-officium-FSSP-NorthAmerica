@@ -25,12 +25,17 @@ primary_region = "iad"
   auto_start_machines = true
   min_machines_running = 1
 
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 2
+    hard_limit = 4
+
 [[http_service.checks]]
   grace_period = "60s"
   interval = "30s"
   timeout = "10s"
   method = "GET"
-  path = "/"
+  path = "/healthz"
 
 [[restart]]
   policy = "always"
@@ -40,6 +45,6 @@ primary_region = "iad"
   destination = "/var/www/web/ordo-cache"
 
 [[vm]]
-  memory = "256mb"
+  memory = "512mb"
   cpu_kind = "shared"
   cpus = 1

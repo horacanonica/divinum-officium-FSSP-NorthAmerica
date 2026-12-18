@@ -1,0 +1,65 @@
+name: Local liturgical engine smoke
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * 2'
+  pull_request:
+    paths:
+      - 'web/**'
+      - 'fssp/**'
+      - 'lexicon-tools/**'
+      - 'scripts/na_province/**'
+      - 'scripts/smoke/**'
+      - 't/**'
+      - 'docker/**'
+      - 'Dockerfile'
+      - 'app.psgi'
+      - 'warm-ordo-cache.sh'
+      - '.github/workflows/engine-http-smoke.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: http-smoke-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install Perl test dependencies and run unit suite
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libtest2-suite-perl
+          prove -r -I web/cgi-bin/ t
+          python3 -m unittest discover -s scripts/smoke -p test_check_public_engine.py
+      - name: Start the unmodified web image with an empty Ordo cache
+        run: |
+          docker build -t do-http-smoke .
+          docker run -d --name do-http-smoke -p 127.0.0.1:18080:8080 \
+            -e ORDO_WARM_ON_START=0 -e STARMAN_WORKERS=2 do-http-smoke
+          for i in $(seq 1 60); do
+            if curl --fail --silent --max-time 2 http://127.0.0.1:18080/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+      - name: Check 365- and 366-day Ordos and sampled Hours and Mass
+        run: python3 -I scripts/smoke/check_public_engine.py
+      - name: Inspect local container logs and clean up
+        if: always()
+        run: |
+          if docker inspect do-http-smoke >/dev/null 2>&1; then
+            trap 'docker rm -f do-http-smoke >/dev/null' EXIT
+            docker logs do-http-smoke > "$RUNNER_TEMP/do-http.log" 2>&1
+            if grep -Eiq 'at /var/www/.* line [0-9]+|Use of uninitialized value|Wide character in|Perl warning|cannot open|file not found|watchdog.*HTTP probe failed' "$RUNNER_TEMP/do-http.log"; then
+              echo 'A rendering or watchdog diagnostic occurred; inspect logs on a local repro of the valid smoke cases.'
+              exit 1
+            fi
+          fi
