@@ -19,6 +19,7 @@ services:
     build: ./auth
     environment:
       - SECRET_KEY=${SECRET_KEY}
+      - AUTH_REVIEW_KEY=${AUTH_REVIEW_KEY:-}
       - SMTP_HOST=${SMTP_HOST:-}
       - SMTP_PORT=${SMTP_PORT:-587}
       - SMTP_USER=${SMTP_USER:-}
@@ -27,7 +28,6 @@ services:
       - SITE_URL=${SITE_URL:-https://localhost}
       - NTFY_TOPIC=${NTFY_TOPIC:-}
     volumes:
-      - ./auth/whitelist.txt:/app/whitelist.txt:ro
       - auth-data:/app/data
     restart: unless-stopped
     networks:

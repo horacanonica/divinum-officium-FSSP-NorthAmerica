@@ -8,8 +8,8 @@ not the Fly.io public web container. No schema migration is required.
 1. Back up the auth database privately, retaining file permissions. Preserve
    `SECRET_KEY` for the initial upgrade unless the incident review calls for
    invalidating sessions.
-2. Set `SITE_URL` to the public **HTTPS origin**, without a path. Add
-   `AUTH_REVIEW_KEY` to the auth service's Compose environment from a protected
+2. Set `SITE_URL` to the public **HTTPS origin**, without a path. Supply
+   `AUTH_REVIEW_KEY` to Compose from a protected
    file or secret manager. Generate an independent, random value of at least
    32 characters (for example, with `openssl rand -hex 32`). Do not commit it, put
    it in any application URL, reuse the session key, or send it over chat.
