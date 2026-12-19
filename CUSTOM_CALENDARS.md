@@ -39,7 +39,9 @@ Rubrics 1960 - 1960           (stock DO — base for all 1960 rubrics)
     |                                      Dec 12 (Guadalupe promoted to I cl.)
     |
     └── Rubrics 1960 - OLG Seminary adds everything in FSSP USA, plus:
-    |       (inherits from FSSP USA)       Sep 14 (Cathedral Dedication, I cl.)
+    |       (inherits from FSSP USA)       Jan 18 (Seminary Chapel Dedication, I cl.)
+    |                                      Sep 14 (Cathedral Dedication, I cl. — legacy entry)
+    |                                      Nov 4 (St. Charles Borromeo, I cl. — Patron of Seminaries)
     |                                      Dec 12 (Guadalupe promoted to I cl.)
     |
     └── Rubrics 1960 - Maple Hill  adds everything in FSSP USA, plus:
@@ -76,7 +78,7 @@ A new diocese or parish = one small `.txt` file + one line in `data.txt`.
 | `USA1960.txt` | North American supplement (5 feasts) |
 | `Sacramento.txt` | Example diocese/parish calendar |
 | `Guadalajara.txt` | Archdiocese of Guadalajara, MX (13 feasts, inherits FSSP not USA) |
-| `OLGSeminary.txt` | Our Lady of Guadalupe Seminary, Denton NE (2 feasts, inherits FSSP USA) |
+| `OLGSeminary.txt` | Our Lady of Guadalupe Seminary, Denton NE (4 feasts, inherits FSSP USA) |
 | `MapleHill.txt` | Maple Hill chapel (3 feasts, inherits FSSP USA) |
 
 ### Sancti/ (office text files)
@@ -91,6 +93,8 @@ A new diocese or parish = one small `.txt` file + one line in `data.txt`.
 | `06-30s.txt` | In Anniversario Dedicationis Ecclesiæ Cathedralis Sacramentensis (nearest Sunday to Jun 30) | Sacramento-specific; celebrated on nearest Sunday via Transfer table |
 | `08-02s.txt` | Inventio S. Stephani Protomartyris — I Vespers (Aug 2) | Sacramento-specific |
 | `08-03s.txt` | Inventio S. Stephani Protomartyris (Aug 3) | Sacramento-specific |
+| `01-18ndcp.txt` | Anniversary of the Seminary Chapel Dedication (Jan 18) — I cl. | Common of Dedication (C8); both OLGS calendar options |
+| `11-04nl1.txt` | St. Charles Borromeo (Nov 4) — I cl. | Standard proper with Common of a Confessor Bishop (C4); both OLGS calendar options |
 | `09-14olg.txt` | Dedicatio Ecclesiae Cathedralis Lincolniensis (Sep 14) | OLG Seminary-specific |
 | `06-02mh.txt` | Dedicatio Ecclesiae Cathedralis (Jun 2) | Maple Hill-specific |
 | `08-08mh.txt` | S. Joannis Mariae Vianney, Patroni Capellae (Aug 8) — I cl. | Promotes III cl. to I cl. for chapel patron |

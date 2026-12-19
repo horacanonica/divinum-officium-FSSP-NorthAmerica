@@ -625,7 +625,8 @@ sites:
      titulars: [{title: "St. Francis of Assisi, Confessor", date: "10-04", propers: base}]}
   - {id: denton-olgs-seminary, name: "Our Lady of Guadalupe Seminary", city: "Denton, NE", country: US, diocese: lincoln, kind: seminary,
      titulars: [{title: "Our Lady of Guadalupe", date: "12-12", propers: base, note: "use existing 3-nocturn override"}],
-     extra: [{title: "St. Charles Borromeo, Principal Patron of Seminaries", date: "11-04", rank: I}]}
+     extra: [{title: "Anniversary of the Dedication of the Seminary Chapel", date: "01-18", rank: I, kind: dedication_chapel, note: "Confirmed by owner 2026-12-19"},
+             {title: "St. Charles Borromeo, Principal Patron of Seminaries", date: "11-04", rank: I, note: "Confirmed by owner 2026-12-19"}]}
   - {id: omaha-immaculate-conception, name: "Immaculate Conception Church", city: "Omaha, NE", country: US, diocese: omaha, kind: parish,
      titulars: [{title: "Immaculate Conception", date: "12-08", propers: base}]}
   - {id: nashua-st-stanislaus, name: "St. Stanislaus Church", city: "Nashua, NH", country: US, diocese: manchester, kind: parish,
@@ -699,4 +700,4 @@ sites:
      titulars: [{title: "St. Joseph (church building)", date: "03-19", propers: base}],
      community_patron: {title: "Most Sacred Heart of Jesus", date: "movable:sacred-heart", propers: base, status: CONFIRM}}
 
-# Every site: own_dedication: unknown  (I class when known — register in LOCAL_PROPERS_REGISTRY)
+# Other sites: own dedication unknown (I class when known — register as a site proper).

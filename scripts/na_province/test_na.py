@@ -288,6 +288,15 @@ class OrdoSpotChecks(unittest.TestCase):
             else:
                 self.assertNotEqual(r, 'I. classis', '%s has Nov 4 as I class' % v)
 
+    def test_olgs_propers_in_both_calendar_options(self):
+        for v in ('Rubrics 1960 - OLG Seminary',
+                  'Rubrics 1960 - Our Lady of Guadalupe Seminary Denton NE'):
+            for y in YEARS:
+                for date, title in (('01-18', 'Dedicationis Capellæ'), ('11-04', 'Caroli')):
+                    t, r = self.rank(v, y, date)
+                    self.assertIn(title, t, (v, y, date))
+                    self.assertEqual(r, 'I. classis', (v, y, date))
+
     def test_canada_sites_have_no_usa_feast_on_key_dates(self):
         rows = n.read_data_txt()
         for v in canadian_versions(rows):
@@ -534,6 +543,24 @@ class DedicationRenders(unittest.TestCase):
             self.assertNotIn(mark, day['extra'])
         # Advent feria remains: it is a privileged commemoration (RG 1960 n. 108e).
         self.assertIn('Advent', day['extra'])
+
+    def test_olgs_chapel_dedication_and_patron(self):
+        for v in ('Rubrics 1960 - OLG Seminary',
+                  'Rubrics 1960 - Our Lady of Guadalupe Seminary Denton NE'):
+            for date, cmd, script in (
+                    ('01-17-2027', 'prayVesperae', 'horas/officium.pl'),
+                    ('01-18-2027', 'prayLaudes', 'horas/officium.pl'),
+                    ('01-18-2027', 'praySanctaMissa', 'missa/missa.pl')):
+                text = self.assert_c8(v, date, cmd, script)
+                self.assertNotRegex(text, r'Prisc[æaá]')
+            for date, cmd, script in (
+                    ('11-03-2026', 'prayVesperae', 'horas/officium.pl'),
+                    ('11-04-2026', 'prayLaudes', 'horas/officium.pl'),
+                    ('11-04-2026', 'praySanctaMissa', 'missa/missa.pl')):
+                text = _office(v, date, cmd, script)
+                self.assertRegex(' '.join(text.split()), r'sancti C[áa]r[óo]li')
+            matins = _office(v, '11-04-2026', 'prayMatutinum')
+            self.assertIn('Borromæórum família natus', ' '.join(matins.split()))
 
     def test_other_dedications_omit_the_saint(self):
         # Baltimore cathedral, 15 Nov: St. Albert the Great is III class and is not commemorated.

@@ -16,7 +16,7 @@ Canada:  1960 → FSSP → FSSP Canada (kalendar CAN1960, PENDING) → Diocese o
 ```
 
 Generated files are listed in `generated_manifest.json` and removed/rewritten on each run; do not hand-edit them.
-Naming: `Kalendaria/Dio<Id>.txt`, `Kalendaria/Site<Id>.txt`; Sancti `MM-DDndc` (cathedral dedication), `MM-DDnl1`/`nl2` (base feast raised to I/II class), `MM-DDnc<diocese>` (commons-built); `Tempora/Epi1-0nhf` (Holy Family as local I class).
+Naming: `Kalendaria/Dio<Id>.txt`, `Kalendaria/Site<Id>.txt`; Sancti `MM-DDndc` (cathedral dedication), `MM-DDndcp` (chapel dedication), `MM-DDnl1`/`nl2` (base feast raised to I/II class), `MM-DDnc<diocese>` (commons-built); `Tempora/Epi1-0nhf` (Holy Family as local I class).
 Local transfer lines in `Tabulae/Transfer/<easter>.txt` carry a `NAP-…` token so they only affect that layer and its children.
 
 Open questions (CONFIRM / pending) are never generated: see `docs/ai/OPEN_QUESTIONS.md`.

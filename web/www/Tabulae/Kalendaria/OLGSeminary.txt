@@ -1,5 +1,6 @@
 #Propria Officia Seminarii Beatæ Mariæ Virginis de Guadalupe
 *January*
+01-18=01-18ndcp=In Anniversario Dedicationis Capellæ=1=
 *February*
 *March*
 *April*
@@ -11,5 +12,6 @@
 09-14=09-14olg=Anniversarium Dedicationis Ecclesiae Cathedralis Lincolniensis=1=
 *October*
 *November*
+11-04=11-04nl1~11-04cc=S. Caroli Episcopi et Confessoris=1=
 *December*
 12-12=12-12s=Beatae Mariae Virginis de Guadalupe=1=
