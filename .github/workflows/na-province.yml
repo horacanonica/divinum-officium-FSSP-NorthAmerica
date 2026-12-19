@@ -89,7 +89,7 @@ jobs:
           year = ${{ matrix.year }}
           with zipfile.ZipFile(sys.argv[1]) as epub:
               for day, collect in [
-                  ("01-18", "per singulos annos hujus sancti templi tui consecrationis"),
+                  ("01-18", "per singulos annos huius sancti templi tui consecrationis"),
                   ("11-04", "sancti caroli confessoris tui atque pontificis"),
               ]:
                   page = f"{day}-{year}-2-Laudes.html"
