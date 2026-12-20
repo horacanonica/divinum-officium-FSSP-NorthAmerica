@@ -40,6 +40,8 @@ merges only verified build fragments, verifies asset names and sizes, uploads
 the release catalog, and deploys the generated `docs/` artifact directly to
 the `github-pages` environment. The workflow must verify that the live site's
 catalog hash matches the published release catalog. A failed deploy or
-mismatch is not a successful publication. Preserve the 48-job batch cap and
-per-calendar/year fingerprints. Never stamp a file current merely because it
+mismatch is not a successful publication. A zero-build push or nightly run
+must still deploy after a successful catalog refresh; never remove the
+explicit deploy guard or its zero-build regression check. Preserve the 48-job
+batch cap and per-calendar/year fingerprints. Never stamp a file current merely because it
 exists. See `docs/ai/GROK_HANDOFF.md` for operational context.

@@ -310,6 +310,9 @@ jobs:
 
   deploy:
     needs: refresh
+    # A correctly skipped build must not propagate a skip past a verified refresh.
+    # A failed/cancelled refresh still prevents publication.
+    if: ${{ !cancelled() && needs.refresh.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
