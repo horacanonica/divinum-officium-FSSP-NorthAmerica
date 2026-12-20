@@ -46,6 +46,7 @@ DATA_ERRORS = {'post-falls-st-joan-of-arc': 'St. Joan of Arc has no proper in th
 FSSP_TOKEN = 'NAP-fssp'   # transfer-table token shared by every calendar that stacks on FSSP
 CONS_TITLE = 'In Anniversario Dedicationis Omnium Ecclesiarum Consecratarum Dioecesis'
 DED_TITLE = 'In Anniversario Dedicationis Ecclesiæ Cathedralis'
+CHAPEL_DED_TITLE = 'In Anniversario Dedicationis Capellæ'
 
 _dump_cache = {}
 
@@ -214,6 +215,11 @@ class Gen:
                 title = CONS_TITLE
                 saint = None
                 it['no_tails'] = True
+            elif it['kind'] == 'dedication_chapel':
+                f = self.ded_file(date, 'ndcp', CHAPEL_DED_TITLE)
+                title = CHAPEL_DED_TITLE
+                saint = None
+                it['no_tails'] = True
             elif it.get('propers') == 'commons':
                 f, title = self.commons_file(date, it['owner'], it)
                 saint = None
@@ -371,7 +377,7 @@ class Gen:
                     it['use_file'] = None
                 items.append(it)
             for t in s.get('extra', []):
-                it = dict(t); it['owner'] = s['id']; it['kind'] = 'extra'
+                it = dict(t); it['owner'] = s['id']; it.setdefault('kind', 'extra')
                 items.append(it)
             for it in items:
                 if s['id'].startswith('westwood'):

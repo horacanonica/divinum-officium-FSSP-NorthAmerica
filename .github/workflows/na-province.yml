@@ -11,7 +11,7 @@ on:
         required: true
   workflow_dispatch: {}
   pull_request:
-    paths: ['fssp/**', 'scripts/na_province/**', 'web/www/Tabulae/**', 'web/www/horas/**/Sancti/**']
+    paths: ['fssp/**', 'scripts/na_province/**', 'scripts/epub_library/**', 'web/www/Tabulae/**', 'web/www/horas/**/Sancti/**', '.github/workflows/na-province.yml']
 
 jobs:
   check:
@@ -49,6 +49,14 @@ jobs:
   epub-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slug: sacramento
+            year: 2026
+          - slug: olg-seminary
+            year: 2027
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,5 +68,33 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends libcgi-pm-perl libcgi-session-perl libwww-perl zip ncal
-      - name: Build one Latin Sacramento EPUB (no publishing)
-        run: python3 scripts/epub_library/cli.py build --slug sacramento --year 2026 --variant la --output "${RUNNER_TEMP}/epub"
+      - name: Build full-year Latin EPUB (no publishing)
+        run: python3 scripts/epub_library/cli.py build --slug "${{ matrix.slug }}" --year "${{ matrix.year }}" --variant la --output "${RUNNER_TEMP}/epub"
+
+      - name: Verify both OLGS propers in the built EPUB
+        if: matrix.slug == 'olg-seminary'
+        run: |
+          python3 - "${RUNNER_TEMP}/epub/olg-seminary-${{ matrix.year }}-la.epub" <<'PYTHON'
+          import html
+          import re
+          import sys
+          import unicodedata
+          import zipfile
+
+          def normalize(text):
+              text = html.unescape(re.sub(r"<[^>]*>", " ", text))
+              text = unicodedata.normalize("NFKD", text).lower()
+              return " ".join("".join(c for c in text if not unicodedata.combining(c)).split())
+
+          year = ${{ matrix.year }}
+          with zipfile.ZipFile(sys.argv[1]) as epub:
+              for day, collect in [
+                  ("01-18", "per singulos annos huius sancti templi tui consecrationis"),
+                  ("11-04", "sancti caroli confessoris tui atque pontificis"),
+              ]:
+                  page = f"{day}-{year}-2-Laudes.html"
+                  text = normalize(epub.read(page).decode("utf-8"))
+                  if collect not in text:
+                      raise AssertionError(f"Missing seminary proper collect in {page}")
+                  print(f"Verified OLGS proper in {page}")
+          PYTHON
