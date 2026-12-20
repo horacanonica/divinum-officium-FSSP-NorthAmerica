@@ -745,7 +745,8 @@ createEPUBYear() {
 	TITLE="Divinum Officium$RUBRICS_NAME - $YEAR - $lang_name"
 
 	initEPUB
-	PLAYORDER_NUM=0
+	# Cover and contents already use playOrder 1 and 2.
+	PLAYORDER_NUM=2
 	H=0
 	foreachDayInYear outputTOCNCXEntry
 	initEPUB_End 1>&2 "${EPUB_FILENAME}.log"

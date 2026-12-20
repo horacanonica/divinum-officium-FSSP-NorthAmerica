@@ -1,0 +1,28 @@
+name: EPUB navigation validation
+on:
+  pull_request:
+    paths:
+      - 'standalone/tools/epubgen2/**'
+      - 'scripts/epub_library/**'
+      - '.github/workflows/epub-validation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  annual-epub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check EPUB planner and annual navigation
+        run: python3 -m unittest discover -s scripts/epub_library -p test_library.py
+      - name: Install generator dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libcgi-pm-perl libcgi-session-perl libwww-perl zip ncal
+      - name: Build and validate full-year FSSP Canada Latin EPUB (no publishing)
+        run: python3 scripts/epub_library/cli.py build --slug fssp-canada --year 2027 --variant la --output "${RUNNER_TEMP}/epub"

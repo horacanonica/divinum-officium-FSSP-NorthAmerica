@@ -9,7 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from datetime import date
+import zipfile
+from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -542,6 +543,68 @@ class WindowAndPlanTest(unittest.TestCase):
         self.assertEqual(library.classify_generated("breviarium2026_Sac.epub", 2026), ("year", None))
         self.assertEqual(library.classify_generated("breviarium2026_MapleHill.epub", 2026), ("year", None))
         self.assertIsNone(library.classify_generated("breviarium2025-10_Sac.epub", 2026))
+
+
+class AnnualNavigationTest(unittest.TestCase):
+    def fixture(self, year, problem=None):
+        """Minimal generated-package structure with a complete calendar."""
+        directory = Path(tempfile.mkdtemp(prefix="epub-navigation-"))
+        self.addCleanup(shutil.rmtree, directory, True)
+        path = directory / "annual.epub"
+        first = date(year, 1, 1)
+        dates = [first + timedelta(days=i)
+                 for i in range((date(year + 1, 1, 1) - first).days)]
+        hours = ("Matutinum", "Laudes", "Prima", "Tertia", "Sexta", "Nona",
+                 "Vespera", "Completorium")
+        pages = [f"{day:%m-%d-%Y}-{i}-{hour}.html"
+                 for day in dates for i, hour in enumerate(hours, 1)]
+        toc = "toc.html"
+        reading = ["titlepage.xhtml", toc, *pages, "about.xhtml"]
+        daily = ["titlepage.xhtml", toc, *pages[::8], "about.xhtml"]
+        manifest = "".join(f'<item id="p{i}" href="{p}"/>' for i, p in enumerate(reading))
+        # The generator gives the HTML contents a literal "toc" manifest id.
+        manifest = manifest.replace('id="p1"', 'id="toc"')
+        spine_ids = ["p0", "toc", *[f"p{i}" for i in range(2, len(reading))]]
+        if problem == "spine":
+            spine_ids.pop(2)
+        spine = "".join(f'<itemref idref="{i}"/>' for i in spine_ids)
+        if problem == "daily":
+            daily.pop(2)
+        points = []
+        for i, target in enumerate(daily, 1):
+            nav_id = i - 2 if problem == "duplicate-id" and i > 2 else i
+            order = i - 2 if problem == "duplicate-order" and i > 2 else i
+            points.append(f'<navPoint id="n{nav_id}" playOrder="{order}">'
+                          f'<content src="{target}"/></navPoint>')
+        links = pages[1:] if problem == "toc" else pages
+        with zipfile.ZipFile(path, "w") as archive:
+            archive.writestr("content.opf", f"<package><manifest>{manifest}</manifest>"
+                             f"<spine>{spine}</spine></package>")
+            archive.writestr("toc.ncx", f"<ncx><navMap>{''.join(points)}</navMap></ncx>")
+            for page in reading:
+                if problem == "missing" and page == pages[0]:
+                    continue
+                content = "".join(f'<a href="{link}">hour</a>' for link in links) if page == toc else ""
+                archive.writestr(page, content)
+        return path
+
+    def test_complete_years_and_leap_day(self):
+        for year in (2027, 2028):
+            with self.subTest(year=year), zipfile.ZipFile(self.fixture(year)) as archive:
+                library._validate_annual_navigation(archive, year)
+
+    def test_rejects_missing_dates_and_broken_navigation(self):
+        for problem, message in (
+            ("missing", "Missing annual Office page"),
+            ("duplicate-id", "Duplicate or missing EPUB navigation ids"),
+            ("duplicate-order", "playOrder"),
+            ("daily", "every date"),
+            ("spine", "spine"),
+            ("toc", "table of contents"),
+        ):
+            with self.subTest(problem=problem), zipfile.ZipFile(self.fixture(2027, problem)) as archive:
+                with self.assertRaisesRegex(RuntimeError, message):
+                    library._validate_annual_navigation(archive, 2027)
 
 
 class VernacularPreflightTest(unittest.TestCase):

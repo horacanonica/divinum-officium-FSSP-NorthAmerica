@@ -47,8 +47,9 @@ import os
 import re
 import subprocess
 import zipfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -727,7 +728,53 @@ def classify_generated(name: str, year: int) -> tuple[str, int | None] | None:
     return None
 
 
-def _validate_epub(path: Path) -> None:
+def _validate_annual_navigation(archive: zipfile.ZipFile, year: int) -> None:
+    """Every calendar date/hour must exist, be in reading order, and be navigable."""
+    hours = ("Matutinum", "Laudes", "Prima", "Tertia", "Sexta", "Nona",
+             "Vespera", "Completorium")
+    first = date(year, 1, 1)
+    dates = [first + timedelta(days=i)
+             for i in range((date(year + 1, 1, 1) - first).days)]
+    expected = [
+        f"{day:%m-%d-%Y}-{i}-{hour}.html"
+        for day in dates for i, hour in enumerate(hours, 1)
+    ]
+    names = set(archive.namelist())
+    missing = [page for page in expected if page not in names]
+    if missing:
+        raise RuntimeError(f"Missing annual Office page: {missing[0]}")
+
+    # The cover and HTML contents precede the first day; all NCX ids and
+    # playOrder values must be unique. Duplicate ids confuse EPUB readers.
+    opf = ET.fromstring(archive.read("content.opf"))
+    manifest = {item.get("id"): item.get("href")
+                for item in opf.findall(".//{*}manifest/{*}item")}
+    toc = manifest.get("toc")
+    if not toc or toc not in names:
+        raise RuntimeError("Missing HTML table of contents")
+    spine = [manifest.get(item.get("idref"))
+             for item in opf.findall(".//{*}spine/{*}itemref")]
+    if spine != ["titlepage.xhtml", toc, *expected, "about.xhtml"]:
+        raise RuntimeError("Annual EPUB spine does not contain all hours in chronological order")
+
+    ncx = ET.fromstring(archive.read("toc.ncx"))
+    points = ncx.findall(".//{*}navPoint")
+    ids = [point.get("id") for point in points]
+    if None in ids or len(ids) != len(set(ids)):
+        raise RuntimeError("Duplicate or missing EPUB navigation ids")
+    orders = [point.get("playOrder") for point in points]
+    if orders != [str(i) for i in range(1, len(points) + 1)]:
+        raise RuntimeError("EPUB navigation playOrder is not sequential and unique")
+    targets = [point.find("{*}content").get("src") for point in points]
+    if targets != ["titlepage.xhtml", toc, *expected[::len(hours)], "about.xhtml"]:
+        raise RuntimeError("EPUB navigation does not contain every date in chronological order")
+
+    links = re.findall(r'href="([^"]+\.html)"', archive.read(toc).decode("utf-8"))
+    if links != expected:
+        raise RuntimeError("HTML table of contents does not contain every hour in chronological order")
+
+
+def _validate_epub(path: Path, year: int) -> None:
     minimum_bytes = 1_000_000
     if path.stat().st_size < minimum_bytes:
         raise RuntimeError(f"{path.name} is unexpectedly small ({path.stat().st_size} bytes)")
@@ -747,6 +794,7 @@ def _validate_epub(path: Path) -> None:
             raise RuntimeError(f"{path.name} is missing the Latin language")
         if "<dc:language>en</dc:language>" in opf:
             raise RuntimeError(f"{path.name} includes English; expected Latin only")
+        _validate_annual_navigation(archive, year)
 
 
 def build_year(
@@ -815,7 +863,7 @@ def build_year(
         saw_year = True
         dest = output / dest_name
         dest.write_bytes(source.read_bytes())
-        _validate_epub(dest)
+        _validate_epub(dest, year)
         files.append(
             {
                 "type": "year",
