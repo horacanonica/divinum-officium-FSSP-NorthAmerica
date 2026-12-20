@@ -363,7 +363,7 @@ class QuincyDedication(unittest.TestCase):
             q = urllib.parse.urlencode({
                 'date': mdy, 'version': 'Rubrics 1960 - Quincy', 'lang2': 'Latin', 'command': command})
             out = subprocess.run(
-                ['docker', 'exec', render.CONTAINER, 'curl', '-s',
+                ['docker', 'exec', render.CONTAINER, 'curl', '--fail', '--silent', '--show-error', '--max-time', '150',
                  'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
                 capture_output=True, text=True, check=True).stdout
             text = htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))
@@ -424,7 +424,7 @@ def _office(version, mdy, command, script='horas/officium.pl', lang2='Latin', **
     import urllib.parse, html as htmlmod
     q = urllib.parse.urlencode({'date': mdy, 'version': version, 'lang2': lang2, 'command': command, **extra})
     out = subprocess.run(
-        ['docker', 'exec', render.CONTAINER, 'curl', '-s',
+        ['docker', 'exec', render.CONTAINER, 'curl', '--fail', '--silent', '--show-error', '--max-time', '150',
          'http://localhost:8080/cgi-bin/%s?%s' % (script, q)],
         capture_output=True, text=True, check=True).stdout
     return htmlmod.unescape(re.sub(r'<[^>]+>', '\n', out))

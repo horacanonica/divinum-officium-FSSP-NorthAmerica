@@ -11,7 +11,7 @@ def strip(s):
 
 def year(version, y):
     q = urllib.parse.urlencode({'kyear': y, 'kmonth': 14, 'version': version, 'compare': 0, 'yearlist': 1, 'command': ''})
-    out = subprocess.run(['docker', 'exec', CONTAINER, 'curl', '-s',
+    out = subprocess.run(['docker', 'exec', CONTAINER, 'curl', '--fail', '--silent', '--show-error', '--max-time', '150',
                           'http://localhost:8080/cgi-bin/horas/kalendar.pl?' + q],
                          capture_output=True, text=True, check=True).stdout
     days = {}

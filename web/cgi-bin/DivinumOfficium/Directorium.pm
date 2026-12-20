@@ -261,7 +261,9 @@ sub transfered {
   my $dioecesis = shift;
 
   $str =~ s+Sancti(M|Cist|OP)?/++;
-  return '' unless $str;
+
+  # XXXXX denotes an empty sanctoral slot, not a transferable office.
+  return '' if !$str || uc($str) eq 'XXXXX';
 
   my @cache_key =
     $dioecesis && $dioecesis ne 'Generale'
