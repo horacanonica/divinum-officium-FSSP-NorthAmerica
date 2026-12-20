@@ -34,4 +34,18 @@ check_office('FSSP USA', '12-12-2026', 'Vespera', 'Tempora/Adv3-0.txt', '', 1);
 check_office('1960', '12-05-2026', 'Vespera', 'Tempora/Adv2-0.txt', '', 1);
 check_office('1960', '12-08-2029', 'Vespera', 'Sancti/12-08.txt', 'Tempora/Adv2-0.txt', 3);
 
+# 1960 RG 108-109: the local II-class feast wins the day, but is not
+# commemorated at First Vespers of the Ascension.
+for my $case (
+  ['Archdiocese of Cincinnati', '05-13-2026'],
+  ['Holy Family Church Dayton OH', '05-13-2026'],
+  ['Guadalajara', '05-16-2012'],
+  ['1960', '05-13-2026'],
+) {
+  check_office(@$case, 'Vespera', 'Tempora/Pasc5-4.txt', '', 1);
+  our @dayname;
+  unlike(join(' ', @dayname), qr/commemoratio de praecedenti|commemoratio de præcedenti|Commemoratio: S\./i,
+    "@$case Vespers metadata does not announce a saint commemoration");
+}
+
 done_testing();
