@@ -1,5 +1,7 @@
 # How the Divinum Officium Calendar Works
 
+For fork-specific layering, see [the overlay architecture](overlay-architecture.md) and [the parish guide](adding-a-parish-calendar.md).
+
 This document explains how the liturgical calendar is generated and served,
 including the full-year (Totus) ordo cache introduced in May 2026.
 
