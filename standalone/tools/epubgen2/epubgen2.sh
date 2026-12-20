@@ -372,13 +372,16 @@ printTOCEntry() {
 }
 
 printTOCDay() {
-		printf "<tr><td>$DAY</td>\n"
+		# The date itself opens Matins; the hour links remain available.
+		H=0
+		formatFilename
+		printf "<tr><td><a href=\"$FILENAME\">$DAY</a></td>\n"
 		foreachHourInDay printTOCEntry
 		printf "</tr>\n"
 }
 
 outputMonthTOC() {
-	printf "<a name=\"m$MONTH\"><h1>${MONTHNAMES[$MONTH_NUM_INDEX]}</h1></a><table>\n"
+	printf "<h1 id=\"m$MONTH\">${MONTHNAMES[$MONTH_NUM_INDEX]}</h1><table>\n"
 	foreachDayInMonth printTOCDay
 	printf '</table>\n'
 

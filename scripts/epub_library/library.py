@@ -769,9 +769,21 @@ def _validate_annual_navigation(archive: zipfile.ZipFile, year: int) -> None:
     if targets != ["titlepage.xhtml", toc, *expected[::len(hours)], "about.xhtml"]:
         raise RuntimeError("EPUB navigation does not contain every date in chronological order")
 
-    links = re.findall(r'href="([^"]+\.html)"', archive.read(toc).decode("utf-8"))
-    if links != expected:
-        raise RuntimeError("HTML table of contents does not contain every hour in chronological order")
+    # Check the opening HTML menu as well as the reader's native NCX.
+    # Month jumps must resolve to XHTML ids, and the date itself must link
+    # directly to Matins in addition to the eight separate hour links.
+    menu = ET.fromstring(archive.read(toc))
+    links = [a.get("href") for a in menu.findall(".//{*}a")]
+    month_links = [f"#m{month:02}" for month in range(1, 13)]
+    menu_ids = [element.get("id") for element in menu.iter() if element.get("id")]
+    if [link for link in links if link and link.startswith("#")] != month_links or any(
+        menu_ids.count(link[1:]) != 1 for link in month_links
+    ):
+        raise RuntimeError("HTML table of contents has broken month links")
+    menu_hours = [page for i in range(0, len(expected), len(hours))
+                  for page in [expected[i], *expected[i:i + len(hours)]]]
+    if [link for link in links if link and link.endswith(".html")] != menu_hours:
+        raise RuntimeError("HTML table of contents does not contain every date and hour in chronological order")
 
 
 def _validate_epub(path: Path, year: int) -> None:

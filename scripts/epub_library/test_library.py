@@ -576,7 +576,16 @@ class AnnualNavigationTest(unittest.TestCase):
             order = i - 2 if problem == "duplicate-order" and i > 2 else i
             points.append(f'<navPoint id="n{nav_id}" playOrder="{order}">'
                           f'<content src="{target}"/></navPoint>')
-        links = pages[1:] if problem == "toc" else pages
+        month_links = "".join(f'<a href="#m{month:02}">{month}</a>' for month in range(1, 13))
+        month_ids = "".join(f'<h1 id="m{month:02}">{month}</h1>' for month in range(1, 13)
+                            if not (problem == "month" and month == 1))
+        links = [page for i in range(0, len(pages), 8) for page in [pages[i], *pages[i:i + 8]]]
+        if problem == "toc":
+            links.pop(1)
+        if problem == "date-link":
+            links.pop(0)
+        menu = f"<html><body>{month_links}{month_ids}" + "".join(
+            f'<a href="{link}">hour</a>' for link in links) + "</body></html>"
         with zipfile.ZipFile(path, "w") as archive:
             archive.writestr("content.opf", f"<package><manifest>{manifest}</manifest>"
                              f"<spine>{spine}</spine></package>")
@@ -584,7 +593,7 @@ class AnnualNavigationTest(unittest.TestCase):
             for page in reading:
                 if problem == "missing" and page == pages[0]:
                     continue
-                content = "".join(f'<a href="{link}">hour</a>' for link in links) if page == toc else ""
+                content = menu if page == toc else ""
                 archive.writestr(page, content)
         return path
 
@@ -601,6 +610,8 @@ class AnnualNavigationTest(unittest.TestCase):
             ("daily", "every date"),
             ("spine", "spine"),
             ("toc", "table of contents"),
+            ("date-link", "table of contents"),
+            ("month", "broken month links"),
         ):
             with self.subTest(problem=problem), zipfile.ZipFile(self.fixture(2027, problem)) as archive:
                 with self.assertRaisesRegex(RuntimeError, message):
