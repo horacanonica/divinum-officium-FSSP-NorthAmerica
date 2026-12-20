@@ -5,6 +5,7 @@ on:
       - 'standalone/tools/epubgen2/**'
       - 'scripts/epub_library/**'
       - '.github/workflows/epub-validation.yml'
+      - '.github/workflows/epub-downloads.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,3 +27,57 @@ jobs:
           sudo apt-get install -y --no-install-recommends libcgi-pm-perl libcgi-session-perl libwww-perl zip ncal
       - name: Build and validate full-year FSSP Canada Latin EPUB (no publishing)
         run: python3 scripts/epub_library/cli.py build --slug fssp-canada --year 2027 --variant la --output "${RUNNER_TEMP}/epub"
+
+
+  # Dry-run the actual publishing dependency gates without releases, Pages,
+  # secrets, or Office builds. test_library.py keeps these gates in sync.
+  plan:
+    name: Zero-build plan (dry run)
+    runs-on: ubuntu-latest
+    outputs:
+      count: ${{ steps.plan.outputs.count }}
+    steps:
+      - id: plan
+        run: echo 'count=0' >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Zero-build matrix (must skip)
+    needs: plan
+    if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit 1
+
+  refresh:
+    name: Zero-build catalog refresh (dry run)
+    needs: [plan, build]
+    if: always() && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped' || needs.build.result == 'failure')
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Verified catalog artifact (simulated)"
+
+  deploy:
+    name: Zero-build Pages deploy (dry run)
+    needs: refresh
+    if: ${{ !cancelled() && needs.refresh.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Catalog deployment (simulated)"
+
+  zero-build-result:
+    name: Require zero-build deployment gate
+    needs: [plan, build, refresh, deploy]
+    if: always()
+    runs-on: ubuntu-latest
+    env:
+      PLAN: ${{ needs.plan.result }}
+      BUILD: ${{ needs.build.result }}
+      REFRESH: ${{ needs.refresh.result }}
+      DEPLOY: ${{ needs.deploy.result }}
+    steps:
+      - run: |
+          set -euo pipefail
+          test "$PLAN" = success
+          test "$BUILD" = skipped
+          test "$REFRESH" = success
+          test "$DEPLOY" = success

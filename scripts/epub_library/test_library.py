@@ -947,5 +947,35 @@ class ReleaseCatalogTest(unittest.TestCase):
                          ["niagara-2025-la.epub", "niagara-2027-01-la.epub", "retired-2027-la.epub"])
 
 
+class PublicationWorkflowGateTest(unittest.TestCase):
+    def test_no_build_dry_run_matches_production_dependency_gates(self):
+        # The real GitHub scheduler (not a local expression evaluator) checks
+        # that a skipped build still permits a successful refresh to deploy.
+        # Ensure the no-publishing CI simulation uses the production gates.
+        workflows = Path(__file__).resolve().parents[2] / ".github" / "workflows"
+
+        def gate(filename, job):
+            lines = (workflows / filename).read_text(encoding="utf-8").splitlines()
+            start = lines.index(f"  {job}:") + 1
+            result = []
+            for line in lines[start:]:
+                if line.startswith("  ") and not line.startswith("    "):
+                    break
+                if line.startswith(("    needs:", "    if:")):
+                    result.append(line.strip())
+            return result
+
+        for job in ("build", "refresh", "deploy"):
+            self.assertEqual(
+                gate("epub-downloads.yml", job),
+                gate("epub-validation.yml", job),
+                f"{job} gate differs between production and dry run",
+            )
+        self.assertEqual(
+            gate("epub-downloads.yml", "deploy"),
+            ["needs: refresh", "if: ${{ !cancelled() && needs.refresh.result == 'success' }}"],
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
