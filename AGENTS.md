@@ -21,3 +21,25 @@ Office-data change may affect the entire library; follow the successive
 fingerprint-based batches through completion, rather than claiming publication
 as soon as the PR merges. Report and resolve failures within the requested
 scope; do not skip checks or force unrelated rebuilds.
+
+
+## EPUB download site — protected master (owner change, 2026-12-20)
+
+The owner set repository **Settings → Pages → Build and deployment → Source**
+to **GitHub Actions** on 2026-12-20 (verified in GitHub settings). Keep it that
+way. Do not switch to "Deploy from a branch", add a branch-protection bypass,
+or restore the old bot commit/push of `docs/catalog.json` to `master`.
+The master rule correctly rejected that push with GH013, even though EPUB
+release uploads succeeded.
+
+`.github/workflows/epub-downloads.yml` is the publication workflow. Its
+authoritative rolling build state is `catalog.json` on release
+`epub-library-la`; the tracked `docs/catalog.json` is a historical copy, not
+the planning baseline. Each master push/nightly run reads the release catalog,
+merges only verified build fragments, verifies asset names and sizes, uploads
+the release catalog, and deploys the generated `docs/` artifact directly to
+the `github-pages` environment. The workflow must verify that the live site's
+catalog hash matches the published release catalog. A failed deploy or
+mismatch is not a successful publication. Preserve the 48-job batch cap and
+per-calendar/year fingerprints. Never stamp a file current merely because it
+exists. See `docs/ai/GROK_HANDOFF.md` for operational context.

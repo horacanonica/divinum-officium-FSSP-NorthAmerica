@@ -1,6 +1,8 @@
 name: EPUB downloads
 
-# Rebuilds Latin Divine Office EPUBs and refreshes the GitHub Pages catalog.
+# Rebuilds Latin Divine Office EPUBs and deploys the GitHub Pages catalog.
+# The release catalog is authoritative; the protected master branch is never
+# updated by this workflow. Pages must use Settings > Pages > GitHub Actions.
 # A push rebuilds only the calendars the diff can affect (shared Office data
 # rebuilds all of them; one Kalendaria file rebuilds that apostolate). The
 # nightly run fills any Latin year still missing and moves the two-year
@@ -19,6 +21,7 @@ on:
       - 'standalone/tools/epubgen2/**'
       - 'scripts/epub_library/**'
       - '.github/workflows/epub-downloads.yml'
+      - 'docs/**'
   schedule:
     - cron: '15 8 * * *'
   workflow_dispatch:
@@ -42,6 +45,7 @@ permissions:
 
 jobs:
   plan:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     outputs:
       count: ${{ steps.plan.outputs.count }}
@@ -50,6 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: List files changed by this push
         if: github.event_name == 'push'
@@ -78,13 +83,36 @@ jobs:
             The public list is the GitHub Pages site."
           fi
 
+      - name: Load authoritative release catalog
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/catalog-input"
+          catalog="${RUNNER_TEMP}/catalog-input/catalog.json"
+          release_id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/epub-library-la" --jq .id)
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100" | jq 'add' > /tmp/epub-assets.json
+          if jq -e 'any(.[]; .name == "catalog.json" and .state == "uploaded")' /tmp/epub-assets.json >/dev/null; then
+            gh release download epub-library-la --pattern catalog.json --output "$catalog"
+          fi
+          python3 scripts/epub_library/release_catalog.py prepare \
+            --catalog "$catalog" --assets /tmp/epub-assets.json --repo "$GITHUB_REPOSITORY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-input
+          path: ${{ runner.temp }}/catalog-input/catalog.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+
       - id: plan
         name: Plan calendar-year jobs
         run: |
           set -euo pipefail
           args=(
             --event "${{ github.event_name }}"
-            --catalog docs/catalog.json
+            --catalog "${RUNNER_TEMP}/catalog-input/catalog.json"
             --github-output "$GITHUB_OUTPUT"
           )
           if [ -f /tmp/changed.txt ]; then
@@ -114,6 +142,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          persist-credentials: false
 
       - name: Install generator dependencies
         run: |
@@ -186,17 +215,43 @@ jobs:
     needs: [plan, build]
     if: always() && needs.plan.result == 'success' && (needs.build.result == 'success' || needs.build.result == 'skipped' || needs.build.result == 'failure')
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    outputs:
+      catalog_sha256: ${{ steps.publish.outputs.catalog_sha256 }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
+          persist-credentials: false
           ref: master
 
       - uses: actions/download-artifact@v4
-        continue-on-error: true
+        with:
+          name: catalog-input
+          path: catalog-input
+
+      - name: Restore authoritative catalog
+        run: cp catalog-input/catalog.json docs/catalog.json
+
+      - uses: actions/download-artifact@v4
+        if: needs.build.result != 'skipped'
         with:
           pattern: fragment-*
           path: fragments
+
+      - name: Require all fragments when every build succeeded
+        if: needs.build.result == 'success'
+        env:
+          EXPECTED: ${{ needs.plan.outputs.count }}
+        run: |
+          set -euo pipefail
+          actual=$(find fragments -type f -name fragment.json | wc -l)
+          if [ "$actual" -ne "$EXPECTED" ]; then
+            echo "Expected $EXPECTED successful build fragments, received $actual" >&2
+            exit 1
+          fi
 
       - name: Update the catalog
         id: catalog
@@ -208,28 +263,35 @@ jobs:
             --repo "${{ github.repository }}" \
             --github-output "$GITHUB_OUTPUT"
 
-      - name: Publish the catalog and drop years that left the window
+      - name: Verify and publish the catalog and drop years that left the window
+        id: publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if ! gh release view epub-library-la >/dev/null 2>&1; then
-            gh release create epub-library-la \
-              --target "${{ github.sha }}" \
-              --latest=false \
-              --title "Divine Office EPUBs (Latin)" \
-              --notes "Latin Divine Office EPUBs. The public list is the GitHub Pages site."
+          release_id=$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/epub-library-la" --jq .id)
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/releases/${release_id}/assets?per_page=100" | jq 'add' > /tmp/assets.json
+          python3 scripts/epub_library/release_catalog.py verify \
+            --catalog docs/catalog.json --assets /tmp/assets.json --repo "$GITHUB_REPOSITORY"
+          # Avoid replacing an identical catalog on a no-op nightly run.
+          previous="${RUNNER_TEMP}/previous-release-catalog.json"
+          if jq -e 'any(.[]; .name == "catalog.json" and .state == "uploaded")' /tmp/assets.json >/dev/null; then
+            gh release download epub-library-la --pattern catalog.json --output "$previous"
           fi
-          for attempt in 1 2 3 4 5; do
-            if gh release upload epub-library-la docs/catalog.json --clobber; then
-              break
-            fi
-            if [ "$attempt" -eq 5 ]; then
-              exit 1
-            fi
-            sleep $((attempt * 10))
-          done
-          gh release view epub-library-la --json assets > /tmp/assets.json
+          if ! cmp -s docs/catalog.json "$previous"; then
+            for attempt in 1 2 3 4 5; do
+              if gh release upload epub-library-la docs/catalog.json --clobber; then
+                break
+              fi
+              if [ "$attempt" -eq 5 ]; then
+                exit 1
+              fi
+              sleep $((attempt * 10))
+            done
+          fi
+          gh release download epub-library-la --pattern catalog.json --output "${RUNNER_TEMP}/published-catalog.json"
+          cmp docs/catalog.json "${RUNNER_TEMP}/published-catalog.json"
+          echo "catalog_sha256=$(sha256sum docs/catalog.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           python3 scripts/epub_library/cli.py prune-list \
             --catalog docs/catalog.json \
             --assets /tmp/assets.json > /tmp/prune.txt
@@ -238,38 +300,48 @@ jobs:
             gh release delete-asset epub-library-la "$name" --yes || true
           done < /tmp/prune.txt
 
-      - name: Commit the catalog
-        if: steps.catalog.outputs.changed == 'true'
+      - name: Prepare GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload the download site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy download site to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Verify live Pages catalog matches the release
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+          EXPECTED_SHA: ${{ needs.refresh.outputs.catalog_sha256 }}
         run: |
           set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # checkout leaves a detached HEAD; put the catalog commit on master.
-          git checkout -B master
-          git add docs/catalog.json
-          git commit -m "Update EPUB download catalog [skip ci]"
-          for attempt in 1 2 3 4 5; do
-            git fetch origin master
-            if ! git rebase origin/master; then
-              git rebase --abort || true
-              git checkout origin/master -- docs/catalog.json || true
-              python3 scripts/epub_library/cli.py merge-catalog \
-                --catalog docs/catalog.json \
-                --fragments-dir fragments \
-                --repo "${{ github.repository }}"
-              git add docs/catalog.json
-              git commit --amend --no-edit
-            fi
-            if git push origin HEAD:master; then
+          for attempt in $(seq 1 12); do
+            if curl -fsSL --max-time 30 "${PAGE_URL%/}/catalog.json?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" -o /tmp/live-catalog.json &&
+               echo "$EXPECTED_SHA  /tmp/live-catalog.json" | sha256sum -c -; then
               exit 0
             fi
-            sleep $((attempt * 5))
+            sleep 15
           done
+          echo "The live download catalog did not match the verified release catalog." >&2
           exit 1
 
   result:
-    needs: [build, refresh]
-    if: always()
+    needs: [build, refresh, deploy]
+    if: always() && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - name: Fail the run when a calendar build failed
@@ -280,5 +352,9 @@ jobs:
           fi
           if [ "${{ needs.refresh.result }}" != "success" ]; then
             echo "The catalog refresh failed." >&2
+            exit 1
+          fi
+          if [ "${{ needs.deploy.result }}" != "success" ]; then
+            echo "The GitHub Pages deployment or live catalog verification failed." >&2
             exit 1
           fi

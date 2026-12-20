@@ -1,6 +1,10 @@
 # Hand-off: finishing the unanswered FSSP NA Province calendars
 
-Audience: an AI agent (Grok bot) picking this up cold. The work is merged to `master`. Work on a branch and open a PR; do not push to `master` without the owner's say-so. Pushes to `master` auto-deploy to Fly.io and publish the Pages download site, so nothing is live until merged. Never edit `docs/catalog.json` (the EPUB bot owns it).
+Audience: an AI agent (Grok bot) picking this up cold. Work on a branch and open a PR; follow the checked merge and publication policy in `AGENTS.md`. Pushes to `master` deploy to Fly.io and trigger the EPUB publication workflow for relevant paths.
+
+## EPUB publishing: owner changed GitHub Pages settings on 2026-12-20
+
+**Keep Settings → Pages → Build and deployment → Source = GitHub Actions.** Fr. Franco made this change and it was verified in the repository settings. Do not revert to branch-based Pages or weaken protected `master`. The previous release uploads succeeded but the bot's direct catalog push was rejected (GH013). The release asset `epub-library-la/catalog.json` is now the source of truth for planning and merging batches. The workflow deploys a Pages artifact from `docs/` with the updated catalog; the tracked `docs/catalog.json` is historical, not live state. Do not manually edit or commit generated catalogs or reintroduce a bot push to master. Check the complete `EPUB downloads` run, including release asset validation, Pages deployment and live catalog hash verification. Do not force unrelated rebuilds; scheduled batches catch up fingerprints (48 jobs/run). See `AGENTS.md`.
 
 ## Ground rules
 1. **Never guess.** If an item below has no answer yet, leave it unanswered, keep it out of the menu, and report it. Only act on an answer given by the owner (or a cited source the owner accepts).

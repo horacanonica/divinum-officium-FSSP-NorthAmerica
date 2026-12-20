@@ -1037,7 +1037,9 @@ def assets_to_prune(catalog: dict, remote_names: list[str]) -> list[str]:
 
     A file leaves once its year is outside the window or its name is no longer
     listed. Monthly files, and retired unsuffixed and ``-la-en`` names, are
-    removed the same way.
+    removed the same way. Keep unindexed annual Latin assets for a current
+    calendar/year: a failed earlier catalog refresh may have left a valid
+    upload, and the next build can restore its verified fingerprint.
     """
     calendars = catalog.get("calendars") or []
     if not calendars:
@@ -1048,9 +1050,14 @@ def assets_to_prune(catalog: dict, remote_names: list[str]) -> list[str]:
             name = file.get("name")
             if name:
                 published.add(name)
+    current_annual = {
+        asset_name(item["slug"], year, None)
+        for item in calendars
+        for year in (catalog.get("window") or {}).get("years", [])
+    }
     doomed = []
     for name in remote_names:
-        if not name.endswith(".epub") or name in published:
+        if not name.endswith(".epub") or name in published or name in current_annual:
             continue
         if parse_asset_name(name) is None:
             continue

@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import library
+import release_catalog
 
 
 class CalendarDiscoveryTest(unittest.TestCase):
@@ -860,6 +861,90 @@ def _complete_catalog(calendars, window, digest: str) -> dict:
 
 def _legacy_catalog(calendars, window, digest: str) -> dict:
     return _catalog_with(calendars, window, digest, legacy=True)
+
+
+class ReleaseCatalogTest(unittest.TestCase):
+    REPO = "horacanonica/divinum-officium-FSSP-NorthAmerica"
+
+    def setUp(self):
+        self.catalog = {
+            "repo": self.REPO,
+            "release": library.RELEASE_TAG,
+            "fingerprint": library.FINGERPRINT_VERSION,
+            "updated": "2026-12-20T00:00:00Z",
+            "window": {"years": [2026, 2027, 2028]},
+            "calendars": [{
+                "slug": "niagara",
+                "built": {str(year): {"la": "verified-hash"} for year in (2026, 2027, 2028)},
+                "files": [
+                    {"name": f"niagara-{year}-la.epub", "year": year, "type": "year", "variant": "la", "bytes": 100}
+                    for year in (2026, 2027, 2028)
+                ],
+            }],
+        }
+
+    def test_authoritative_catalog_preserves_verified_fingerprints(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalog.json"
+            library.write_catalog(path, self.catalog)
+            assets = [{"name": "catalog.json", "size": path.stat().st_size}] + [
+                {"name": f"niagara-{year}-la.epub", "size": 100} for year in (2026, 2027, 2028)
+            ]
+            result = release_catalog.prepare_catalog(path, assets, self.REPO)
+            self.assertEqual(result, self.catalog)
+            release_catalog.verify_catalog(result, assets, self.REPO)
+            # Prior batch stamps survive a later merge; only changed fragments stamp new hashes.
+            cal = next(c for c in library.load_calendars()[0] if c.slug == "niagara")
+            window = library.rolling_window(date(2026, 12, 20))
+            fragment = {"slug": "niagara", "year": 2027, "variant": "la",
+                        "content_hash": "new-hash", "files": [self.catalog["calendars"][0]["files"][1]]}
+            merged = library.merge_catalog(result, [cal], ["Canada"], window, [fragment],
+                                           repo=self.REPO, updated="now")
+            self.assertEqual(merged["calendars"][0]["built"], {
+                "2026": {"la": "verified-hash"}, "2027": {"la": "new-hash"},
+                "2028": {"la": "verified-hash"},
+            })
+
+    def test_replaced_or_missing_assets_do_not_keep_old_stamps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalog.json"
+            library.write_catalog(path, self.catalog)
+            assets = [
+                {"name": "catalog.json", "size": path.stat().st_size},
+                {"name": "niagara-2026-la.epub", "size": 101},
+                {"name": "niagara-2027-la.epub", "size": 100},
+            ]
+            result = release_catalog.prepare_catalog(path, assets, self.REPO)
+            entry = result["calendars"][0]
+            self.assertEqual(entry["built"], {"2027": {"la": "verified-hash"}})
+            self.assertEqual([(x["year"], x["bytes"]) for x in entry["files"]], [(2026, 101), (2027, 100)])
+            release_catalog.verify_catalog(result, assets, self.REPO)
+            with self.assertRaisesRegex(ValueError, "size-mismatched"):
+                release_catalog.verify_catalog(self.catalog, assets, self.REPO)
+
+    def test_missing_catalog_fails_closed_except_empty_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalog.json"
+            self.assertEqual(release_catalog.prepare_catalog(path, [], self.REPO), {})
+            with self.assertRaisesRegex(ValueError, "recover the catalog"):
+                release_catalog.prepare_catalog(path, [{"name": "niagara-2027-la.epub", "size": 100}], self.REPO)
+            with self.assertRaisesRegex(ValueError, "download missing"):
+                release_catalog.prepare_catalog(path, [{"name": "catalog.json", "size": 42}], self.REPO)
+
+    def test_verify_rejects_wrong_repo_or_duplicate_assets(self):
+        assets = [{"name": f"niagara-{year}-la.epub", "size": 100} for year in (2026, 2027, 2028)]
+        with self.assertRaisesRegex(ValueError, "wrong release/repository"):
+            release_catalog.verify_catalog(self.catalog, assets, "other/repo")
+        self.catalog["calendars"][0]["files"].append(self.catalog["calendars"][0]["files"][0])
+        with self.assertRaisesRegex(ValueError, "Duplicate catalog"):
+            release_catalog.verify_catalog(self.catalog, assets, self.REPO)
+
+    def test_prune_preserves_unindexed_current_annual_download(self):
+        self.catalog["calendars"][0]["files"] = []
+        assets = ["niagara-2027-la.epub", "niagara-2025-la.epub",
+                  "niagara-2027-01-la.epub", "retired-2027-la.epub"]
+        self.assertEqual(library.assets_to_prune(self.catalog, assets),
+                         ["niagara-2025-la.epub", "niagara-2027-01-la.epub", "retired-2027-la.epub"])
 
 
 if __name__ == "__main__":
