@@ -993,6 +993,14 @@ Placeholder: only Our Lady of Guadalupe (Dec 12, III class) is set. The rest of 
   - Concurrence 2026 — II Vespers (Nov 29): Dominica I Adventus ~ I. classis
   - Concurrence 2027 — I Vespers (eve, Nov 28): In Anniversario Dedicationis Ecclesiæ Cathedralis ~ I. classis / Commemoratio: / Feria II infra Hebdomadam I Adventus / Vespera de sequenti; nihil de præcedenti
   - Concurrence 2027 — II Vespers (Nov 29): In Anniversario Dedicationis Ecclesiæ Cathedralis ~ I. classis / Commemoratio: / Feria II infra Hebdomadam I Adventus
+- **Dec 12: Beatæ Mariæ Virginis de Guadalupe** — class **I** — Proper (own office file 12-12s, texts from Commune C11)
+  - Rank as reported by the FSSP apostolate in El Paso and approved by the owner.
+  - 2026 (Sat): wins. office is raised in place (before: III. classis)
+  - 2027 (Sun): impeded by **Dominica III Adventus** (I. classis) → **transferred to Dec 13**
+  - Concurrence 2026 — I Vespers (eve, Dec 11): Beatæ Mariæ Virginis de Guadalupe ~ I. classis / Commemoratio: / Sabbato infra Hebdomadam II Adventus / Vespera de sequenti; commemoratio de off. priv. tantum
+  - Concurrence 2026 — II Vespers (Dec 12): Beatæ Mariæ Virginis de Guadalupe ~ I. classis / Commemoratio: / Dominica III Adventus / Vespera de præcedenti; commemoratio de sequenti Dominica
+  - Concurrence 2027 — I Vespers (eve, Dec 11): Dominica III Adventus ~ I. classis / Vespera de sequenti; nihil de præcedenti
+  - Concurrence 2027 — II Vespers (Dec 12): Dominica III Adventus ~ I. classis / Commemoratio: / Beatæ Mariæ Virginis de Guadalupe / Vespera de præcedenti; commemoratio de sequenti
 
 #### Parish / site: Immaculate Conception Church, El Paso, TX
 - No local feasts of its own (inherits everything above).
