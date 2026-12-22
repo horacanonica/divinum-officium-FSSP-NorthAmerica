@@ -321,6 +321,93 @@ class OrdoSpotChecks(unittest.TestCase):
         self.assertEqual(yr('Rubrics 1960 - FSSP', 2026)['08-01']['rank'], 'III. classis')
 
 
+class ElPasoGuadalupe(unittest.TestCase):
+    """El Paso keeps Guadalupe as a I-class feast, using the existing 12-12s office."""
+
+    DIOCESE = 'Rubrics 1960 - Diocese of El Paso'
+    PARISH = 'Rubrics 1960 - Immaculate Conception Church El Paso TX'
+    COLLECT = 'singulári patrocínio'
+
+    def test_kalendar_and_yaml_keep_patrick_and_dedication(self):
+        k = n.read_kalendar('DioElPaso')
+        self.assertEqual(k['12-12'], '12-12s')
+        self.assertEqual(k['03-17'], '03-17nl1')
+        self.assertEqual(k['11-29'], '11-29ndc')
+        yaml = n.load_yaml()
+        elpaso = next(d for d in yaml['dioceses'] if d['id'] == 'el-paso')
+        titles = {f['date']: f for f in elpaso['feasts']}
+        self.assertEqual(titles['03-17']['kind'], 'patron_principal')
+        self.assertIn('Principal Patron', titles['03-17']['title'])
+        self.assertEqual(titles['11-29']['kind'], 'dedication_cathedral')
+        self.assertEqual(titles['12-12']['rank'], 'I')
+        self.assertEqual(titles['12-12']['kind'], 'other')
+        self.assertNotIn('Principal Patron', titles['12-12']['title'])
+        self.assertEqual(n.read_kalendar('SiteElPasoImmaculateConception'), {})
+
+    def test_rank_and_2027_transfer(self):
+        for v in (self.DIOCESE, self.PARISH):
+            self.assertEqual(yr(v, 2026)['12-12']['rank'], 'I. classis', v)
+            self.assertIn('Guadalupe', yr(v, 2026)['12-12']['title'])
+            self.assertEqual(yr(v, 2026)['03-17']['rank'], 'I. classis')
+            self.assertIn('Patric', yr(v, 2026)['03-17']['title'])
+            self.assertIn('Dedicationis', yr(v, 2026)['12-01']['title'])
+            self.assertEqual(yr(v, 2026)['12-01']['rank'], 'I. classis')
+            # 2027: Advent III Sunday impedes the I-class feast; RG 1960 n. 96
+            # transfers it to the next day that is not I or II class (13 Dec).
+            self.assertIn('Dominica III Adventus', yr(v, 2027)['12-12']['title'])
+            self.assertIn('Guadalupe', yr(v, 2027)['12-13']['title'])
+            self.assertEqual(yr(v, 2027)['12-13']['rank'], 'I. classis')
+            self.assertNotIn('Luci', yr(v, 2027)['12-13']['title'])
+            self.assertEqual(yr(v, 2028)['12-12']['rank'], 'I. classis')
+            self.assertIn('Guadalupe', yr(v, 2028)['12-12']['title'])
+            self.assertIn('Dedicationis', yr(v, 2027)['11-29']['title'])
+        # Neighbouring and national calendars stay as they were.
+        self.assertEqual(yr('Rubrics 1960 - FSSP USA', 2026)['12-12']['rank'], 'III. classis')
+        self.assertEqual(yr('Rubrics 1960 - Diocese of Fort Worth', 2026)['12-12']['rank'], 'III. classis')
+        self.assertEqual(yr('Rubrics 1960 - Archdiocese of Oklahoma City', 2026)['12-12']['rank'], 'II. classis')
+        self.assertEqual(yr('Rubrics 1960 - Diocese of Dallas', 2026)['12-12']['rank'], 'I. classis')
+        self.assertIn('Luci', yr('Rubrics 1960 - FSSP USA', 2027)['12-13']['title'])
+
+    def test_office_and_mass(self):
+        for v in (self.DIOCESE, self.PARISH):
+            eve = _office(v, '12-11-2026', 'prayVesperae')
+            self.assertIn('Guadalupe', eve)
+            self.assertIn('I. classis', eve)
+            self.assertIn('Quæ est ista', eve)
+            matins = _office(v, '12-12-2026', 'prayMatutinum')
+            self.assertIn('I. classis', matins)
+            for lectio in range(1, 10):
+                self.assertIn('Lectio %d' % lectio, matins)
+            self.assertIn('Elégi et sanctificávi', matins)
+            for cmd in ('prayLaudes', 'prayPrima', 'prayTertia', 'praySexta', 'prayNona',
+                        'prayVesperae', 'prayCompletorium'):
+                text = _office(v, '12-12-2026', cmd)
+                self.assertIn('Guadalupe', text, cmd)
+                self.assertIn('I. classis', text, cmd)
+            self.assertIn(self.COLLECT, _office(v, '12-12-2026', 'prayLaudes'))
+            mass = _office(v, '12-12-2026', 'praySanctaMissa', 'missa/missa.pl')
+            self.assertIn('Guadalupe', mass)
+            self.assertIn('I. classis', mass)
+            self.assertIn(self.COLLECT, mass)
+            # 2027 Sunday is Advent III; the transferred feast is kept on Monday.
+            sunday = _office(v, '12-12-2027', 'prayLaudes')
+            self.assertIn('Dominica III Adventus', sunday)
+            self.assertNotIn(self.COLLECT, sunday)
+            monday_matins = _office(v, '12-13-2027', 'prayMatutinum')
+            self.assertIn('Guadalupe', monday_matins)
+            self.assertIn('I. classis', monday_matins)
+            for lectio in range(1, 10):
+                self.assertIn('Lectio %d' % lectio, monday_matins)
+            monday_lauds = _office(v, '12-13-2027', 'prayLaudes')
+            self.assertIn(self.COLLECT, monday_lauds)
+            self.assertNotIn('Luciæ', monday_lauds)
+            monday_mass = _office(v, '12-13-2027', 'praySanctaMissa', 'missa/missa.pl')
+            self.assertIn('I. classis', monday_mass)
+            self.assertIn(self.COLLECT, monday_mass)
+            self.assertIn(self.COLLECT, _office(v, '12-12-2028', 'prayLaudes'))
+            self.assertIn('I. classis', _office(v, '12-12-2028', 'praySanctaMissa', 'missa/missa.pl'))
+
+
 class LocalFeastsWin(unittest.TestCase):
     """Every I-class local entry wins on its date, or has been transferred (2026, 2027)."""
 

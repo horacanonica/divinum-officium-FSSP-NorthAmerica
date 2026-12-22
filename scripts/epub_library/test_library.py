@@ -108,6 +108,14 @@ class CalendarDiscoveryTest(unittest.TestCase):
         dec12 = [f for f in phoenix.feasts if f["date"] == "12-12"]
         self.assertEqual(len(dec12), 1)  # the diocese replaces the US layer on the same date
         self.assertEqual((dec12[0]["layer"], dec12[0]["class"]), ("Diocese", "I"))
+        elpaso = self.by_slug["diocese-of-el-paso"]
+        dec12 = [f for f in elpaso.feasts if f["date"] == "12-12"]
+        self.assertEqual(len(dec12), 1)
+        self.assertEqual((dec12[0]["layer"], dec12[0]["class"]), ("Diocese", "I"))
+        parish = self.by_slug["immaculate-conception-church-el-paso-tx"]
+        dec12 = [f for f in parish.feasts if f["date"] == "12-12"]
+        self.assertEqual(len(dec12), 1)
+        self.assertEqual((dec12[0]["layer"], dec12[0]["class"]), ("Diocese", "I"))
         canada = self.by_slug["diocese-of-calgary"]
         self.assertNotIn("United States", {f["layer"] for f in canada.feasts})
 

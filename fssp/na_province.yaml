@@ -411,6 +411,7 @@ dioceses:
     feasts:
       - {date: "03-17", title: "St. Patrick, Principal Patron", rank: I, kind: patron_principal, propers: base}
       - {date: "11-29", title: "Dedication of the Cathedral Church", rank: I, kind: dedication_cathedral}
+      - {date: "12-12", title: "Our Lady of Guadalupe", rank: I, kind: other, propers: base, note: "Rank as reported by the FSSP apostolate in El Paso and approved by the owner"}
     bishop_commemorations:
       - {date: "04-27", text: "Episcopal consecration, Bp. Mark J. Seitz"}
       - {date: "05-06", text: "Appointment, Bp. Mark J. Seitz"}
