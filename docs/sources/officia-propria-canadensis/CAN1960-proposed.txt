@@ -1,0 +1,7 @@
+# PROPOSED ONLY — not referenced by web/www/Tabulae/data*.txt, so the engine does not load it.
+# Source: Officia propria Canadensis ditionis, Tours: Mame (colophon 2936-1963).
+# Scope: entries the book gives for the whole Canadian territory ("In ditione Canadensi")
+# or with no locality restriction. NOT activated. Needs 1962 verification and ecclesiastical approval.
+# Format follows web/www/Tabulae/Kalendaria/CAN1960.txt.
+12-03=12-03=S. Francisci Xaverii Confessoris, Patroni secundarii ditionis Canadensis=2=
+09-26=09-26can~09-26=Ss. Joannis de Brébeuf, Isaaci Jogues et Sociorum Martyrum=2=
