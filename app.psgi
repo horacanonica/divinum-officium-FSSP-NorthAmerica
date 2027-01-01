@@ -6,6 +6,11 @@ use File::Spec;
 use Plack::Builder;
 use Plack::App::CGIBin;
 use Plack::App::File;
+use Plack::Util;
+use Time::HiRes ();
+
+# Fly captures stdout; keep access lines unbuffered and off disk.
+STDOUT->autoflush(1);
 
 my $app_root = "/var/www";
 my $cache_dir = "$app_root/web/ordo-cache";
@@ -58,6 +63,40 @@ sub version_to_cache_key {
     return $v;
 }
 
+# Client IP as seen by Fly, then the first X-Forwarded-For hop, then REMOTE_ADDR.
+sub client_ip {
+    my ($env) = @_;
+    my $fly = $env->{HTTP_FLY_CLIENT_IP};
+    return $fly if defined $fly && $fly ne '';
+    my $xff = $env->{HTTP_X_FORWARDED_FOR};
+    if (defined $xff && $xff ne '') {
+        $xff =~ s/^\s+//;
+        $xff =~ s/,.*//s;
+        $xff =~ s/\s+$//;
+        return $xff if $xff ne '';
+    }
+    return $env->{REMOTE_ADDR} || '-';
+}
+
+sub access_log_line {
+    my ($env, $status, $started, $path, $query) = @_;
+    my $elapsed_ms = int((Time::HiRes::time() - $started) * 1000);
+    $path = '' unless defined $path;
+    $query = '' unless defined $query;
+    $path .= "?$query" if $query ne '';
+    $path =~ s/[\r\n]+/ /g;
+    my $ua = $env->{HTTP_USER_AGENT} // '-';
+    $ua =~ s/[\r\n]+/ /g;
+    my @t = gmtime;
+    my $ts = sprintf(
+        '%04d-%02d-%02dT%02d:%02d:%02dZ',
+        $t[5] + 1900, $t[4] + 1, @t[3, 2, 1, 0]
+    );
+    printf STDOUT "[access] %s ip=%s %s %s status=%s time_ms=%d ua=%s\n",
+        $ts, client_ip($env), ($env->{REQUEST_METHOD} // '-'), $path,
+        ($status // '-'), $elapsed_ms, $ua;
+}
+
 # Helper: serve a cached ordo HTML file with correct encoding
 sub serve_cache_file {
     my ($file) = @_;
@@ -85,6 +124,27 @@ sub serve_cache_file {
 }
 
 builder {
+    # Outermost: one stdout access line per request for Fly logs.
+    enable sub {
+        my $app = shift;
+        sub {
+            my $env = shift;
+            my $started = Time::HiRes::time();
+            # Snapshot path/query: later middleware rewrites PATH_INFO.
+            my $path = $env->{PATH_INFO};
+            my $query = $env->{QUERY_STRING};
+            my $res = $app->($env);
+            if (ref($res) eq 'ARRAY') {
+                access_log_line($env, $res->[0], $started, $path, $query);
+                return $res;
+            }
+            return Plack::Util::response_cb($res, sub {
+                my $res = shift;
+                access_log_line($env, $res->[0], $started, $path, $query);
+            });
+        };
+    };
+
     # 1. Setup Environment once per request
     enable sub {
         my $app = shift;

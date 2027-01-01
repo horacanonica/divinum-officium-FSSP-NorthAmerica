@@ -28,7 +28,9 @@ primary_region = "iad"
 [[http_service.checks]]
   grace_period = "60s"
   interval = "30s"
-  timeout = "10s"
+  # `/` is the static homepage (app.psgi rewrites it to /index.html).
+  # A longer timeout tolerates slow responses on the shared CPU.
+  timeout = "25s"
   method = "GET"
   path = "/"
 

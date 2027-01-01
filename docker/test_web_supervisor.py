@@ -23,12 +23,31 @@ class WatchdogTests(unittest.TestCase):
 
     def test_success_resets_failure_count(self):
         server = Server()
-        responses = iter([False, False, True, False, False, False])
+        # One short of the limit, a success, then a full run of failures.
+        responses = iter(
+            [False] * (supervisor.FAILURE_LIMIT - 1)
+            + [True]
+            + [False] * supervisor.FAILURE_LIMIT
+        )
         self.assertEqual(
             supervisor.monitor(server, lambda: next(responses), lambda _: None), 1
         )
         with self.assertRaises(StopIteration):
             next(responses)
+
+    def test_failures_below_limit_do_not_exit(self):
+        server = Server()
+        remaining = {"n": supervisor.FAILURE_LIMIT - 1}
+
+        def probe():
+            if remaining["n"] > 0:
+                remaining["n"] -= 1
+                return False
+            server.returncode = 0
+            return True
+
+        self.assertEqual(supervisor.monitor(server, probe, lambda _: None), 1)
+        self.assertEqual(remaining["n"], 0)
 
     def test_unexpected_clean_exit_is_failure(self):
         server = Server()
